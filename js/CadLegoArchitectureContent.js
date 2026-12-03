@@ -61,16 +61,16 @@ class CadLegoArchitectureContent {
   }
 
   static sidebar_lego_file_map() {
-    return [
-      "Core Lego Modules & Responsibilities:\n" +
-      "• `Library/CadModules.js`: Canonical dynamic slice loader (`getSliceManifest`, `getToolManifest`, `loadToolSlice`, `mountOnThreeJSLoader`, `embed`). Loads from `Library/cad/` with automatic fallback to `accuCad/js/`.\n" +
-      "• `Library/cad/`: Standalone CAD slices (`AccuDraw.js`, `Squircle3D.js`, `accudraw/AccuDrawLogic.js`, `TentativePointHandler.js`, `SmartDrawKeys.js`, `EventHandlers.js`, `elements/*`, `commands/*`).\n" +
-      "• `Library/ThreeJSLoader.js`: Base WebGL viewport with auto-updating `Line2` resolutions on resize and `threeApp.loadAccuDraw(options)`.\n" +
-      "• `Library/KeyCommandHandler.js`: Cooperative multi-scope shortcut router (`createScope`, `setActiveScope`, `window.blur` cleanup) that yields to host pages, inputs, Aardvark, and sibling widgets.\n" +
-      "• `Basic3D/Basic3d.js`: Minimal 3D host with lazy buttons for AccuDraw, per-tool CAD loading, TouchController, inline document mode, and iframe URL/postMessage API."
-    ];
-  }
-
+      return [
+        "Core Lego Modules & Responsibilities:\n" +
+        "• `Library/CadModules.js`: Canonical dynamic slice loader (`getSliceManifest`, `getToolManifest`, `loadToolSlice`, `mountOnThreeJSLoader`, `mountManipulator`, `embed`). Loads from `Library/cad/` with automatic fallback to `accuCad/js/`.\n" +
+        "• `Library/AccuDrawManipulator.js`: Direct-3D object manipulator slice (`RelativeFrame3D`, `PlaneFlipper3D`, `AxisGesture3D`, `Dial3D`, `ScaleHandles3D`, `TwoBoneIKSolver3D`, `AccuDrawContextHints`) with `defaultPlane`/`planeBias` hints, zoom-adaptive handle sizing, and base-grounded resizing.\n" +
+        "• `Library/cad/`: Standalone CAD slices (`AccuDraw.js`, `Squircle3D.js`, `accudraw/AccuDrawLogic.js`, `TentativePointHandler.js`, `SmartDrawKeys.js`, `EventHandlers.js`, `elements/*`, `commands/*`).\n" +
+        "• `Library/ThreeJSLoader.js`: Base WebGL viewport with auto-updating `Line2` resolutions on resize and `threeApp.loadAccuDraw(options)`.\n" +
+        "• `Library/KeyCommandHandler.js`: Cooperative multi-scope shortcut router (`createScope`, `setActiveScope`, `window.blur` cleanup) that yields to host pages, inputs, Aardvark, and sibling widgets.\n" +
+        "• `Basic3D/Basic3d.js`: Minimal 3D host with lazy buttons for AccuDraw, per-tool CAD loading, TouchController, inline document mode, and iframe URL/postMessage API."
+      ];
+    }
   static p_lego_recipes_1() {
     return [
       "Every capability can be snapped in independently: just the AccuDraw compass + cooperative keyboard, a single built-in tool via `slice.loadTool('rectangle')`, a single custom command via `slice.registerCustomCommand(...)`, or wireless phone pairing via `slice.loadTouchController(tray)`."
@@ -78,15 +78,15 @@ class CadLegoArchitectureContent {
   }
 
   static sidebar_lego_recipes() {
-    return [
-      "4 Ways to Feature 3D & CAD in Documents or Apps:\n" +
-      "• 1. Single Built-In Command: `await threeApp.loadAccuDraw({ tool: 'rectangle', keyboard: true, wheelZoomMode: 'when-focused' })` loads only `RectangleElement` and `DrawRectangleCommand`.\n" +
-      "• 2. Single Custom Command: `slice.registerCustomCommand('pin', handler, { hotkey: 'p' })` wires AccuDraw constraints + snapping into your own tool.\n" +
-      "• 3. Zero-Boilerplate Document Embed: `await CadModules.embed(el, { primitives: true, tool: 'curve' })` includes IntersectionObserver off-screen GPU pause and automatic cleanup.\n" +
-      "• 4. Iframe Embed + URL Params: Load `/Basic3D/index.html?accudraw=1&tool=rectangle&inline=1&viewMode=smart-drag` or drive via `postMessage` (`basic3d:loadAccuDraw`, `basic3d:loadTool`, `basic3d:setPlane`, `basic3d:setViewMode`, `basic3d:setKeyboard`)."
-    ];
-  }
-
+      return [
+        "5 Ways to Feature 3D, AccuDraw & Manipulation in Documents or Apps:\n" +
+        "• 1. Direct-3D Object Manipulator: `await CadModules.mountManipulator(threeApp, { targetObject, mode: 'planeFlip', defaultPlane: 'top', keepGrounded: true, groundY: 0.895, showHud: true })` adds Move, Axis, Rotate Dial, Base-Grounded Resize, and optional 2-Bone IK.\n" +
+        "• 2. Single Built-In CAD Command: `await threeApp.loadAccuDraw({ tool: 'rectangle', keyboard: true, wheelZoomMode: 'when-focused' })` loads only `RectangleElement` and `DrawRectangleCommand`.\n" +
+        "• 3. Single Custom Command: `slice.registerCustomCommand('pin', handler, { hotkey: 'p' })` wires AccuDraw constraints + snapping into your own tool.\n" +
+        "• 4. Zero-Boilerplate Document Embed: `await CadModules.embed(el, { primitives: true, tool: 'curve' })` includes IntersectionObserver off-screen GPU pause and automatic cleanup.\n" +
+        "• 5. Iframe Embed + URL Params: Load `/Basic3D/index.html?accudraw=1&tool=rectangle&inline=1&viewMode=smart-drag` or drive via `postMessage` (`basic3d:loadAccuDraw`, `basic3d:loadTool`, `basic3d:setPlane`, `basic3d:setViewMode`, `basic3d:setKeyboard`)."
+      ];
+    }
   static p_lego_view_1() {
     return [
       "To avoid overloading `Shift` (which Basic3D uses for Shift-paint) or fighting Left-Click data points, `EventHandlers` and `CadModules` distinguish clicks (< 5px) from drags (>= 5px) and expose explicit navigation and wheel-zoom options."

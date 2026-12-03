@@ -1,7 +1,7 @@
 {
   "name": "CadPlan",
-  "version": "1.9.28",
-  "description": "CAD Architecture, AccuDraw Provenance, Authentic accuCad Integration, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
+  "version": "1.9.29",
+  "description": "CAD Architecture, AccuDraw Provenance, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
   "type": "luno-web-app",
   "mainClass": "CadPlan",
   "entrypoint": {
@@ -61,6 +61,8 @@
     "js/CadVisionInterviewContent.js",
     "js/CadLegoArchitectureContent.js",
     "js/CadUnifiedLegoPlanContent.js",
+    "js/CadAccuDrawManipulatorLab.js",
+    "js/CadAccuDrawManipulatorContent.js",
     "js/curve/BezierVertex.js",
     "js/curve/UpdateControlPoints.js",
     "js/curve/Curve.js",
@@ -81,6 +83,7 @@
     "DomBasics.js",
     "UITools.js",
     "ThreeJSLoader.js",
+    "AccuDrawManipulator.js",
     "DocumentReader.js",
     "VideoPlayer.js",
     "DictationWidget.js",
@@ -107,7 +110,8 @@
       "CadPlan/js/CadArchitectureDecisionsContent.js",
       "CadPlan/js/CadITwinParityContent.js",
       "CadPlan/js/CadLegoArchitectureContent.js",
-      "CadPlan/js/CadUnifiedLegoPlanContent.js"
+      "CadPlan/js/CadUnifiedLegoPlanContent.js",
+      "CadPlan/js/CadAccuDrawManipulatorContent.js"
     ],
     "3d-embeds": [
       "CadPlan/luno.json",
@@ -115,6 +119,7 @@
       "CadPlan/js/CadSurfaceLatchLegoWidget.js",
       "CadPlan/js/CadTouchLegoWidget.js",
       "CadPlan/js/CadCustomCommandLegoWidget.js",
+      "CadPlan/js/CadAccuDrawManipulatorLab.js",
       "CadPlan/js/CadStudioDemoComponent.js",
       "CadPlan/js/CadIsolatedCompass3DComponent.js",
       "CadPlan/js/CadModelStudioComponent.js",
@@ -144,13 +149,14 @@
       "CadPlan/js/CadITwinParityContent.js",
       "CadPlan/js/CadVisionInterviewContent.js",
       "CadPlan/js/CadLegoArchitectureContent.js",
-      "CadPlan/js/CadUnifiedLegoPlanContent.js"
+      "CadPlan/js/CadUnifiedLegoPlanContent.js",
+      "CadPlan/js/CadAccuDrawManipulatorContent.js"
     ]
   },
   "visibilitySetDescriptions": {
-    "docs-chapters": "All 15 CadPlan prose chapters + router (skips 3D widgets & duplicate HTML)",
-    "3d-embeds": "Modular Lego 3D embed components (Basic3D, SurfaceLatch, Studio, Compass, Snapping)",
-    "lean-architecture": "Core CadPlan architecture, Meta, iTwin parity & Lego/Unified integration plan",
+    "docs-chapters": "All 16 CadPlan prose chapters + router (skips 3D widgets & duplicate HTML)",
+    "3d-embeds": "Modular Lego 3D embed components (Basic3D, SurfaceLatch, ManipulatorLab, Studio, Compass, Snapping)",
+    "lean-architecture": "Core CadPlan architecture, Meta, iTwin parity, Manipulator & Lego/Unified integration plan",
     "cadcraft-bridge": "Rust/Wasm CADCraft integration spec & iTwin SmartLine parity"
   }
 }

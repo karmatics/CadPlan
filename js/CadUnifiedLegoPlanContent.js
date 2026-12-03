@@ -58,22 +58,21 @@ class CadUnifiedLegoPlanContent {
   }
 
   static p_unified_vision_1() {
-    return [
-      "The objective is to turn our separate 3D applications—`accuCad`, `human`, `Gears`, `elf house`, and `workshop`—into interoperable Lego bricks that work both standalone and inside each other without hard-coded monolith coupling.",
-      "Any app can run on its own, snap in `accuCad`'s `AccuDraw` + `ViewControls` + `TouchController` + drawing/snapping tools into its viewport, or act as a host that discovers sibling directories via a server API and drops them into a single shared Three.js scene (for example: importing a Sketchfab chair `.glb`, seating a posed `Human` on it, drafting a room around them with `AccuDraw`, or showcasing the `Gears` hypoid assembly side-by-side)."
-    ];
-  }
+      return [
+        "The objective is to turn our separate 3D applications—`accuCad`, `human`, `Pleasure & Pain`, `Gears`, `elf house`, and `workshop`—into interoperable Lego bricks that work both standalone and inside each other without hard-coded monolith coupling.",
+        "With `Library/AccuDrawManipulator.js`, AccuDraw's spatial intelligence now spreads across non-CAD apps as well: `Human` (limb posing and 2-bone IK), `Pleasure & Pain` (3D rig staging), and `Workshop` (smart Red Luxo Lamp with IK/object-tracking + Desk Calibration Block supporting 3D move with `defaultPlane: 'top'`, rotate, and base-grounded resize)."
+      ];
+    }
 
   static sidebar_unified_goals() {
-    return [
-      "Core Integration Invariants:\n" +
-      "• Loose Discovery: `accuCad` never assumes `human` or `Gears` is present; it checks a server/registry API and lazily loads available apps on demand.\n" +
-      "• Bidirectional Composition: `accuCad` can host `human`/`Gears`/`elf house`/`workshop`, AND those apps can mount `accuCad` (`AccuDraw`, `ViewControls`, `TentativePointHandler`, drawing tools) inside their own scenes.\n" +
-      "• Viewer vs. Full Editor Split: Importing a posed `Human` into a room scene loads only the lightweight mesh builder (`Human.buildInto`), deferring `HumanUI`/`RotationGizmo`/`TorsoTweaker` unless the user clicks to edit.\n" +
-      "• Zero Duplicate Plumbing: One GLB drop-in prop manager, one slice loader (`Library/CadModules.js`), and one multi-view wireframe capture tool."
-    ];
-  }
-
+      return [
+        "Core Integration Invariants:\n" +
+        "• Direct-3D AccuDraw Manipulator (`Library/AccuDrawManipulator.js`): Provides `PlaneFlipper3D` (with `defaultPlane`/`planeBias` hints), `AxisGesture3D`, `Dial3D`, `ScaleHandles3D` (with base-grounding), and `TwoBoneIKSolver3D` to any `Object3D` via `AccuDrawManipulator.attach` or `CadModules.mountManipulator`.\n" +
+        "• Loose Discovery: `accuCad` never assumes `human` or `Gears` is present; it checks a server/registry API and lazily loads available apps on demand.\n" +
+        "• Bidirectional Composition: `accuCad` can host `human`/`Gears`/`elf house`/`workshop`, AND those apps can mount `accuCad` (`AccuDraw`, `AccuDrawManipulator`, `ViewControls`, `TentativePointHandler`, drawing tools) inside their own scenes.\n" +
+        "• Viewer vs. Full Editor Split: Importing a posed `Human` into a room scene loads only the lightweight mesh builder (`Human.buildInto`), deferring `HumanUI`/`RotationGizmo`/`TorsoTweaker` unless the user clicks to edit."
+      ];
+    }
   static p_redundancy_1() {
     return [
       "Full-context auditing across `human`, `Gears`, `accuCad`, `CadPlan`, and `Library` uncovered four concrete redundancies that we should collapse into shared `Library/` bricks before scaling further:"
