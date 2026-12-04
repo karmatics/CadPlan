@@ -222,10 +222,9 @@ class CadCraftIntegrationContent {
   static p_artcraft_2() {
       return [
         "CADCraft recreates AutoCAD's workflow: command-line prompt loops (`LINE`, `CIRCLE`, `OFFSET`, `TRIM`), layers, dimensions, and DXF/DWG file handling via acadrust. However, it inherits AutoCAD's historic constraints: drafting is largely confined to 2D planes, lacks kinetic 3D construction plane rotation, has no context-aware floating compass, and requires typing coordinate offsets like `@5<45`.",
-        "Our objective is not to compete with CADCraft or build another clone from scratch. Our mission is to **convince the ArtCraft and open-source CAD community to put three clean, non-invasive hooks into their architecture**. If those hooks exist, CompassDraw can be distributed as a drop-in plugin that unlocks 3D spatial superpowers with zero upstream fork drift. Because this specification is mathematically rigorous and complete, a modern AI agent can implement these hooks into CADCraft **overnight**, leaving only verification and testing for the maintainers."
+        "Note on strategic scope: `CADCraft` was our initial motivating example to show how *any* traditional CAD codebase could drop AccuDraw in via **three clean, non-invasive hooks** (`PointInterceptor`, `ViewportOverlayPass`, `CommandHintEmitter`) with zero fork drift. While that clean-room Rust bridge remains a compelling blueprint for traditional CAD tools, much of our active recent engineering focuses on bringing AccuDraw into a **freeform, code-driven Three.js 3D environment**—where LLMs generate dynamic assets and scenes, and humans manipulate them directly with AccuDraw precision, gravity seating, and instant feedback back into the LLM."
       ];
     }
-
   static sidebar_cadcraft_spec() {
       return [
         "The Upstream Partnership Thesis (ArtCraft & Rob Brown):\n" +

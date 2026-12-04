@@ -8,81 +8,82 @@ class AccuCadAuditContent {
   }
 
   static manifest() {
-        return [
-          {
-            section: 'snapping_lab_top',
-            partLabel: 'Chapter 3 • Interactive Snapping Lab',
-            title: 'TentativePointHandler: 50ms Chord Snap & 3-Axis Mini-Jack',
-            blocks: [
-              { id: 'comp_tentative_snapping_lab', type: 'component', component: 'TentativeSnappingLab' }
-            ]
-          },
-          {
-            section: 'nearest_intersection_section',
-            partLabel: 'Chapter 3 • Ray-Curve Math',
-            title: 'Nearest Snap ("N"): Quadratic Ray-Arc Intersections & Root Heuristic',
-            blocks: [
-              { id: 'comp_nearest_intersection_lab', type: 'component', component: 'CadNearestIntersectionLab' }
-            ]
-          },
-          {
-            section: 'surface_normal_section',
-            partLabel: 'Chapter 3 • Surface Latching',
-            title: 'Surface Normal Alignment ("Q"): Gram-Schmidt Non-Flipping Axes & Reset Reversion',
-            blocks: [
-              { id: 'comp_surface_normal_lab', type: 'component', component: 'CadSurfaceNormalLab' }
-            ]
-          },
-          {
-            section: 'controller',
-            partLabel: 'Chapter 3 • Pipeline',
-            title: 'The Controller & 50ms Chord Loop',
-            blocks: [
-              { id: 'p_audit_ctrl_1', type: 'p' },
-              { id: 'p_audit_ctrl_2', type: 'p' },
-              { id: 'sidebar_chord_mechanics', type: 'sidebar', kicker: 'Event Handling', title: 'Chorded Clicks & The 4-Tier Escape Cascade' }
-            ]
-          },
-          {
-            section: 'math',
-            partLabel: 'Chapter 3 • Constraint Engine',
-            title: 'AccuDrawLogic: Relative Vectors & Smart Lock',
-            blocks: [
-              { id: 'p_audit_math_1', type: 'p' },
-              { id: 'p_audit_math_2', type: 'p' },
-              { id: 'sidebar_smart_lock_math', type: 'sidebar', kicker: 'Constraint Logic', title: 'Smart Lock (L) & Typing Gesture Anchors' },
-              { id: 'p_audit_math_3', type: 'p' }
-            ]
-          },
-          {
-            section: 'snapping',
-            partLabel: 'Chapter 3 • Snapping',
-            title: 'TentativePointHandler: 3D Raycasting & 2D Screen Picking',
-            blocks: [
-              { id: 'p_audit_snap_1', type: 'p' },
-              { id: 'p_audit_snap_2', type: 'p' },
-              { id: 'sidebar_mini_jack_vis', type: 'sidebar', kicker: 'Visual Cues', title: 'The Mini-Jack & Z-Plane Projection Guides' }
-            ]
-          },
-          {
-            section: 'live_dimension_hud',
-            partLabel: 'Chapter 3 • Dynamic Telemetry',
-            title: 'Dynamic Dimension HUD & Real-Time Distance Memory Lab',
-            blocks: [
-              { id: 'comp_dynamic_dimension_hud_lab', type: 'component', component: 'CadDynamicDimensionHudLab' }
-            ]
-          },
-          {
-            section: 'tools',
-            partLabel: 'Chapter 3 • Tools & Camera',
-            title: 'Drawing Commands & Camera Oscillation',
-            blocks: [
-              { id: 'p_audit_tools_1', type: 'p' },
-              { id: 'p_audit_tools_2', type: 'p' }
-            ]
-          }
-        ];
-      }
+      return [
+        {
+          section: 'snapping_lab_top',
+          partLabel: 'Chapter 3 • Interactive Snapping Lab',
+          title: 'TentativePointHandler: 50ms Chord Snap & 3-Axis Mini-Jack',
+          blocks: [
+            { id: 'comp_tentative_snapping_lab', type: 'component', component: 'TentativeSnappingLab' }
+          ]
+        },
+        {
+          section: 'nearest_intersection_section',
+          partLabel: 'Chapter 3 • Ray-Curve Math',
+          title: 'Nearest Snap ("N"): Quadratic Ray-Arc Intersections & Root Heuristic',
+          blocks: [
+            { id: 'comp_nearest_intersection_lab', type: 'component', component: 'CadNearestIntersectionLab' }
+          ]
+        },
+        {
+          section: 'surface_normal_section',
+          partLabel: 'Chapter 3 • Surface Latching',
+          title: 'Surface Normal Alignment ("Q"): Gram-Schmidt Non-Flipping Axes & Reset Reversion',
+          blocks: [
+            { id: 'comp_surface_normal_lab', type: 'component', component: 'CadSurfaceNormalLab' }
+          ]
+        },
+        {
+          section: 'controller',
+          partLabel: 'Chapter 3 • Pipeline',
+          title: 'The Controller & 50ms Chord Loop',
+          blocks: [
+            { id: 'p_audit_ctrl_1', type: 'p' },
+            { id: 'p_audit_ctrl_2', type: 'p' },
+            { id: 'sidebar_chord_mechanics', type: 'sidebar', kicker: 'Event Handling', title: 'Chorded Clicks & The 4-Tier Escape Cascade' }
+          ]
+        },
+        {
+          section: 'math',
+          partLabel: 'Chapter 3 • Constraint Engine',
+          title: 'AccuDrawLogic: Relative Vectors & Smart Lock',
+          blocks: [
+            { id: 'p_audit_math_1', type: 'p' },
+            { id: 'p_audit_math_2', type: 'p' },
+            { id: 'sidebar_smart_lock_math', type: 'sidebar', kicker: 'Constraint Logic', title: 'Smart Lock (L) & Typing Gesture Anchors' },
+            { id: 'p_audit_math_3', type: 'p' }
+          ]
+        },
+        {
+          section: 'snapping',
+          partLabel: 'Chapter 3 • Snapping & Explicit Intent',
+          title: 'TentativePointHandler: Active Plane Discipline vs. "Aggressive Autocomplete"',
+          blocks: [
+            { id: 'p_audit_snap_1', type: 'p' },
+            { id: 'sidebar_accusnap_autocomplete', type: 'sidebar', kicker: 'Anti-Autocomplete Law', title: 'The Wreck-It Ralph Problem: Why AccuSnap Got It Wrong' },
+            { id: 'p_audit_snap_2', type: 'p' },
+            { id: 'sidebar_mini_jack_vis', type: 'sidebar', kicker: 'Visual Cues', title: 'The Mini-Jack & Z-Plane Projection Guides' }
+          ]
+        },
+        {
+          section: 'live_dimension_hud',
+          partLabel: 'Chapter 3 • Dynamic Telemetry',
+          title: 'Dynamic Dimension HUD & Real-Time Distance Memory Lab',
+          blocks: [
+            { id: 'comp_dynamic_dimension_hud_lab', type: 'component', component: 'CadDynamicDimensionHudLab' }
+          ]
+        },
+        {
+          section: 'tools',
+          partLabel: 'Chapter 3 • Tools & Camera',
+          title: 'Drawing Commands & Camera Oscillation',
+          blocks: [
+            { id: 'p_audit_tools_1', type: 'p' },
+            { id: 'p_audit_tools_2', type: 'p' }
+          ]
+        }
+      ];
+    }
   static p_audit_ctrl_1() {
     return [
       "In `accuCad`, I built `BaseController.js` as the central coordinator. It holds the element registry (`this.cadElements`), the floating origin (`this.origin = [0, 0, 0]`), the active drawing orientation (`this.rotationMatrix` as a 3×3 direction cosine matrix), and the registered tool instances (rectangle, arc, path, curve, circle, capsule, move, rotate, scale, delete)."
@@ -157,11 +158,11 @@ class AccuCadAuditContent {
 
   static p_audit_snap_1() {
       return [
-        "In `TentativePointHandler.js`, we implemented precision snapping with strict **Active Plane Discipline**. In early CAD, draftspersons were plagued by passive snap engines (such as Bentley's later `AccuSnap`) that aggressively jumped the working plane off onto background geometry simply because the cursor hovered over an unrelated element. That behavior is disorienting and breaks drafting rhythm.",
-        "In our engine, free cursor motion stays strictly coplanar with the active working plane. Snapping to a 3D feature is an intentional gesture executed via the 50ms two-button chord or `Ctrl` hover. Crucially, as Rob Brown confirms, **tentative snapping does NOT move the compass origin on its own**. The origin only moves to the snapped vertex when the drafter explicitly invokes the 'Set Origin' shortcut (`O` in MicroStation, `G` for home-row 'Go' in accuCad). And when you press `O` or `G`, **it strictly translates the origin point without reorienting the compass**, leaving your active construction plane untouched."
+        "In `TentativePointHandler.js`, we implemented precision snapping around a strict rule: **Active Plane Discipline**. After I left Bentley, **AccuSnap** was added—actually rooted in real-time element-selection experiments I had done—but in practice Bentley implemented it wrong in a critical way. When you have explicitly told the software which construction plane you are drawing on (`T`, `F`, `S`, `V`, `Q`, or `RA`), a passive snap engine should **never silently yank your point off that plane** onto random background geometry just because your cursor drifted over an edge.",
+        "In a crowded production drawing filled with reference files, contours, and overlapping linework, aggressive hover-snapping is an ergonomic nightmare. Instead of acting as a quiet tool under the user's explicit command, it constantly throws unsolicited snap candidates at you—feeling just like the aggressive autocomplete in the *Wreck-It Ralph* movie that keeps trying to finish people's sentences for them and gets them wrong.",
+        "In our engine—and carried forward into `Library/AccuDrawManipulator.js` via `TentativeSnap3D`—free cursor motion stays strictly coplanar with the active working plane. Reaching off-plane to snap to arbitrary 3D geometry is an **explicit, intentional gesture**: either executing a 50ms two-button Tentative Chord (`LMB+RMB` or `Ctrl` hover) or explicitly opting into global point-hunting. Crucially, tentative snapping does NOT move the compass origin on its own; the origin only translates when the drafter explicitly presses `O` (or `G` on the home row), strictly leaving the construction plane orientation untouched."
       ];
     }
-
   static p_audit_snap_2() {
     return [
       "This intentional discipline extends into element manipulation and drawing continuity through two independent settings: **Floating Origin** and **Context Sensitivity**.",
@@ -196,6 +197,22 @@ class AccuCadAuditContent {
   }
 
   js() {}
+
+  static sidebar_accusnap_autocomplete() {
+      return [
+        "Explicit Intent Rules (Preventing 'Wreck-It Ralph' Autocomplete Snapping):\n" +
+        "• 1. Active Plane Sovereignty:\n" +
+        "  - When a drafter selects a construction plane (Top, Front, Side, View, or Q-Normal), free cursor motion and default hovering NEVER jump off that plane into unrelated Z depths.\n" +
+        "• 2. Explicit Escalation for Off-Plane Snaps:\n" +
+        "  - Pulling a point from arbitrary 3D elements requires an explicit user gesture: the 50ms two-button Tentative Chord (`LMB+RMB`), `Ctrl` hover, or an explicit global-snap mode—never silent hover hijacking.\n" +
+        "• 3. Crowded-Drawing Immunity:\n" +
+        "  - Eliminates 'wrong-element' grabs in dense DGN/DWG reference assemblies where dozens of lines cross the aperture.\n" +
+        "• 4. Non-Destructive Origin (`O` / `G`) & Z-Lock Protection:\n" +
+        "  - Snapping previews a 3-axis Mini-Jack without moving the compass origin or tilting the plane. Under Z-Lock, off-plane snaps drop perpendicularly along plane normal `Z_c` rather than skewing along the camera ray.\n" +
+        "• 5. Unified Across Freeform 3D Props (`AccuDrawManipulator.js`):\n" +
+        "  - `PlaneFlipper3D` uses `defaultPlane` / `planeBias` hints so objects slide on their desk/floor/wall plane by default, while `handleTentativeChord` (`LMB+RMB`) lets the user explicitly snap onto any target vertex/face in the scene."
+      ];
+    }
 }
 
 globalThis.AccuCadAuditContent = AccuCadAuditContent;

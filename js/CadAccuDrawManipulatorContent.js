@@ -8,38 +8,46 @@ class CadAccuDrawManipulatorContent {
   }
 
   static manifest() {
-    return [
-      {
-        section: 'manip_lab',
-        partLabel: 'Chapter 15 • Live Interactive Lab',
-        title: 'Live 3D Manipulator & IK Tracking Laboratory',
-        blocks: [
-          { id: 'comp_accudraw_manipulator_lab', type: 'component', component: 'CadAccuDrawManipulatorLab' },
-          { id: 'p_manip_intro_1', type: 'p' }
-        ]
-      },
-      {
-        section: 'manip_primitives',
-        partLabel: 'Chapter 15 • Core Instruments',
-        title: 'The Four Direct-3D Manipulation Modalities & Plane Hints',
-        blocks: [
-          { id: 'p_manip_modes_1', type: 'p' },
-          { id: 'sidebar_manip_classes', type: 'sidebar', kicker: 'Library/AccuDrawManipulator.js', title: 'Component Architecture, Plane Bias & Smart Grounding' }
-        ]
-      },
-      {
-        section: 'manip_spreading',
-        partLabel: 'Chapter 15 • Multi-App Deployment',
-        title: 'Spreading AccuDraw Across Human, Pleasure & Pain, and Workshop',
-        blocks: [
-          { id: 'p_manip_apps_1', type: 'p' },
-          { id: 'sidebar_manip_workshop_smart', type: 'sidebar', kicker: 'Workshop Smart Props', title: 'Red Luxo Lamp IK & Desk Calibration Block' },
-          { id: 'p_manip_attach_recipe', type: 'p' }
-        ]
-      }
-    ];
-  }
-
+      return [
+        {
+          section: 'manip_lab',
+          partLabel: 'Chapter 15 • Live Interactive Lab',
+          title: 'Live 3D Manipulator & IK Tracking Laboratory',
+          blocks: [
+            { id: 'comp_accudraw_manipulator_lab', type: 'component', component: 'CadAccuDrawManipulatorLab' },
+            { id: 'p_manip_intro_1', type: 'p' }
+          ]
+        },
+        {
+          section: 'manip_llm_worlds',
+          partLabel: 'Chapter 15 • Reinventing 3D Authoring',
+          title: 'Freeform Three.js Worlds, Code-Altered GLBs, Gravity & The LLM Feedback Loop',
+          blocks: [
+            { id: 'p_manip_llm_worlds_1', type: 'p' },
+            { id: 'sidebar_manip_llm_loop', type: 'sidebar', kicker: 'The New Paradigm', title: 'GLB + Code Assets, Gravity Seating & Human-to-LLM Spatial Feedback' }
+          ]
+        },
+        {
+          section: 'manip_primitives',
+          partLabel: 'Chapter 15 • Core Instruments',
+          title: 'The Four Direct-3D Manipulation Modalities & Plane Hints',
+          blocks: [
+            { id: 'p_manip_modes_1', type: 'p' },
+            { id: 'sidebar_manip_classes', type: 'sidebar', kicker: 'Library/AccuDrawManipulator.js', title: 'Component Architecture, Plane Bias & Smart Grounding' }
+          ]
+        },
+        {
+          section: 'manip_spreading',
+          partLabel: 'Chapter 15 • Multi-App Deployment',
+          title: 'Spreading AccuDraw Across Human, Pleasure & Pain, and Workshop',
+          blocks: [
+            { id: 'p_manip_apps_1', type: 'p' },
+            { id: 'sidebar_manip_workshop_smart', type: 'sidebar', kicker: 'Workshop Smart Props', title: 'Red Luxo Lamp IK & Desk Calibration Block' },
+            { id: 'p_manip_attach_recipe', type: 'p' }
+          ]
+        }
+      ];
+    }
   static p_manip_intro_1() {
     return [
       "While `accuCad` provides a full CAD drafting workstation, other 3D apps—such as posing limbs in **Human**, positioning neural lattices in **Pleasure & Pain**, or manipulating smart props in **Workshop**—need lightweight, direct-in-3D manipulation without loading a full drafting command loop.",
@@ -66,14 +74,13 @@ class CadAccuDrawManipulatorContent {
   }
 
   static p_manip_apps_1() {
-    return [
-      "This unified manipulator layer is now spreading across our 3D ecosystem:\n" +
-      "• **Human**: Uses `RelativeFrame3D`, `PlaneFlipper3D`, `AxisGesture3D`, `Dial3D`, and `TwoBoneIKSolver3D` for direct limb/joint manipulation and wrist/ankle IK dragging.\n" +
-      "• **Pleasure & Pain**: Uses `AccuDrawManipulator` to stage and orient 3D machine assemblies cleanly inside the workspace.\n" +
-      "• **Workshop (`Workshop/CyberpunkWorkshop.js`)**: Attaches `AccuDrawManipulator` with a compact floating HUD onto the **Red Luxo Lamp** and a new **Desk Calibration Block** (`[0.22, 0.895, -1.80]`)."
-    ];
-  }
-
+      return [
+        "This unified manipulator layer is now spreading across our 3D ecosystem:\n" +
+        "• **Human (The 2026 Revival of Intergraph *Ergoman*)**: Tracing directly back to Rob Brown's 1986–1988 *Humanscale*-based Ergoman model, `Human` combines `RelativeFrame3D`, `PlaneFlipper3D`, `Dial3D`, and `TwoBoneIKSolver3D` for direct limb posing—while using AI to ingest external human models and retarget animations (such as Samba dances) onto any character rig in the scene.\n" +
+        "• **Pleasure & Pain**: Uses `AccuDrawManipulator` to stage and orient 3D machine assemblies cleanly inside the workspace.\n" +
+        "• **Workshop (`Workshop/CyberpunkWorkshop.js`)**: Attaches `AccuDrawManipulator` with a compact floating HUD onto the **Red Luxo Lamp** and **Desk Calibration Block** (`[0.22, 0.895, -1.80]`)."
+      ];
+    }
   static sidebar_manip_workshop_smart() {
     return [
       "Smart Workshop Props Powered by `AccuDrawManipulator`:\n" +
@@ -91,6 +98,27 @@ class CadAccuDrawManipulatorContent {
       "`await CadModules.mountManipulator(threeApp, { targetObject, mode: 'planeFlip', defaultPlane: 'top', keepGrounded: true, groundY: 0.895, showHud: true });`"
     ];
   }
+
+  static p_manip_llm_worlds_1() {
+      return [
+        "While traditional CAD integration (like the `CADCraft` 3-hook blueprint) proves AccuDraw can drop into conventional drafting engines, the larger creative frontier is **freeform, code-driven Three.js 3D worlds**. Because the entire scene is live JavaScript, assets do not have to be static geometry files: they can be raw `.glb` models, or **`.glb` meshes paired with procedural wrapper code** that alters, re-materials, scales, or rigs them right before insertion—turning static downloads into dynamic, interactive props that respond to one another in real time.",
+        "In this freeform world—where most initial scene and asset creation is generated by LLMs—humans still need fast, unambiguous spatial precision without fighting rigid CAD modals. Embedding **AccuDraw**, **gravity/surface seating**, and **explicit tentative snapping** (`AccuDrawManipulator.js`) lets a human effortlessly seat objects flush onto flat surfaces, slide them along desks or walls, tune IK poses, and **feed those exact spatial transforms and relationships straight back into the LLM** for the next iteration."
+      ];
+    }
+
+  static sidebar_manip_llm_loop() {
+      return [
+        "The Code-Driven 3D World + LLM Spatial Loop:\n" +
+        "• 1. Hybrid Assets (GLB + Alteration Code):\n" +
+        "  - Drop in raw `.glb` props OR execute pre-insertion code to strip floors, swap PBR materials, split sub-parts, or attach kinematics/IK rigs.\n" +
+        "• 2. Dynamic Inter-Object Behavior:\n" +
+        "  - Objects can track, carry, or react to other props (e.g., moving a desk carries items seated on it; Luxo lamp aims its spotlight at a moving calibration block).\n" +
+        "• 3. Gravity & Flat-Surface Seating (`SupportSurface3D`):\n" +
+        "  - A freeform world still needs instant physical sanity: props automatically seat flush onto horizontal tops (`y = topY`) or stick to walls unless explicitly floated or snapped in 3D.\n" +
+        "• 4. LLM Creation ↔ Human AccuDraw Precision:\n" +
+        "  - LLMs generate code, geometry, and behaviors; the human uses AccuDraw (`PlaneFlipper3D`, `Dial3D`, `ScaleHandles3D`, `LMB+RMB` Tentative Snap) to refine placement and feeds updated transforms/notes right back to the LLM."
+      ];
+    }
 }
 
 globalThis.CadAccuDrawManipulatorContent = CadAccuDrawManipulatorContent;

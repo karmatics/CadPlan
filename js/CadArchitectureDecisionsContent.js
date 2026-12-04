@@ -17,7 +17,8 @@ class CadArchitectureDecisionsContent {
             { id: 'comp_architecture_graphic', type: 'component', component: 'CadArchitectureGraphicComponent' },
             { id: 'p_arch_layers_1', type: 'p' },
             { id: 'sidebar_layered_kernel', type: 'sidebar', kicker: 'System Boundary', title: 'The Clean 4-Layer Boundary' },
-            { id: 'p_arch_layers_2', type: 'p' }
+            { id: 'p_arch_layers_2', type: 'p' },
+            { id: 'sidebar_explicit_ux_law', type: 'sidebar', kicker: 'Interaction Law', title: 'Explicit Intent Over Aggressive Autocomplete' }
           ]
         },
         {
@@ -51,7 +52,6 @@ class CadArchitectureDecisionsContent {
         }
       ];
     }
-
   static getMasterMarkdown() {
       return `# CADPLAN: MASTER ARCHITECTURAL DOSSIER & INVENTOR DIRECTIVE
   **Author & Inventor:** Rob Brown (Inventor of AccuDraw, SmartLine, US Patent #5,754,182)
@@ -173,17 +173,17 @@ class CadArchitectureDecisionsContent {
         "Handoff Checklist & Reference Ground Truth for Next Thread:\n" +
         "• 1. Workstation File Paths (Always request full files):\n" +
         "   - Original Aardvark: `AardvarkExtension/features/Aardvark.js` & `AardvarkOverlay.js`\n" +
-        "   - CADCraft Rust (v0.7.0): `/Users/rob/bin/cadcraft_repo` (all 12 crates)\n" +
-        "   - Bentley iTwin: `/Users/rob/bin/itwin_reference/` (AccuDraw.ts, AccuSnap.ts)\n" +
-        "   - DrawingApp Curves: `/Users/rob/source/recursi copy/web/DrawingApp/` (CurveDraw.js)\n" +
+        "   - Manipulator & Freeform 3D Slice: `Library/AccuDrawManipulator.js` (PlaneFlipper3D, Dial3D, ScaleHandles3D, TwoBoneIKSolver3D, SupportSurface3D)\n" +
+        "   - DrawingApp Curves (2D Annotations & Drawstring): `/Users/rob/source/recursi copy/web/DrawingApp/` (CurveDraw.js)\n" +
         "   - accuCad: `accuCad/` (Main.js, BaseController.js, AccuDrawLogic.js, EventHandlers.js)\n" +
-        "   - TouchController: `TouchController/` (TouchController.js, signal-server.js)\n" +
-        "   - Luno Core: `Luno/` (ClientApp.js, OutboxQueue.js, LunoClassPatcher.js)\n" +
-        "• 2. Immediate Engineering Priorities:\n" +
-        "   - Deep Luno Integration: Connect in-situ comments directly to OutboxQueue for instant 1-tap patching.\n" +
-        "   - Revert Aardvark to authentic legacy visual behavior (yellow tag, red outline, original key-ins).\n" +
-        "   - Expand native embedded `accuCad` instances with unified keyboard focus and off-screen suspension.\n" +
-        "   - Decouple toolbars and dialog boxes so canvases and settings can dock independently in the layout."
+        "   - CADCraft Rust Reference (v0.7.0): `/Users/rob/bin/cadcraft_repo`\n" +
+        "   - Bentley iTwin Reference: `/Users/rob/bin/itwin_reference/` (AccuDraw.ts, AccuSnap.ts)\n" +
+        "   - TouchController & Luno Core: `TouchController/`, `Luno/`\n" +
+        "• 2. Immediate Engineering & Architecture Priorities:\n" +
+        "   - Freeform Three.js + LLM Loop: Standardize GLB+Code hybrid prop wrappers (`DropInAsset`), gravity/surface seating (`SupportSurface3D`), and exporting human-adjusted transforms back into LLM prompts.\n" +
+        "   - 2D Annotations & Drawstring Curves: Advance `CurveDraw` (on-curve relaxation + drawstring tether) for smooth mouse-driven 2D annotations alongside 3D modeling.\n" +
+        "   - Explicit-Intent Snapping Standard: Enforce Active Plane Discipline + explicit chorded off-plane snapping across both `Library/cad/` and `Library/AccuDrawManipulator.js` (zero Wreck-It Ralph hover hijacking).\n" +
+        "   - CADCraft External Hook Reference: Keep the 3 Rust PR traits (`PointInterceptor`, `ViewportOverlayPass`, `CommandHintEmitter`) and camera/spline mapping ready whenever pursuing upstream CAD integrations."
       ];
     }
   static p_windowing_1() {
@@ -217,6 +217,18 @@ class CadArchitectureDecisionsContent {
       return [
         "By decoupling windowing and rendering through this matrix, AI coding agents can develop and maintain both native and web targets without branching business logic. The `compassdraw-core` crate remains completely headless (`no_std` compatible pure Rust).",
         "On native desktop systems, `winit` and `wgpu` deliver high-frame-rate, sub-millisecond drawing response with minimal memory footprint. In browser and Electron environments, the same coordinate constraint logic drives WebGL/Three.js viewports and pairs seamlessly with our WebRTC mobile `TouchController` over local Wi-Fi. The draftsperson gets identical single-stroke ergonomics on any machine."
+      ];
+    }
+
+  static sidebar_explicit_ux_law() {
+      return [
+        "The Explicit Interaction Invariant (Anti-Autocomplete Principle):\n" +
+        "• Never Fight the User's Chosen Plane:\n" +
+        "  - If the user is working on a defined plane, passive hover-snaps (like aggressive AccuSnap) must NEVER silently yank coordinates off-plane into background clutter.\n" +
+        "• Explicit Opt-In for Global Point Hunting:\n" +
+        "  - Off-plane 3D snapping occurs only via explicit chorded gestures (`LMB+RMB` / `Ctrl`), explicit Nearest (`N`) ray-curve intersection, or an explicit global-snap toggle.\n" +
+        "• Real-Time Selection Without Hijacking:\n" +
+        "  - Hover feedback may pre-highlight candidates cleanly (as in `TentativeSnap3D` / `AccuDrawManipulator` hover zones), but coordinate authority stays strictly with the user's explicit plane, gravity surface, and locks."
       ];
     }
 }

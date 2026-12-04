@@ -12,9 +12,10 @@ class CadOriginsContent {
         {
           section: 'provenance',
           partLabel: 'Chapter 1 • Origins',
-          title: 'Inventing AccuDraw & SmartLine',
+          title: 'From Ergoman (1986) to AccuDraw & SmartLine (1995)',
           blocks: [
             { id: 'comp_origins_graphic', type: 'component', component: 'CadOriginsGraphicComponent' },
+            { id: 'p_rob_ergoman_origin', type: 'p' },
             { id: 'p_rob_intro_1', type: 'p' },
             { id: 'p_rob_intro_2', type: 'p' },
             { id: 'sidebar_patent_milestone', type: 'sidebar', kicker: 'Intellectual Property', title: 'US Patent #5,754,182 & The 30-Year Moat' }
@@ -33,10 +34,11 @@ class CadOriginsContent {
         {
           section: 'modern_tools',
           partLabel: 'Chapter 1 • Catalysts',
-          title: 'Agentic AI & The Power to Build Alone',
+          title: 'Agentic AI, Half a Million Lines of Code & The 40-Year Revival',
           blocks: [
             { id: 'p_agentic_power_1', type: 'p' },
             { id: 'p_agentic_power_2', type: 'p' },
+            { id: 'sidebar_40_year_arc', type: 'sidebar', kicker: '40-Year Design Arc', title: '1986 Ergoman (Humanscale) → 1995 AccuDraw → 2026 Luno & Three.js' },
             { id: 'quote_origin_verdict', type: 'quote' }
           ]
         }
@@ -49,31 +51,31 @@ class CadOriginsContent {
   }
 
   static p_rob_intro_2() {
-    return [
-      "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I was the sole inventor on an earlier dynamic constraint patent at Intergraph (US Patent #5,371,845). When moving to Bentley, I had to execute a deliberate engineering and intellectual property workaround to ensure our technology was completely clean and unencumbered.",
-      "Rather than relying on passive element inferencing, I invented an active, kinetic floating compass that stayed directly under the cursor, evaluated mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Along with the compass, I designed and patented dynamic on-canvas view controls that let drafters reorient drawing planes in mid-stroke.",
-      "That invention became Bentley Systems' first issued patent in corporate history (US Patent #5,754,182), with myself as sole inventor. It defined the drafting experience of MicroStation 95, PowerDraft, and every subsequent release for over thirty years. It became the definitive usability moat that kept 48 out of 50 State DOTs and global engineering firms loyal, anchoring an estimated $1.2B to $5.54B+ ($2.3B 4-model consensus midpoint) of the company's enterprise valuation today."
-    ];
-  }
+      return [
+        "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I invented the concepts behind AccuDraw while working on **Modelbox** at Intergraph, where I was the sole inventor on an earlier dynamic constraint patent (**US Patent #5,371,845**).",
+        "When moving to Bentley (where I worked from 1994 to 1997), I had to execute a deliberate engineering and intellectual property workaround around my own Intergraph patent so our technology was completely clean and unencumbered. Rather than relying on passive element inferencing, I invented an active, kinetic floating compass that stayed directly under the cursor, evaluated mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Alongside AccuDraw, I built **SmartLine** and the dynamic on-canvas **3D view controls** that let drafters reorient construction planes in mid-stroke.",
+        "That work produced Bentley Systems' earliest patent filings (**US Patent #5,754,182** and **US Patent #5,784,068**, assigned October 1996 with myself as sole inventor). It defined the drafting experience of MicroStation 95, PowerDraft, and every subsequent release—and remarkably, AccuDraw, SmartLine, and the view controls have **hardly been updated since 1997**. Over thirty years, they became the core usability moat that kept 48 out of 50 State DOTs and global engineering firms loyal, anchoring an estimated **$1.2B to $5.54B+** ($2.3B 4-model consensus midpoint) of Bentley's enterprise valuation today."
+      ];
+    }
 
   static sidebar_patent_milestone() {
-    return [
-      "Historical Provenance, Workarounds & Patents:\n" +
-      "• US Patent #5,371,845 (Intergraph Corporation):\n" +
-      "  - Filed Oct 1, 1992; Issued Dec 6, 1994. Sole inventor: Robert J. Brown.\n" +
-      "  - Established early dynamic constraint and graphical alignment techniques.\n" +
-      "• The Engineering Workaround & US Patent #5,754,182 (Bentley Systems):\n" +
-      "  - Filed Jan 19, 1995; Issued May 19, 1998. Sole inventor: Robert J. Brown.\n" +
-      "  - When transitioning to Bentley in 1994, Brown designed around his own prior Intergraph patent by creating an active, kinetic floating orientation frame (AccuDraw), dynamic on-canvas view controls, and neuromuscular single-key shortcuts.\n" +
-      "  - This provided Bentley Systems with clean, unencumbered, sole-inventor intellectual property for its historic first patent.\n" +
-      "• Enterprise Value Contribution (Bentley Systems ~$11B–$12B Market Cap):\n" +
-      "  - Conservative (Anti-Churn Moat): $1.2B – $2.21B.\n" +
-      "  - 4-Model Consensus Midpoint: $2.3B (Claude, Gemini, ChatGPT, Grok).\n" +
-      "  - Core Base Case (State DOT Dominance): $2.7B – $5.54B.\n" +
-      "  - Aggressive Impact Case: $5.54B – $9.97B.\n" +
-      "• Current Status: Both foundational patents have reached statutory expiration, placing the coordinate and constraint mathematics into the public domain."
-    ];
-  }
+      return [
+        "Historical Provenance, Modelbox Workaround & Patents:\n" +
+        "• US Patent #5,371,845 (Intergraph Corporation — Modelbox):\n" +
+        "  - Filed Oct 1, 1992; Issued Dec 6, 1994. Sole inventor: Robert J. Brown.\n" +
+        "  - Originated the Modelbox dynamic constraint and graphical alignment concepts (alongside early curve-drawing ideas that later inspired CurveDraw).\n" +
+        "• The 1994–1997 Bentley Workaround & Patents (#5,754,182 & #5,784,068):\n" +
+        "  - US Patent #5,754,182 (Filed Jan 19, 1995; Issued May 19, 1998) & US Patent #5,784,068 (Assigned Oct 2, 1996). Sole inventor: Robert J. Brown.\n" +
+        "  - When transitioning to Bentley in 1994, Brown designed around his own Intergraph patent by creating an active, kinetic floating orientation frame (AccuDraw), SmartLine, dynamic on-canvas 3D view controls, and single-keystroke shortcuts.\n" +
+        "  - Provided Bentley Systems with clean, unencumbered, sole-inventor IP—and the core interaction model has remained virtually untouched for 30+ years.\n" +
+        "• Enterprise Value Contribution (Bentley Systems ~$11B–$12B Market Cap):\n" +
+        "  - Conservative (Anti-Churn Moat): $1.2B – $2.21B.\n" +
+        "  - 4-Model Consensus Midpoint: $2.3B (Claude, Gemini, ChatGPT, Grok).\n" +
+        "  - Core Base Case (State DOT Dominance): $2.7B – $5.54B.\n" +
+        "  - Aggressive Impact Case: $5.54B – $9.97B.\n" +
+        "• Current Status: These foundational patents have completed their 20-year statutory terms, placing the core compass mathematics cleanly into the public domain."
+      ];
+    }
   static p_bentley_playbook_1() {
     return [
       "There is a fascinating historical parallel to what I am doing today. Back in the 1980s, Intergraph dominated high-end infrastructure CAD on proprietary Unix graphics workstations that cost tens of thousands of dollars. Bentley Systems built its initial success through a brilliant technological transition: they made software that allowed those same Intergraph IGDS workflows and files to run smoothly on standard, inexpensive personal computers. They didn't destroy Intergraph; they expanded the entire market by making powerful CAD accessible on commodity PC hardware."
@@ -101,16 +103,33 @@ class CadOriginsContent {
   }
 
   static p_agentic_power_2() {
-    return [
-      "In just a matter of weeks, I was able to build `accuCad`—a working 3D WebGL implementation of AccuDraw, tentative snapping, and drawing tools running right in the browser. Furthermore, solid open-source geometric libraries and WebGPU capabilities are maturing rapidly. The barrier to entry has collapsed. By pairing my original interaction design with modern AI-accelerated development, I can build an open, accessible CAD platform from first principles."
-    ];
-  }
-
+      return [
+        "Over the past year alone, using **Luno** and this living documentation architecture, I have produced roughly **half a million lines of code**—not by typing every line by hand, of course, but by directing LLMs through tight architectural specifications, surgical method patches, and interactive 3D feedback.",
+        "In a matter of weeks, I built `accuCad`, revived **Ergoman** as a composable Three.js `Human` system with IK and cross-rig animation retargeting, wired freeform Three.js worlds with `.glb` alteration wrappers and gravity seating, and built the drawstring `CurveDraw` engine. The barrier to entry has collapsed: a single industrial designer and spatial UX architect can now build and test an entire ecosystem from first principles."
+      ];
+    }
   static quote_origin_verdict() {
     return [
       "Bentley broadened the CAD world thirty years ago by bringing workstation power to the PC. Today, expired patents and agentic AI allow me to bring that same drafting freedom to the open web."
     ];
   }
+
+  static p_rob_ergoman_origin() {
+      return [
+        "My path into CAD ergonomics actually started years before AccuDraw. From **1986 to 1988**, while I was in industrial design school, I worked as a co-op in the Industrial Design Department at **Intergraph** and built **Ergoman**—an articulated 3D human-factors model grounded in **Henry Dreyfuss Associates' *Humanscale*** anthropometric guides. Ergoman circulated so widely around Intergraph that it became my first claim to fame and was the main reason Intergraph hired me full-time in **1990**.",
+        "Nearly forty years later, I am picking that human-modeling thread back up in Three.js (`Human`). What is remarkable about combining that industrial-design foundation with modern AI is how far it goes: I can feed external human models and motion clips (like a **Samba dance** animation) into the pipeline and retarget them cleanly onto any of our human rigs—an extraordinary leap from the static anthropometric mannequins of the 1980s."
+      ];
+    }
+
+  static sidebar_40_year_arc() {
+      return [
+        "The 40-Year Human-Factors & Spatial UX Continuum:\n" +
+        "• 1986–1988 (Intergraph Co-op): Built **Ergoman** from Henry Dreyfuss Associates' *Humanscale* while in industrial design school.\n" +
+        "• 1990–1993 (Intergraph Full-Time): Hired largely on Ergoman's circulation; conceived Modelbox dynamic constraints (US Patent #5,371,845) and early curve ideas.\n" +
+        "• 1994–1997 (Bentley Systems): Engineered around Intergraph patent to invent **AccuDraw**, **SmartLine**, and **3D View Controls** (US Patents #5,754,182 & #5,784,068)—generating a multi-billion dollar moat barely updated since 1997.\n" +
+        "• 2025–2026 (Luno + Three.js + AI): Built Luno (~500,000 lines of LLM-co-authored code in a year), reviving Ergoman (`Human` + Samba/IK retargeting), freeform GLB+code 3D worlds with gravity seating, and drawstring 2D curves."
+      ];
+    }
 }
 
 globalThis.CadOriginsContent = CadOriginsContent;

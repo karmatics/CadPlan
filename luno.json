@@ -28,13 +28,10 @@
     "js/CadAnimatedSvgCompassLab.js",
     "js/CadIsolatedCompass3DComponent.js",
     "js/CadModelStudioComponent.js",
-    "js/CadZPlaneElevationLab.js",
-    "js/CadTransformGymLab.js",
     "js/CadNearestIntersectionLab.js",
     "js/CadSurfaceNormalLab.js",
     "js/CadSmartKeyinLab.js",
     "js/CadTangentArcSwingLab.js",
-    "js/Cad3DSmartLineLab.js",
     "js/CadVideoClipComponent.js",
     "js/CadCurveDrawerContent.js",
     "js/CadTouchP2PContent.js",
@@ -75,7 +72,6 @@
     "js/CadTouchPairingDialog.js",
     "js/CadPromptBundlerDialog.js",
     "ModelLoader.js",
-    "Simple3dShapes.js",
     "CadPlan.js",
     "js/CadPlanContentConverter.js"
   ],
@@ -83,6 +79,7 @@
     "DomBasics.js",
     "UITools.js",
     "ThreeJSLoader.js",
+    "Simple3dShapes.js",
     "AccuDrawManipulator.js",
     "DocumentReader.js",
     "VideoPlayer.js",
@@ -123,8 +120,7 @@
       "CadPlan/js/CadStudioDemoComponent.js",
       "CadPlan/js/CadIsolatedCompass3DComponent.js",
       "CadPlan/js/CadModelStudioComponent.js",
-      "CadPlan/js/TentativeSnappingLab.js",
-      "CadPlan/js/Cad3DSmartLineLab.js"
+      "CadPlan/js/TentativeSnappingLab.js"
     ],
     "cadcraft-bridge": [
       "CadPlan/luno.json",

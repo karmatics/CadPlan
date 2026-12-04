@@ -48,12 +48,13 @@ class CadCurveDrawerContent {
         }
       ];
     }
-  static p_curve_modalities_1() {
-    return [
-      "For forty years, digital curve creation has been held hostage by the standard Bézier 'pen tool' found in Illustrator, Photoshop, AutoCAD, and CorelDRAW. To draw a curve, you click an anchor, hold the mouse down, drag an invisible off-curve tangent handle into empty space, release, click another point, drag another handle, and hope the resulting arc resembles what you had in your head. Nobody thinks in off-curve tangent handles. When an artist sketches on paper, their pencil follows the line itself."
-    ];
-  }
 
+  static p_curve_modalities_1() {
+      return [
+        "For forty years, digital curve creation has been held hostage by the standard Bézier 'pen tool' found in Illustrator, Photoshop, AutoCAD, and CorelDRAW. To draw a curve, you click an anchor, hold the mouse down, drag an invisible off-curve tangent handle into empty space, release, click another point, drag another handle, and hope the resulting arc resembles what you had in your head. Nobody thinks in off-curve tangent handles.",
+        "I actually had early ideas about a much more intuitive approach to curve drawing back when I was at **Intergraph**, though those ideas never made it into **SmartLine** at Bentley. Today, I am reviving and expanding them—with a particular focus on **2D annotations** and expressive sketching alongside 3D modeling. In many ways, this dual-modality system serves as a digital successor to the flexible **adjustable curves** we used to bend and trace on paper drafting boards."
+      ];
+    }
   static p_curve_modalities_2() {
     return [
       "In my software architecture, I solved this by developing two completely distinct, revolutionary curve modalities:",
@@ -78,11 +79,11 @@ class CadCurveDrawerContent {
   }
 
   static p_string_drag_1() {
-    return [
-      "The kinetic tether modality solves the fundamental problem of freehand digital drawing: mouse and stylus hand jitter. When someone attempts to draw a smooth curve by freehand dragging, human micro-tremors introduce high-frequency wobbles that naive polynomial smoothers distort into muddy lumps."
-    ];
-  }
-
+      return [
+        "The kinetic tether ('drawstring') modality solves the fundamental physical limitation of drawing smooth curves with a computer mouse. Compared to holding a real pen on paper, a mouse is notoriously hard to control during continuous strokes—tiny side-to-side hand tremors and desk friction introduce high-frequency wobbles that ruin freehand arcs and make point-by-point clicking tedious.",
+        "By towing the curve tip behind an adjustable virtual drawstring (`Ctrl` to set string length and aim), the tether acts as a mechanical low-pass filter: it absorbs those micro side-to-side mouse motions while letting you sweep out fluid, controlled curves in one continuous drag. In practice, it works even better than physical adjustable drafting curves on paper because you can instantaneously lengthen or shorten the string, or hold `Shift` to push backward along the path, erase a kink, re-aim, and keep pulling."
+      ];
+    }
   static p_string_drag_2() {
     return [
       "With the kinetic string-drag, the string length establishes a mechanical low-pass filter: a 50-pixel string absorbs hand fluctuations while maintaining the overall sweeping arc. If you make a mistake, you don't hit `Ctrl+Z` to destroy the whole line; you simply press `Shift` and push the mouse backward. The tip backtracks along its trajectory, unwinding recent points. You re-orient the string in the direction you want, release `Shift`, and continue pulling."

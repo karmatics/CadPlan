@@ -8,107 +8,131 @@ class CadITwinParityContent {
   }
 
   static manifest() {
-          return [
-            {
-              section: 'universal_converter_top',
-              partLabel: 'Chapter 10 • Transformation Lab',
-              title: 'Universal Arc & Coordinate Transformation Engine',
-              blocks: [
-                { id: 'comp_coordinate_converter', type: 'component', component: 'CadCoordinateConverterLab' }
-              ]
-            },
-            {
-              section: 'smart_keyin_lab_top',
-              partLabel: 'Chapter 10 • SmartKeyin & Backspace',
-              title: 'Directional Sign Inference & CAD Smart Backspace Laboratory',
-              blocks: [
-                { id: 'comp_smart_keyin_lab', type: 'component', component: 'CadSmartKeyinLab' }
-              ]
-            },
-            {
-              section: 'tangent_arc_swing_top',
-              partLabel: 'Chapter 10 • Tangent Arc Physics',
-              title: 'Closest-Point Sweep Principle & Tangent Arc Swing Studio',
-              blocks: [
-                { id: 'comp_tangent_arc_swing_lab', type: 'component', component: 'CadTangentArcSwingLab' }
-              ]
-            },
-            {
-              section: 'itwin_audit',
-              partLabel: 'Chapter 10 • Lineage',
-              title: 'Inside Bentley iTwin AccuDraw.ts (3,862 Lines)',
-              blocks: [
-                { id: 'p_itwin_1', type: 'p' },
-                { id: 'p_itwin_2', type: 'p' },
-                { id: 'sidebar_itwin_architecture', type: 'sidebar', kicker: 'iTwin Symbols', title: 'AccuDraw.ts & AccuSnap.ts Core Topology' }
-              ]
-            },
-            {
-              section: 'smartline_spec',
-              partLabel: 'Chapter 10 • SmartLine',
-              title: 'The SmartLine Continuous Chaining State Machine',
-              blocks: [
-                { id: 'comp_3d_smartline_lab', type: 'component', component: 'Cad3DSmartLineLab' },
-                { id: 'comp_svg_smartline_lab', type: 'component', component: 'SvgSmartLineLab' },
-                { id: 'p_smartline_1', type: 'p' },
-                { id: 'p_smartline_2', type: 'p' },
-                { id: 'sidebar_smartline_transitions', type: 'sidebar', kicker: 'State Machine', title: 'SmartLine Continuous Geometry Transitions' },
-                { id: 'p_smartline_3', type: 'p' }
-              ]
-            },
-            {
-              section: 'surface_and_state',
-              partLabel: 'Chapter 10 • Surface Kinematics & State',
-              title: 'Surface Normal Alignment (Q), Transactional Undo & winit Key Interception',
-              blocks: [
-                { id: 'p_surface_normal_1', type: 'p' },
-                { id: 'sidebar_surface_normal_math', type: 'sidebar', kicker: 'Gram-Schmidt Math', title: '3D Face Normal Derivation & Non-Flipping Axes' },
-                { id: 'p_state_stack_1', type: 'p' },
-                { id: 'sidebar_smart_backspace_winit', type: 'sidebar', kicker: 'Event Interception', title: 'Single-Stroke Typing & Smart Backspace in winit' }
-              ]
-            },
-            {
-              section: 'fillet_comparison',
-              partLabel: 'Chapter 10 • Mathematics',
-              title: 'Fillet Geometry: CADCraft Newton-Raphson vs. Analytic Bisector',
-              blocks: [
-                { id: 'p_fillet_comp_1', type: 'p' },
-                { id: 'p_fillet_comp_2', type: 'p' },
-                { id: 'sidebar_fillet_comparison', type: 'sidebar', kicker: 'Algorithm Audit', title: 'CornerFit (Rust) vs. RoundingUtils3D (JS)' }
-              ]
-            },
-            {
-              section: 'smart_keyin',
-              partLabel: 'Chapter 10 • Ergonomics',
-              title: 'SmartKeyin: Directional Sign Inference & SavedState',
-              blocks: [
-                { id: 'p_smart_keyin_1', type: 'p' },
-                { id: 'p_smart_keyin_2', type: 'p' },
-                { id: 'sidebar_smart_keyin_math', type: 'sidebar', kicker: 'Math & State Stack', title: 'SmartKeyin Quadrant Inference & SavedState' }
-              ]
-            },
-            {
-              section: 'mcp_agents',
-              partLabel: 'Chapter 10 • AI Agents',
-              title: 'MCP Autonomous Drafting & Compass Constraints',
-              blocks: [
-                { id: 'p_mcp_agent_spec_1', type: 'p' },
-                { id: 'p_mcp_agent_spec_2', type: 'p' },
-                { id: 'sidebar_mcp_compass_tools', type: 'sidebar', kicker: 'Agent API', title: 'Model Context Protocol Compass Endpoints' }
-              ]
-            },
-            {
-              section: 'rust_core',
-              partLabel: 'Chapter 10 • Rust Blueprint',
-              title: 'compassdraw-core: The Headless Rust Crate',
-              blocks: [
-                { id: 'p_rust_crate_1', type: 'p' },
-                { id: 'p_rust_crate_2', type: 'p' },
-                { id: 'sidebar_rust_crate_api', type: 'sidebar', kicker: 'Rust Architecture', title: 'compassdraw-core Crate Specification' }
-              ]
-            }
-          ];
+      return [
+        {
+          section: 'universal_converter_top',
+          partLabel: 'Chapter 10 • Transformation Lab',
+          title: 'Universal Arc & Coordinate Transformation Engine',
+          blocks: [
+            { id: 'comp_coordinate_converter', type: 'component', component: 'CadCoordinateConverterLab' }
+          ]
+        },
+        {
+          section: 'smart_keyin_lab_top',
+          partLabel: 'Chapter 10 • SmartKeyin & Backspace',
+          title: 'Directional Sign Inference & CAD Smart Backspace Laboratory',
+          blocks: [
+            { id: 'comp_smart_keyin_lab', type: 'component', component: 'CadSmartKeyinLab' }
+          ]
+        },
+        {
+          section: 'tangent_arc_swing_top',
+          partLabel: 'Chapter 10 • Tangent Arc Physics',
+          title: 'Closest-Point Sweep Principle & Tangent Arc Swing Studio',
+          blocks: [
+            { id: 'comp_tangent_arc_swing_lab', type: 'component', component: 'CadTangentArcSwingLab' }
+          ]
+        },
+        {
+          section: 'itwin_audit',
+          partLabel: 'Chapter 10 • Lineage & Industry Reality',
+          title: 'Inside Bentley iTwin AccuDraw.ts (3,862 Lines) & The Real-World Status of iTwin',
+          blocks: [
+            { id: 'p_itwin_1', type: 'p' },
+            { id: 'p_itwin_ecosystem_reality', type: 'p' },
+            { id: 'p_itwin_2', type: 'p' },
+            { id: 'sidebar_itwin_architecture', type: 'sidebar', kicker: 'iTwin Symbols', title: 'AccuDraw.ts & AccuSnap.ts Core Topology' }
+          ]
+        },
+        {
+          section: 'accusnap_audit',
+          partLabel: 'Chapter 10 • Explicit Snapping Critique',
+          title: 'AccuSnap.ts Audit: Why Passive Hover-Snapping Fights AccuDraw',
+          blocks: [
+            { id: 'p_snap_pipeline_1', type: 'p' },
+            { id: 'p_snap_pipeline_2', type: 'p' },
+            { id: 'sidebar_accusnap_pipeline', type: 'sidebar', kicker: 'Snapping Critique', title: 'AccuSnap Aggressive Autocomplete vs. Explicit Tentative Chords' }
+          ]
+        },
+        {
+          section: 'smartline_spec',
+          partLabel: 'Chapter 10 • SmartLine',
+          title: 'The SmartLine Continuous Chaining State Machine',
+          blocks: [
+            { id: 'comp_3d_smartline_lab', type: 'component', component: 'Cad3DSmartLineLab' },
+            { id: 'comp_svg_smartline_lab', type: 'component', component: 'SvgSmartLineLab' },
+            { id: 'p_smartline_1', type: 'p' },
+            { id: 'p_smartline_2', type: 'p' },
+            { id: 'sidebar_smartline_transitions', type: 'sidebar', kicker: 'State Machine', title: 'SmartLine Continuous Geometry Transitions' },
+            { id: 'p_smartline_3', type: 'p' }
+          ]
+        },
+        {
+          section: 'plane_math_and_hints',
+          partLabel: 'Chapter 10 • Plane Math & Hints',
+          title: 'Rotate Quick (RQ), Rotate Axes (RA), Z-Lock & AccuDrawHintBuilder',
+          blocks: [
+            { id: 'p_plane_math_1', type: 'p' },
+            { id: 'p_plane_math_2', type: 'p' },
+            { id: 'sidebar_plane_math_code', type: 'sidebar', kicker: 'Z-Lock & Plane Math', title: 'Perpendicular Normal Drop vs. Camera Raycast' },
+            { id: 'p_hint_protocol_1', type: 'p' },
+            { id: 'p_hint_protocol_2', type: 'p' },
+            { id: 'sidebar_hint_protocol', type: 'sidebar', kicker: 'Hint Protocol', title: 'AccuDrawHintBuilder & Independent Flags' }
+          ]
+        },
+        {
+          section: 'surface_and_state',
+          partLabel: 'Chapter 10 • Surface Kinematics & State',
+          title: 'Surface Normal Alignment (Q), Transactional Undo & winit Key Interception',
+          blocks: [
+            { id: 'p_surface_normal_1', type: 'p' },
+            { id: 'sidebar_surface_normal_math', type: 'sidebar', kicker: 'Gram-Schmidt Math', title: '3D Face Normal Derivation & Non-Flipping Axes' },
+            { id: 'p_state_stack_1', type: 'p' },
+            { id: 'sidebar_smart_backspace_winit', type: 'sidebar', kicker: 'Event Interception', title: 'Single-Stroke Typing & Smart Backspace in winit' }
+          ]
+        },
+        {
+          section: 'fillet_comparison',
+          partLabel: 'Chapter 10 • Mathematics',
+          title: 'Fillet Geometry: CADCraft Newton-Raphson vs. Analytic Bisector',
+          blocks: [
+            { id: 'p_fillet_comp_1', type: 'p' },
+            { id: 'p_fillet_comp_2', type: 'p' },
+            { id: 'sidebar_fillet_comparison', type: 'sidebar', kicker: 'Algorithm Audit', title: 'CornerFit (Rust) vs. RoundingUtils3D (JS)' }
+          ]
+        },
+        {
+          section: 'smart_keyin',
+          partLabel: 'Chapter 10 • Ergonomics',
+          title: 'SmartKeyin: Directional Sign Inference & SavedState',
+          blocks: [
+            { id: 'p_smart_keyin_1', type: 'p' },
+            { id: 'p_smart_keyin_2', type: 'p' },
+            { id: 'sidebar_smart_keyin_math', type: 'sidebar', kicker: 'Math & State Stack', title: 'SmartKeyin Quadrant Inference & SavedState' }
+          ]
+        },
+        {
+          section: 'mcp_agents',
+          partLabel: 'Chapter 10 • AI Agents',
+          title: 'MCP Autonomous Drafting & Compass Constraints',
+          blocks: [
+            { id: 'p_mcp_agent_spec_1', type: 'p' },
+            { id: 'p_mcp_agent_spec_2', type: 'p' },
+            { id: 'sidebar_mcp_compass_tools', type: 'sidebar', kicker: 'Agent API', title: 'Model Context Protocol Compass Endpoints' }
+          ]
+        },
+        {
+          section: 'rust_core',
+          partLabel: 'Chapter 10 • Rust Blueprint',
+          title: 'compassdraw-core: The Headless Rust Crate',
+          blocks: [
+            { id: 'p_rust_crate_1', type: 'p' },
+            { id: 'p_rust_crate_2', type: 'p' },
+            { id: 'sidebar_rust_crate_api', type: 'sidebar', kicker: 'Rust Architecture', title: 'compassdraw-core Crate Specification' }
+          ]
         }
+      ];
+    }
   static p_itwin_1() {
     return [
       "With the direct download of Bentley's `@itwin/core-frontend` production source into our workspace (`itwin_reference/AccuDraw.ts` and `AccuSnap.ts`), we can compare my original 1990s C implementation, our modern WebGL `accuCad` prototype, and Bentley's active 3,862-line TypeScript engine side-by-side."
@@ -485,30 +509,30 @@ class CadITwinParityContent {
 
   static p_snap_pipeline_1() {
       return [
-        "In `itwin_reference/AccuSnap.ts` (1,352 lines), Bentley separates snapping into two synchronized subsystems: passive proximity pre-highlighting (`AccuSnap`) and active coordinate capture (`TentativePoint`).",
-        "When the mouse moves freely, `AccuSnap.testHit` fires screen-space proximity tests against geometric display paths. When a valid vertex or edge falls within the snap aperture, it builds a `SnapDetail` and pre-highlights the element."
+        "In `itwin_reference/AccuSnap.ts` (1,352 lines), Bentley wired real-time element hover-locate directly into automatic running snapping. While the core impulse came from early real-time element-selection experiments I had done at Bentley, the shipping AccuSnap architecture inverted the relationship between user intent and geometry.",
+        "Whenever the mouse moves across a viewport, `AccuSnap.testHit` continuously hunts across all visible reference geometry inside a screen aperture and tries to pre-latch a `SnapDetail`. When you have explicitly locked yourself onto a construction plane, letting passive hover-snapping silently yank your point off-plane into background linework turns crowded drawings into a nightmare—behaving like the aggressive autocomplete in *Wreck-It Ralph* that keeps trying to finish people's sentences for them and gets them wrong."
       ];
     }
 
   static p_snap_pipeline_2() {
       return [
-        "When the user initiates a tentative point (via chorded click or shortcut), `AccuSnap` promotes the active `SnapDetail` into `IModelApp.tentativePoint`. This immediately calls `AccuDraw.onTentative()`, anchors the compass origin, and renders the 3-axis Mini-Jack cursor.",
-        "In `accuCad/js/TentativePointHandler.js`, we implemented the identical dual-phase pipeline: standard 3D raycasting with a 10-pixel screen-space segment fallback (`_findClosestElementByScreenSegments`) for reliable wireframe picking."
+        "By contrast, our architecture separates **explicit off-plane snapping** from **active plane tracking**. In `accuCad/js/TentativePointHandler.js` and `Library/AccuDrawManipulator.js` (`TentativeSnap3D`), free cursor motion respects the plane you chose (`T`, `F`, `S`, `V`, `Q`, or `RA`).",
+        "Only when the user performs an **explicit gesture**—a 50ms two-button Tentative Chord (`LMB+RMB`), `Ctrl`-hover, or an opt-in global snap mode—does the engine reach off-plane using 3D raycasting plus a screen-space segment fallback (`_findClosestElementByScreenSegments`) to preview a 3-axis Mini-Jack. Even then, snapping never hijacks your compass origin or construction plane unless you explicitly press `O` / `G` or `Q`."
       ];
     }
 
   static sidebar_accusnap_pipeline() {
       return [
-        "AccuSnap Snapping Architecture (itwin_reference/AccuSnap.ts):\n" +
-        "• Dual-Phase Latching:\n" +
-        "  1. Passive Discovery: `AccuSnap.testHit()` scans candidate geometry within screen-space aperture.\n" +
-        "  2. Active Tentative: Mouse chord promotes candidate to `IModelApp.tentativePoint`.\n" +
-        "• `SnapDetail`: Records snap mode, element handle, world hit point, and normal vector.\n" +
-        "• AccuDraw Handshake: `AccuDraw.onTentative()` grabs focus and updates the kinetic origin.\n" +
-        "• Reset Cascade: Right-click calls `tentativePoint.clear(true)`, cleanly releasing the anchor."
+        "AccuSnap.ts vs. Explicit Chorded Snapping:\n" +
+        "• Bentley AccuSnap (`itwin_reference/AccuSnap.ts`):\n" +
+        "  - Passive Hover Hijacking: `AccuSnap.testHit()` constantly grabs nearby keypoints on every mouse move.\n" +
+        "  - The 'Wreck-It Ralph Autocomplete' Failure: Yanks points off the user's explicit construction plane in dense drawings, forcing users to fight or disable AccuSnap.\n" +
+        "• CompassDraw / accuCad Rule (`TentativePointHandler.js` & `TentativeSnap3D`):\n" +
+        "  - Active Plane Discipline: Free cursor motion stays strictly coplanar with the active plane.\n" +
+        "  - Explicit Off-Plane Escalation: 50ms Chord (`LMB+RMB`) or explicit toggle required to pull points from arbitrary 3D elements.\n" +
+        "  - Non-Destructive Preview: Mini-Jack shows candidate snap without moving origin (`O`/`G`) or rotating plane."
       ];
     }
-
   static p_surface_normal_1() {
       return [
         "A primary capability proven in our `accuCad` prototype is **Instant Surface Normal Alignment (`Q`)**. When drafting in 3D, a user clicks or tentative-snaps onto an angled face of a 3D solid or imported assembly, and taps `Q`. The compass immediately tilts flush against that surface.",
@@ -575,6 +599,13 @@ class CadITwinParityContent {
         "```\n" +
         "• Zero Double-Typing: Eliminates key conflicts between AccuDraw and CADCraft.\n" +
         "• Seamless Dimension Trimming: Smart Backspace allows rounding live measurements on the fly."
+      ];
+    }
+
+  static p_itwin_ecosystem_reality() {
+      return [
+        "Looking past Bentley's marketing materials clarifies a curious industry paradox: why iTwin feels practically invisible in the broader developer world despite years of promotion, yet remains active deep inside Bentley's enterprise stack. As an open third-party developer ecosystem (`iTwin/itwinjs-core`, ~744 GitHub stars), iTwin never caught grassroots mindshare—which is a major reason Bentley **acquired Cesium** in 2024 (combining them in SEC filings as the *Cesium and iTwin Platform*), divested its consulting arm Cohesive in 2026, and quietly tucked iTwin underneath **Bentley Infrastructure Cloud**, **SYNCHRO Control**, and **Asset Analytics** as backend federation and browser-review plumbing.",
+        "Crucially, Bentley never rebuilt MicroStation's interactive CAD authoring tools on the web. Desktop MicroStation, OpenRoads, and OpenBuildings remain the actual geometry factories. Instead, Bentley packaged MicroStation CONNECT's C++ core (`GeomLibs`, `ECDb`, `BeSQLite`) into Node native addons (`imodel-native`), manually ported `GeomLibs` into TypeScript (`@itwin/core-geometry`) for 60 FPS browser snapping and clipping, and **ported my 1995 `AccuDraw.ts`, `AccuSnap.ts`, and `ViewTool` interaction conventions** into `@itwin/core-frontend`—where Bentley engineers in 2026 are still explicitly sticking with 1995 MicroStation conventions."
       ];
     }
 }
