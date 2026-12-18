@@ -163,7 +163,7 @@ sendDrag(dx, dy) {
       statusMessage = makeElement('span', { style: { color: '#94a3b8' } }, 'Status: 2 distinct mutations staged. Ready to synthesize recombination prompt.'),
       makeElement('span', { style: { color: '#c084fc', fontWeight: 'bold' } }, '🧬 Recombination: 0 Git Merge Conflicts')
     ]);
-    let statusMessage;
+    var statusMessage;
     wrap.appendChild(monitor);
 
     container.appendChild(wrap);

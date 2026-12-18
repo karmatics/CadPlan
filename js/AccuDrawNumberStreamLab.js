@@ -44,7 +44,7 @@ class AccuDrawNumberStreamLab {
           makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Type V + #0-9 (Scale), S + #0-9 (Size), or digits')
         ])
       ]);
-      let btnMute;
+      var btnMute;
       let synthMuted = false;
       wrap.appendChild(header);
 

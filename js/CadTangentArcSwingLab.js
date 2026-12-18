@@ -152,7 +152,7 @@ class CadTangentArcSwingLab {
       bulgeFactorLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold' } }, 'DXF Bulge tan(θ/4): +0.4142'),
       exitTangentLabel = makeElement('div', { style: { color: '#f59e0b' } }, 'Exit Tangent Vector: [0.00, -1.00]')
     ]);
-    let sweepAngleLabel, arcRadiusLabel, bulgeFactorLabel, exitTangentLabel;
+    var sweepAngleLabel, arcRadiusLabel, bulgeFactorLabel, exitTangentLabel;
     rightCol.appendChild(telemetryCard);
 
     // Closest-Point Principle Card

@@ -9,61 +9,60 @@ class CompassSkinAddons {
    * visual presentation dynamically at runtime via simple composition.
    */
 
-  /**
-   * Non-invasively attaches an external 3D visual decorator to an AccuDraw instance.
-   * If the decorator is removed, the compass reverts instantly to its lean baseline.
-   */
   static attachDecorator(accuDraw, decoratorKey = 'default', options = {}) {
-    if (!accuDraw || !accuDraw.compassGroup) return;
-    const THREE = globalThis.THREE || window.THREE;
-    if (!THREE) return;
+      const hostGroup = accuDraw?.compassGroup || accuDraw?.group || accuDraw?.getObject3D?.();
+      if (!accuDraw || !hostGroup) return;
+      const THREE = globalThis.THREE || window.THREE;
+      if (!THREE) return;
 
-    // 1. Detach and dispose any active external decorator group
-    if (accuDraw._activeDecoratorGroup) {
-      accuDraw.compassGroup.remove(accuDraw._activeDecoratorGroup);
-      accuDraw._activeDecoratorGroup.traverse(child => {
-        if (child.geometry) child.geometry.dispose();
-        if (child.material) {
-          if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
-          else child.material.dispose();
-        }
-      });
-      accuDraw._activeDecoratorGroup = null;
-      accuDraw._decoratorAnimationTick = null;
+      if (accuDraw._activeDecoratorGroup) {
+        hostGroup.remove(accuDraw._activeDecoratorGroup);
+        accuDraw._activeDecoratorGroup.traverse(child => {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            if (Array.isArray(child.material)) child.material.forEach(m => m.dispose());
+            else child.material.dispose();
+          }
+        });
+        accuDraw._activeDecoratorGroup = null;
+        accuDraw._decoratorAnimationTick = null;
+      }
+
+      if (!decoratorKey || decoratorKey === 'default') {
+        CompassSkinAddons._setBaselineCoreVisibility(accuDraw, true);
+        return;
+      }
+
+      const decoratorGroup = new THREE.Group();
+      decoratorGroup.name = `ext_decorator_${decoratorKey}`;
+      decoratorGroup.userData.isPickable = false;
+      decoratorGroup.userData.isCompassPart = true;
+
+      if (decoratorKey === 'steampunk') {
+        CompassSkinAddons._setBaselineCoreVisibility(accuDraw, false);
+        CompassSkinAddons._mountSteampunkFlywheel(decoratorGroup, THREE, accuDraw, options);
+      } else if (decoratorKey === 'artnouveau') {
+        CompassSkinAddons._setBaselineCoreVisibility(accuDraw, false);
+        CompassSkinAddons._mountArtNouveauVines(decoratorGroup, THREE, accuDraw, options);
+      } else if (decoratorKey === 'cyberpunk') {
+        CompassSkinAddons._setBaselineCoreVisibility(accuDraw, true);
+        CompassSkinAddons._mountCyberpunkHologram(decoratorGroup, THREE, accuDraw, options);
+      }
+
+      hostGroup.add(decoratorGroup);
+      accuDraw._activeDecoratorGroup = decoratorGroup;
     }
-
-    // Baseline Mode: ensure clean core visuals are visible
-    if (!decoratorKey || decoratorKey === 'default') {
-      CompassSkinAddons._setBaselineCoreVisibility(accuDraw, true);
-      return;
-    }
-
-    // 2. Instantiate isolated decorator group
-    const decoratorGroup = new THREE.Group();
-    decoratorGroup.name = `ext_decorator_${decoratorKey}`;
-
-    if (decoratorKey === 'steampunk') {
-      CompassSkinAddons._setBaselineCoreVisibility(accuDraw, false);
-      CompassSkinAddons._mountSteampunkFlywheel(decoratorGroup, THREE, accuDraw, options);
-    } else if (decoratorKey === 'artnouveau') {
-      CompassSkinAddons._setBaselineCoreVisibility(accuDraw, false);
-      CompassSkinAddons._mountArtNouveauVines(decoratorGroup, THREE, accuDraw, options);
-    } else if (decoratorKey === 'cyberpunk') {
-      CompassSkinAddons._setBaselineCoreVisibility(accuDraw, true);
-      CompassSkinAddons._mountCyberpunkHologram(decoratorGroup, THREE, accuDraw, options);
-    }
-
-    accuDraw.compassGroup.add(decoratorGroup);
-    accuDraw._activeDecoratorGroup = decoratorGroup;
-  }
 
   static _setBaselineCoreVisibility(accuDraw, isVisible) {
-    if (accuDraw.xTick) accuDraw.xTick.visible = isVisible;
-    if (accuDraw.yTick) accuDraw.yTick.visible = isVisible;
-    if (accuDraw.zTick) accuDraw.zTick.visible = isVisible;
-    if (accuDraw.squircleMesh) accuDraw.squircleMesh.visible = isVisible;
-  }
-
+      if (!accuDraw) return;
+      const vis = Boolean(isVisible);
+      if (accuDraw.marker3D?.getObject3D?.()) accuDraw.marker3D.getObject3D().visible = vis;
+      if (accuDraw.decorationsGroup) accuDraw.decorationsGroup.visible = vis;
+      if (accuDraw.xTick) accuDraw.xTick.visible = vis;
+      if (accuDraw.yTick) accuDraw.yTick.visible = vis;
+      if (accuDraw.zTick) accuDraw.zTick.visible = vis;
+      if (accuDraw.squircleMesh) accuDraw.squircleMesh.visible = vis;
+    }
   /**
    * EXTERNAL OVERRIDE 1: Steampunk Mechanical Flywheel
    * Attaches external 3D extruded brass gears with rotational momentum physics.

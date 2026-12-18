@@ -48,8 +48,7 @@ class CurveDrawerLabComponent {
           onclick: () => setToolMode('3d')
         }, '🌐 3D Spline & Parallax (accuCad)')
       ]);
-      let btnPoints, btnTether, btn3D;
-
+      var btnPoints, btnTether, btn3D;
       const statusEl = makeElement('span', {
         id: 'curve-lab-status',
         style: { fontSize: '11px', fontFamily: 'monospace', color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '3px 8px', borderRadius: '12px' }

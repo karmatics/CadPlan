@@ -59,7 +59,7 @@ class CadChoreographyDemoComponent {
         ])
       ])
     ]);
-    let btnPlay, scenarioSelect;
+    var btnPlay, scenarioSelect;
     wrap.appendChild(toolbar);
 
     const canvasMount = makeElement('div', {

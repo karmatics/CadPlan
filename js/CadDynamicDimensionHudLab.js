@@ -93,7 +93,7 @@ class CadDynamicDimensionHudLab {
       dimensionReadout = makeElement('div', {}, 'DX: +0.0000 | DY: +0.0000 | DZ: +0.0000'),
       polarReadout = makeElement('div', { style: { color: '#f59e0b', fontSize: '10px' } }, 'Dist: 0.0000 | Angle: 0.00°')
     ]);
-    let dimensionReadout, polarReadout;
+    var dimensionReadout, polarReadout;
     wrap.appendChild(overlay);
 
     container.appendChild(wrap);

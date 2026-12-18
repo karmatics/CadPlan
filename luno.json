@@ -1,7 +1,7 @@
 {
   "name": "CadPlan",
-  "version": "1.9.29",
-  "description": "CAD Architecture, AccuDraw Provenance, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
+  "version": "1.9.36",
+  "description": "CAD Architecture, AccuDraw Provenance, 1995–1996 Magazine Archive, Grand Tour Director, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
   "type": "luno-web-app",
   "mainClass": "CadPlan",
   "entrypoint": {
@@ -11,6 +11,13 @@
   },
   "main": [
     "js/SquircleArc.js",
+    "js/CompassSkinAddons.js",
+    "js/CompassSkinDemos.js",
+    "js/CadChoreographyEngine.js",
+    "js/CadChoreographyDemoComponent.js",
+    "js/CadDynamicDimensionHudLab.js",
+    "js/Cad3DSmartLineLab.js",
+    "js/CadGeneticMutationLab.js",
     "js/CurveDrawerLabComponent.js",
     "js/CadOriginsGraphicComponent.js",
     "js/CadEcosystemGraphicComponent.js",
@@ -46,6 +53,11 @@
     "js/CadCodeViewerComponent.js",
     "js/CadPlanMetaContent.js",
     "js/CadOriginsContent.js",
+    "js/CadAccuDrawArchiveComponent.js",
+    "js/CadAccuDrawArchiveContent.js",
+    "js/CadLlmValuationData.js",
+    "js/CadLlmValuationShowcase.js",
+    "js/CadLlmValuationContent.js",
     "js/AccuDrawPhilosophyContent.js",
     "js/AccuCadAuditContent.js",
     "js/KeyCommandEngineContent.js",
@@ -71,6 +83,7 @@
     "js/CadStudioDemoComponent.js",
     "js/CadTouchPairingDialog.js",
     "js/CadPromptBundlerDialog.js",
+    "js/CadGrandTourDirector.js",
     "ModelLoader.js",
     "CadPlan.js",
     "js/CadPlanContentConverter.js"
@@ -112,6 +125,7 @@
     ],
     "3d-embeds": [
       "CadPlan/luno.json",
+      "CadPlan/js/CadGrandTourDirector.js",
       "CadPlan/js/CadBasic3dEmbedComponent.js",
       "CadPlan/js/CadSurfaceLatchLegoWidget.js",
       "CadPlan/js/CadTouchLegoWidget.js",
@@ -133,6 +147,11 @@
       "CadPlan/CadPlan.js",
       "CadPlan/js/CadPlanMetaContent.js",
       "CadPlan/js/CadOriginsContent.js",
+      "CadPlan/js/CadAccuDrawArchiveComponent.js",
+      "CadPlan/js/CadAccuDrawArchiveContent.js",
+      "CadPlan/js/CadLlmValuationData.js",
+      "CadPlan/js/CadLlmValuationShowcase.js",
+      "CadPlan/js/CadLlmValuationContent.js",
       "CadPlan/js/AccuDrawPhilosophyContent.js",
       "CadPlan/js/AccuCadAuditContent.js",
       "CadPlan/js/KeyCommandEngineContent.js",
@@ -150,8 +169,8 @@
     ]
   },
   "visibilitySetDescriptions": {
-    "docs-chapters": "All 16 CadPlan prose chapters + router (skips 3D widgets & duplicate HTML)",
-    "3d-embeds": "Modular Lego 3D embed components (Basic3D, SurfaceLatch, ManipulatorLab, Studio, Compass, Snapping)",
+    "docs-chapters": "All 16 CadPlan prose chapters + 1995-1996 Historical Archive + For the Skeptics + router",
+    "3d-embeds": "Modular Lego 3D embed components + Grand Tour Director",
     "lean-architecture": "Core CadPlan architecture, Meta, iTwin parity, Manipulator & Lego/Unified integration plan",
     "cadcraft-bridge": "Rust/Wasm CADCraft integration spec & iTwin SmartLine parity"
   }

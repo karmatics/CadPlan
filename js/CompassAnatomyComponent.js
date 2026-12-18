@@ -47,7 +47,7 @@ class CompassAnatomyComponent {
         }, '📐 Hide Vectors')
       ])
     ]);
-    let btnMorph;
+    var btnMorph;
     wrap.appendChild(header);
 
     const body = makeElement('div', {
@@ -97,7 +97,7 @@ class CompassAnatomyComponent {
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setT(1.0) }, 'Circle')
       ])
     ]);
-    let sliderT, lblT;
+    var sliderT, lblT;
     stageLeft.appendChild(controlsRow);
 
     const W = 420, H = 340;

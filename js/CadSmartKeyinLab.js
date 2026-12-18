@@ -117,7 +117,7 @@ class CadSmartKeyinLab {
       ]),
       makeElement('span', { style: { color: '#64748b' } }, 'Move cursor across quadrants & type numbers')
     ]);
-    let btnAxisX, btnAxisY;
+    var btnAxisX, btnAxisY;
     leftStage.appendChild(toolbar);
 
     const W = 460, H = 380;
@@ -186,7 +186,7 @@ class CadSmartKeyinLab {
       inferredResultLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold' } }, 'Inferred Vector Delta: DX = +145.20mm'),
       signReasonLabel = makeElement('div', { style: { color: '#94a3b8', fontSize: '10px' } }, 'Physical cursor is displaced in positive direction (No sign required)')
     ]);
-    let typingStatusLabel, typedInputLabel, inferredResultLabel, signReasonLabel;
+    var typingStatusLabel, typedInputLabel, inferredResultLabel, signReasonLabel;
     rightCol.appendChild(readoutCard);
 
     // Value History Stack Card
@@ -204,7 +204,7 @@ class CadSmartKeyinLab {
         style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '4px' }
       })
     ]);
-    let historyListEl;
+    var historyListEl;
     rightCol.appendChild(historyCard);
 
     // Educational Principle Box

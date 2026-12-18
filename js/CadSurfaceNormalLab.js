@@ -104,7 +104,7 @@ class CadSurfaceNormalLab {
       basisXLabel = makeElement('div', {}, 'Tangent Vector (X_c): [1.00, 0.00, 0.00]'),
       basisYLabel = makeElement('div', {}, 'Bitangent Vector (Y_c): [0.00, 0.00, -1.00]')
     ]);
-    let hitFaceLabel, normalVectorLabel, basisXLabel, basisYLabel;
+    var hitFaceLabel, normalVectorLabel, basisXLabel, basisYLabel;
     rightCol.appendChild(telemetryCard);
 
     // Quick Chamfer Buttons

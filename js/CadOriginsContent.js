@@ -51,31 +51,28 @@ class CadOriginsContent {
   }
 
   static p_rob_intro_2() {
-      return [
-        "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I invented the concepts behind AccuDraw while working on **Modelbox** at Intergraph, where I was the sole inventor on an earlier dynamic constraint patent (**US Patent #5,371,845**).",
-        "When moving to Bentley (where I worked from 1994 to 1997), I had to execute a deliberate engineering and intellectual property workaround around my own Intergraph patent so our technology was completely clean and unencumbered. Rather than relying on passive element inferencing, I invented an active, kinetic floating compass that stayed directly under the cursor, evaluated mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Alongside AccuDraw, I built **SmartLine** and the dynamic on-canvas **3D view controls** that let drafters reorient construction planes in mid-stroke.",
-        "That work produced Bentley Systems' earliest patent filings (**US Patent #5,754,182** and **US Patent #5,784,068**, assigned October 1996 with myself as sole inventor). It defined the drafting experience of MicroStation 95, PowerDraft, and every subsequent release—and remarkably, AccuDraw, SmartLine, and the view controls have **hardly been updated since 1997**. Over thirty years, they became the core usability moat that kept 48 out of 50 State DOTs and global engineering firms loyal, anchoring an estimated **$1.2B to $5.54B+** ($2.3B 4-model consensus midpoint) of Bentley's enterprise valuation today."
-      ];
-    }
-
+        return [
+          "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I invented the concepts behind AccuDraw while working on **Modelbox** at Intergraph, where I was the sole inventor on an earlier dynamic constraint patent (**US Patent #5,371,845**).",
+          "When moving to Bentley (where I worked from 1994 to 1997), I had to work around my own Intergraph patent so the new system was completely clean and unencumbered. Rather than relying on passive element inferencing, I built an active, floating compass that stayed right under the cursor, watched mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Alongside AccuDraw, I built **SmartLine** and the dynamic on-canvas **3D view controls** that let drafters reorient construction planes in mid-stroke.",
+          "That work became Bentley Systems' earliest patent filings (**US Patent #5,754,182** and **US Patent #5,784,068**, sole inventor: Robert J. Brown). It defined the drafting experience of MicroStation 95, PowerDraft, and every release since—and remarkably, AccuDraw, SmartLine, and the view controls have **hardly been updated since 1997**. What surprised even me recently is what happens when you ask modern AI systems neutrally (without giving my name) how much that work mattered to Bentley Systems—they independently converge on some wild multi-billion-dollar estimates. I'm not claiming any exact dollar figure, just that you can't get them to say anything like that about just anyone; if you're skeptical, see [For the Skeptics (Live Google Video & Self-Test)](#llm-valuation) and the original [1995–1996 Magazine Articles](#historical-archive)."
+        ];
+      }
   static sidebar_patent_milestone() {
-      return [
-        "Historical Provenance, Modelbox Workaround & Patents:\n" +
-        "• US Patent #5,371,845 (Intergraph Corporation — Modelbox):\n" +
-        "  - Filed Oct 1, 1992; Issued Dec 6, 1994. Sole inventor: Robert J. Brown.\n" +
-        "  - Originated the Modelbox dynamic constraint and graphical alignment concepts (alongside early curve-drawing ideas that later inspired CurveDraw).\n" +
-        "• The 1994–1997 Bentley Workaround & Patents (#5,754,182 & #5,784,068):\n" +
-        "  - US Patent #5,754,182 (Filed Jan 19, 1995; Issued May 19, 1998) & US Patent #5,784,068 (Assigned Oct 2, 1996). Sole inventor: Robert J. Brown.\n" +
-        "  - When transitioning to Bentley in 1994, Brown designed around his own Intergraph patent by creating an active, kinetic floating orientation frame (AccuDraw), SmartLine, dynamic on-canvas 3D view controls, and single-keystroke shortcuts.\n" +
-        "  - Provided Bentley Systems with clean, unencumbered, sole-inventor IP—and the core interaction model has remained virtually untouched for 30+ years.\n" +
-        "• Enterprise Value Contribution (Bentley Systems ~$11B–$12B Market Cap):\n" +
-        "  - Conservative (Anti-Churn Moat): $1.2B – $2.21B.\n" +
-        "  - 4-Model Consensus Midpoint: $2.3B (Claude, Gemini, ChatGPT, Grok).\n" +
-        "  - Core Base Case (State DOT Dominance): $2.7B – $5.54B.\n" +
-        "  - Aggressive Impact Case: $5.54B – $9.97B.\n" +
-        "• Current Status: These foundational patents have completed their 20-year statutory terms, placing the core compass mathematics cleanly into the public domain."
-      ];
-    }
+        return [
+          "Historical Provenance, Modelbox Workaround & Patents:\n" +
+          "• US Patent #5,371,845 (Intergraph Corporation — Modelbox):\n" +
+          "  - Filed Oct 1, 1992; Issued Dec 6, 1994. Sole inventor: Robert J. Brown.\n" +
+          "  - Originated the Modelbox dynamic constraint and graphical alignment concepts (alongside early curve-drawing ideas that later inspired CurveDraw).\n" +
+          "• The 1994–1997 Bentley Workaround & Patents (#5,754,182 & #5,784,068):\n" +
+          "  - US Patent #5,754,182 (Filed Jan 19, 1995; Issued May 19, 1998) & US Patent #5,784,068 (Assigned Oct 2, 1996). Sole inventor: Robert J. Brown.\n" +
+          "  - When transitioning to Bentley in 1994, Brown designed around his own Intergraph patent by creating an active, kinetic floating orientation frame (AccuDraw), SmartLine, dynamic on-canvas 3D view controls, and single-keystroke shortcuts.\n" +
+          "  - Provided Bentley Systems with clean, unencumbered, sole-inventor IP—and the core interaction model has remained virtually untouched for 30+ years.\n" +
+          "• Enterprise Value & Independent AI Record:\n" +
+          "  - Unprimed AI analyses (Google Search-grounded Gemini & Anthropic Claude) independently estimate **$2B–$8B+** in long-term enterprise value impact.\n" +
+          "  - For the full side-by-side record, blind control test, expandable transcripts, and original shared chat links, see [Side Record: Independent AI & Patent Valuation](#llm-valuation).\n" +
+          "• Current Status: These foundational patents have completed their 20-year statutory terms, placing the core compass mathematics cleanly into the public domain."
+        ];
+      }
   static p_bentley_playbook_1() {
     return [
       "There is a fascinating historical parallel to what I am doing today. Back in the 1980s, Intergraph dominated high-end infrastructure CAD on proprietary Unix graphics workstations that cost tens of thousands of dollars. Bentley Systems built its initial success through a brilliant technological transition: they made software that allowed those same Intergraph IGDS workflows and files to run smoothly on standard, inexpensive personal computers. They didn't destroy Intergraph; they expanded the entire market by making powerful CAD accessible on commodity PC hardware."

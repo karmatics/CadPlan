@@ -127,8 +127,7 @@ class Cad2Dto3DRoundTripGraphic {
           }, '🎮 3D WebGL Orbit')
         ])
       ]));
-      let btnIsoMode, btnWebGlMode;
-
+      var btnIsoMode, btnWebGlMode;
       const svgRight = makeElement('svg:svg', {
         id: 'rt-svg-right-pane',
         viewBox: `0 0 ${W_HALF} ${H_CANVAS}`, width: '100%', height: `${H_CANVAS}px`,

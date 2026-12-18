@@ -595,51 +595,99 @@ class CadStudioDemoComponent {
   }
 
   static async ensureAccuCadLoaded() {
-      if (globalThis.Main && globalThis.BaseController && globalThis.AccuDrawLogic) {
-        return true;
-      }
-      if (CadStudioDemoComponent._accuCadLoadPromise) {
+        if (globalThis.Main && globalThis.BaseController && globalThis.AccuDrawLogic && globalThis.AccuDraw) {
+          return true;
+        }
+        if (CadStudioDemoComponent._accuCadLoadPromise) {
+          return CadStudioDemoComponent._accuCadLoadPromise;
+        }
+
+        const globalExistsForFile = (filePath) => {
+          const base = String(filePath || '').split('/').pop().replace(/\.js$/i, '');
+          if (!base) return false;
+          const knownMap = {
+            DomBasics: 'DomBasics',
+            UITools: 'UITools',
+            ThreeJSLoader: 'ThreeJSLoader',
+            Simple3dShapes: 'Simple3dShapes',
+            AccuDrawManipulator: 'AccuDrawManipulator',
+            DocumentReader: 'DocumentReader',
+            VideoPlayer: 'VideoPlayer',
+            DictationWidget: 'DictationWidget',
+            SliderControl: 'SliderControl',
+            ColorPicker: 'ColorPicker',
+            KeyCommandHandler: 'KeyCommandHandler',
+            SidePanel: 'SidePanel',
+            CodeMirrorWidget: 'CodeMirrorWidget',
+            CommunityOracle: 'CommunityOracle',
+            ModelLoader: 'ModelLoader',
+            CadModules: 'CadModules',
+            CadSketchBridge: 'CadSketchBridge',
+            AccuDraw: 'AccuDraw',
+            Squircle3D: 'Squircle3D',
+            ArcSquircleCalc: 'ArcSquircleCalc',
+            BezierSquircleCalc: 'BezierSquircleCalc',
+            CameraOrbitAnimator: 'CameraOrbitAnimator',
+            ElementOperations: 'ElementOperations',
+            EventHandlers: 'EventHandlers',
+            GeneratePoint: 'GeneratePoint',
+            GeometryUtils3D: 'GeometryUtils3D',
+            HighlightUtilities: 'HighlightUtilities',
+            RoundingUtils3D: 'RoundingUtils3D',
+            SmartDrawKeys: 'SmartDrawKeys',
+            TentativePointHandler: 'TentativePointHandler',
+            TransformView: 'TransformView',
+            ViewManipulator: 'ViewManipulator',
+            AccuDrawLogic: 'AccuDrawLogic',
+            BezierVertex: 'BezierVertex',
+            UpdateControlPoints: 'UpdateControlPoints'
+          };
+          const sym = knownMap[base] || base;
+          return typeof globalThis[sym] !== 'undefined';
+        };
+
+        CadStudioDemoComponent._accuCadLoadPromise = (async () => {
+          try {
+            const response = await fetch('/accuCad/luno.json');
+            if (!response.ok) {
+              throw new Error(`Failed to fetch /accuCad/luno.json: HTTP ${response.status}`);
+            }
+            const meta = await response.json();
+
+            const libs = (meta.library || [])
+              .filter(lib => !globalExistsForFile(lib))
+              .map(lib => {
+                const clean = lib.replace(/^(?:Library|library)[\/\\]/i, '');
+                return typeof LunoLoader !== 'undefined'
+                  ? LunoLoader.resolveScriptUrl('Library/' + clean)
+                  : '/Library/' + clean;
+              });
+
+            if (libs.length > 0 && typeof LunoLoader !== 'undefined' && LunoLoader.loadScriptsInOrder) {
+              await LunoLoader.loadScriptsInOrder(libs);
+            }
+
+            const mainUrls = (meta.main || [])
+              .filter(file => !globalExistsForFile(file))
+              .map(file => {
+                if (file.startsWith('http://') || file.startsWith('https://')) return file;
+                return '/accuCad/' + file.replace(/^\/+/, '');
+              });
+
+            if (mainUrls.length > 0 && typeof LunoLoader !== 'undefined' && LunoLoader.loadScriptsInOrder) {
+              await LunoLoader.loadScriptsInOrder(mainUrls);
+            }
+
+            return Boolean(globalThis.Main);
+          } catch (err) {
+            console.error('[CadStudioDemoComponent] Load exception:', err);
+            CadStudioDemoComponent._accuCadLoadPromise = null;
+            return false;
+          }
+        })();
+
         return CadStudioDemoComponent._accuCadLoadPromise;
       }
-
-      CadStudioDemoComponent._accuCadLoadPromise = (async () => {
-        try {
-          const response = await fetch('/accuCad/luno.json');
-          if (!response.ok) {
-            throw new Error(`Failed to fetch /accuCad/luno.json: HTTP ${response.status}`);
-          }
-          const meta = await response.json();
-
-          const libs = (meta.library || []).map(lib => {
-            const clean = lib.replace(/^(?:Library|library)[\/\\]/i, '');
-            return typeof LunoLoader !== 'undefined'
-              ? LunoLoader.resolveScriptUrl('Library/' + clean)
-              : '/Library/' + clean;
-          });
-
-          if (typeof LunoLoader !== 'undefined' && LunoLoader.loadScriptsInOrder) {
-            await LunoLoader.loadScriptsInOrder(libs);
-          }
-
-          const mainUrls = (meta.main || []).map(file => {
-            if (file.startsWith('http://') || file.startsWith('https://')) return file;
-            return '/accuCad/' + file.replace(/^\/+/, '');
-          });
-
-          if (typeof LunoLoader !== 'undefined' && LunoLoader.loadScriptsInOrder) {
-            await LunoLoader.loadScriptsInOrder(mainUrls);
-          }
-
-          return Boolean(globalThis.Main);
-        } catch (err) {
-          console.error('[CadStudioDemoComponent] Load exception:', err);
-          return false;
-        }
-      })();
-
-      return CadStudioDemoComponent._accuCadLoadPromise;
-    }
-
   static _renderSnappingGym(stage) {
         stage.innerHTML = '';
         const gymWrap = makeElement('div', {
@@ -730,81 +778,109 @@ class CadStudioDemoComponent {
     }
 
   static registerInstance(app, container, name = 'accuCad') {
-      if (!CadStudioDemoComponent._instances) {
-        CadStudioDemoComponent._instances = new Map();
-        CadStudioDemoComponent._activeInst = null;
+        if (!CadStudioDemoComponent._instances) {
+          CadStudioDemoComponent._instances = new Map();
+          CadStudioDemoComponent._activeInst = null;
 
-        window.addEventListener('keydown', (e) => {
-          if (e._accuCadHandled) return;
-          const tag = e.target?.tagName;
-          if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
-          if (globalThis._cadPlanInstance?.aardvark?.isActive) return;
+          window.addEventListener('keydown', (e) => {
+            if (e._accuCadHandled) return;
+            const tag = e.target?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+            if (globalThis._cadPlanInstance?.aardvark?.isActive) return;
 
-          const cur = CadStudioDemoComponent._activeInst;
-          if (!cur || cur.isSuspended || !cur.app?.baseController) return;
+            const cur = CadStudioDemoComponent._activeInst;
+            if (!cur || cur.isSuspended || !cur.app?.baseController) return;
 
-          const isInteracting = cur.container.contains(document.activeElement) ||
-                                cur.container.matches(':hover');
-          if (!isInteracting) return;
+            const isInteracting = cur.container.contains(document.activeElement) ||
+                                  cur.container.matches(':hover');
+            if (!isInteracting) return;
 
-          if (typeof cur.app.baseController.handleKeyDown === 'function') {
-            cur.app.baseController.handleKeyDown(e);
-          } else if (typeof EventHandlers !== 'undefined' && typeof EventHandlers.handleKeyDown === 'function') {
-            EventHandlers.handleKeyDown(cur.app.baseController, e);
-          }
-        }, { capture: true });
-
-        window.addEventListener('pointerdown', (e) => {
-          const cur = CadStudioDemoComponent._activeInst;
-          if (cur && cur.container) {
-            const isInsideCanvas = cur.container.contains(e.target);
-            const isInsideAccuDrawUi = Boolean(e.target.closest && e.target.closest('.accudraw-ui, .accudraw-dialog, [id*="accudraw"], .uw-dialog'));
-            if (!isInsideCanvas && !isInsideAccuDrawUi) {
-              CadStudioDemoComponent.setActiveInstance(null);
-              CadStudioDemoComponent.dismissAccuDrawUi(cur.app);
+            if (typeof cur.app.baseController.handleKeyDown === 'function') {
+              cur.app.baseController.handleKeyDown(e);
+            } else if (typeof EventHandlers !== 'undefined' && typeof EventHandlers.handleKeyDown === 'function') {
+              EventHandlers.handleKeyDown(cur.app.baseController, e);
             }
-          }
-        }, { capture: true });
+          }, { capture: true });
 
-        CadStudioDemoComponent._observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            const item = CadStudioDemoComponent._instances.get(entry.target._accuCadId);
-            if (item) {
-              item.isSuspended = !entry.isIntersecting;
-              if (item.app?.threeLoader) {
-                item.app.threeLoader.isPaused = item.isSuspended;
-              }
-              if (item.isSuspended && CadStudioDemoComponent._activeInst === item) {
+          window.addEventListener('pointerdown', (e) => {
+            const cur = CadStudioDemoComponent._activeInst;
+            if (cur && cur.container) {
+              const isInsideCanvas = cur.container.contains(e.target);
+              const isInsideAccuDrawUi = Boolean(e.target.closest && e.target.closest('.accudraw-ui, .accudraw-dialog, [id*="accudraw"], .uw-dialog'));
+              if (!isInsideCanvas && !isInsideAccuDrawUi) {
                 CadStudioDemoComponent.setActiveInstance(null);
-                CadStudioDemoComponent.dismissAccuDrawUi(item.app);
+                CadStudioDemoComponent.dismissAccuDrawUi(cur.app);
               }
             }
-          });
-        }, { threshold: 0.15 });
+          }, { capture: true });
+
+          CadStudioDemoComponent._observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              const item = CadStudioDemoComponent._instances.get(entry.target._accuCadId);
+              if (item) {
+                item.isSuspended = !entry.isIntersecting;
+                const loader = item.app?.app || item.app?.threeLoader;
+                if (loader) {
+                  loader.isPaused = item.isSuspended;
+                }
+                if (item.isSuspended && CadStudioDemoComponent._activeInst === item) {
+                  CadStudioDemoComponent.setActiveInstance(null);
+                  CadStudioDemoComponent.dismissAccuDrawUi(item.app);
+                }
+              }
+            });
+          }, { threshold: 0.1 });
+        }
+
+        // Sweep any stale instances whose containers were removed during page navigation
+        const staleIds = [];
+        CadStudioDemoComponent._instances.forEach((existing, existingId) => {
+          if (!existing.container || !existing.container.isConnected) {
+            staleIds.push(existingId);
+          }
+        });
+        staleIds.forEach(sid => CadStudioDemoComponent.unregisterInstance(sid));
+
+        // Ensure embedded AccuDraw compass is visibly active (not hidden by default orbit tool)
+        const bc = app?.baseController;
+        if (bc) {
+          if (!bc.activeCommand && bc.commands?.rectangle) {
+            try { bc.setCommandByName('rectangle'); } catch (e) {}
+          }
+          const ad = bc.accuDraw;
+          const grp = ad?.group || ad?.getObject3D?.();
+          if (grp) grp.visible = true;
+          const rect = container?.getBoundingClientRect?.();
+          if (rect && rect.width > 0 && rect.height > 0) {
+            const loader = app?.app || app?.threeLoader;
+            if (loader && typeof loader.resize === 'function') {
+              loader.resize(rect.width, rect.height);
+            }
+          }
+        }
+
+        const id = 'inst_' + Math.random().toString(36).substr(2, 8);
+        container._accuCadId = id;
+        container.tabIndex = 0;
+        container.style.outline = 'none';
+
+        const item = { id, app, container, name, isSuspended: false };
+        CadStudioDemoComponent._instances.set(id, item);
+
+        if (CadStudioDemoComponent._observer) {
+          CadStudioDemoComponent._observer.observe(container);
+        }
+
+        const activateHandler = () => {
+          CadStudioDemoComponent.setActiveInstance(item);
+        };
+
+        container.addEventListener('pointerdown', activateHandler);
+        container.addEventListener('focus', activateHandler);
+        container.addEventListener('mouseenter', activateHandler);
+
+        return id;
       }
-
-      const id = 'inst_' + Math.random().toString(36).substr(2, 8);
-      container._accuCadId = id;
-      container.tabIndex = 0;
-      container.style.outline = 'none';
-
-      const item = { id, app, container, name, isSuspended: false };
-      CadStudioDemoComponent._instances.set(id, item);
-
-      if (CadStudioDemoComponent._observer) {
-        CadStudioDemoComponent._observer.observe(container);
-      }
-
-      const activateHandler = () => {
-        CadStudioDemoComponent.setActiveInstance(item);
-      };
-
-      container.addEventListener('pointerdown', activateHandler);
-      container.addEventListener('focus', activateHandler);
-      container.addEventListener('mouseenter', activateHandler);
-
-      return id;
-    }
   static setActiveInstance(item) {
       if (CadStudioDemoComponent._instances) {
         CadStudioDemoComponent._instances.forEach(inst => {

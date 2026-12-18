@@ -44,7 +44,7 @@ class CadTouchP2PGraphicComponent {
           }, '🎮 Live 3D accuCad Engine')
         ])
       ]);
-      let btnSim, btnLive;
+      var btnSim, btnLive;
       wrap.appendChild(header);
 
       const stage = makeElement('div', {

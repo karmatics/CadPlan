@@ -46,7 +46,7 @@ class CadVisionHeroGraphic {
           }, '⚡ AccuDraw 3D Mode')
         ])
       ]);
-      let btnCad, btnAccu;
+      var btnCad, btnAccu;
       wrap.appendChild(header);
 
       const stage = makeElement('div', {

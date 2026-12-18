@@ -124,8 +124,7 @@ class CadArchitectureGraphicComponent {
         detailTitle = makeElement('strong', { style: { color: '#00f2fe', fontFamily: 'monospace', fontSize: '12px' } }, 'Layer 4: UI & Ergonomics Shell'),
         makeElement('span', { id: 'beam-status-pill', style: { color: '#10b981', fontSize: '10px', fontFamily: 'monospace' } }, '● Pipeline Synced')
       ]));
-      let detailTitle;
-
+      var detailTitle;
       const detailDesc = makeElement('div', {
         id: 'arch-detail-desc',
         style: { fontSize: '11px', color: '#cbd5e1', lineHeight: '1.45' }

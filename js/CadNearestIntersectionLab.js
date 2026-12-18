@@ -113,7 +113,7 @@ class CadNearestIntersectionLab {
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setRayAngle(-30) }, '-30°')
       ])
     ]);
-    let angleSlider, angleLabel;
+    var angleSlider, angleLabel;
     leftStage.appendChild(toolbar);
 
     const W = 460, H = 380;
@@ -184,7 +184,7 @@ class CadNearestIntersectionLab {
       root2Label = makeElement('div', { style: { color: '#f59e0b' } }, 'Root 2 (t2): t = 265.8px -> [390.4, 280.6]'),
       selectedRootLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold', marginTop: '4px' } }, 'Latching Mini-Jack: Root 1 (Closest to cursor)')
     ]);
-    let discrimLabel, root1Label, root2Label, selectedRootLabel;
+    var discrimLabel, root1Label, root2Label, selectedRootLabel;
     rightCol.appendChild(mathCard);
 
     const explanationCard = makeElement('div', {
