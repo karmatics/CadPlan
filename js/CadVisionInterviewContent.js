@@ -1,12 +1,12 @@
 class CadVisionInterviewContent {
-  static getMeta() {
-    return {
-      kicker: "The Inventor's Agenda • Direct Interview",
-      title: "11. Vision, Strategy & The Open CAD Horizon",
-      subtitle: "Rob Brown's direct perspective on CADCraft integration, graphics engine tradeoffs, two-handed ergonomics, and autonomous agent drafting."
-    };
-  }
 
+  static getMeta() {
+      return {
+        kicker: "Strategy & Horizon",
+        title: "12. Vision & Roadmap",
+        subtitle: "Perspective on CADCraft integration, graphics engine tradeoffs, two-handed ergonomics, and autonomous agent drafting."
+      };
+    }
   static manifest() {
       return [
         {

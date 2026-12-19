@@ -1,160 +1,159 @@
 class CadPromptBundlerDialog {
 
   static open(baseController = null) {
-        const hostContainer = document.body;
+          const hostContainer = document.body;
 
-        const content = makeElement('div', {
-          style: {
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            color: '#c9d1d9',
-            fontFamily: 'system-ui, -apple-system, monospace',
-            fontSize: '12px'
-          }
-        });
-
-        // Preset Selector
-        const presetRow = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, [
-          makeElement('label', { style: { fontWeight: 'bold', color: '#00f2fe' } }, '🎯 Context Granularity & Starter Prompt Preset:'),
-          makeElement('select', {
-            id: 'cp-bundle-preset',
+          const content = makeElement('div', {
             style: {
-              background: '#0d1117',
-              color: '#f0f6fc',
-              border: '1px solid #30363d',
-              padding: '6px 8px',
-              borderRadius: '6px',
-              fontFamily: 'monospace'
-            },
-            onchange: (e) => {
-              CadPromptBundlerDialog._applyPreset(e.target.value);
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              color: '#c9d1d9',
+              fontFamily: 'system-ui, -apple-system, monospace',
+              fontSize: '12px'
             }
-          }, [
-            makeElement('option', { value: 'starter' }, '🌱 Starter Prompt (Seeding Next-Level Sub-Task Threads • ~16.5k tokens)'),
-            makeElement('option', { value: 'full', selected: true }, '📚 Full Master System Dossier (All Chapters • ~95k tokens)'),
-            makeElement('option', { value: 'cadcraft_spec' }, '🦀 Deep CADCraft Rust, Wasm & wgpu Spec (~45k tokens)'),
-            makeElement('option', { value: 'spec' }, '📐 Core Geometry & Constraint Spec (~28k tokens)'),
-            makeElement('option', { value: 'lean' }, '⚡ Lean Executive Summary & Directives (~5.5k tokens)'),
-            makeElement('option', { value: 'code' }, '💻 Deep Technical Bundle with Source Code Embeds (~125k+ tokens)')
-          ])
-        ]);
-        content.appendChild(presetRow);
-
-        // Section Checklist
-        const checkGrid = makeElement('div', {
-          style: {
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: '8px',
-            background: '#070a13',
-            padding: '10px',
-            borderRadius: '6px',
-            border: '1px solid #21262d',
-            maxHeight: '380px',
-            overflowY: 'auto'
-          }
-        });
-
-        const options = [
-          { id: 'opt_meta', label: '0. Living Dossier & Methodology', default: true },
-          { id: 'opt_origins', label: '1. Rob Brown Story & Playbook', default: true },
-          { id: 'opt_philosophy', label: '2. AccuDraw / CompassDraw Math', default: true },
-          { id: 'opt_accucad', label: '3. accuCad Architecture Audit', default: true },
-          { id: 'opt_shortcuts', label: '4. Key Command Engine (& Syntax)', default: true },
-          { id: 'opt_curvetouch', label: '5. On-Curve Drafting & Touch', default: true },
-          { id: 'opt_touch_webrtc', label: '6. P2P TouchController Protocol', default: true },
-          { id: 'opt_ecosystem', label: '7. Luno Loop & Container Protocol', default: true },
-          { id: 'opt_architecture', label: '8. 4-Layer Headless Kernel', default: true },
-          { id: 'opt_cadcraft', label: '9. CADCraft Rust Crate Topology', default: true },
-          { id: 'opt_cadcraft_store', label: '• EntityStore CoW & Handles', default: true },
-          { id: 'opt_cadcraft_osmode', label: '• 14-Bit OSMODE & Anchors', default: true },
-          { id: 'opt_cadcraft_render', label: '• cadcraft-render (wgpu)', default: true },
-          { id: 'opt_cadcraft_plinem', label: '• PlineM & Mat4::ocs 3D Plane', default: true },
-          { id: 'opt_cadcraft_accept', label: '• Accept::POINT State Loop', default: true },
-          { id: 'opt_cadcraft_lisp', label: '• Pure-Rust AutoLISP Engine', default: true },
-          { id: 'opt_cadcraft_bulge', label: '• Bulge Arc Factor tan(θ/4)', default: true },
-          { id: 'opt_cadcraft_constraints', label: '• Parametric Taxonomy (GC / DC)', default: true },
-          { id: 'opt_itwin', label: '10. iTwin Parity & SmartLine Spec', default: true },
-          { id: 'opt_itwin_snap', label: '• AccuSnap.ts testHit & Latch', default: true },
-          { id: 'opt_itwin_contrast', label: '• Adaptive Contrast Luminance', default: true },
-          { id: 'opt_itwin_history', label: '• Value History Cycling', default: true },
-          { id: 'opt_itwin_tool', label: '• AccuDrawTool.ts Actions', default: true },
-          { id: 'opt_plane_math', label: '• Hard vs. Soft Construction Planes', default: true },
-          { id: 'opt_smart_keyin', label: '• SmartKeyin Sign Inference', default: true },
-          { id: 'opt_itwin_hints', label: '• AccuDrawHintBuilder Protocol', default: true },
-          { id: 'opt_fillet_math', label: '• Newton Fillet vs. 3D Bisector', default: true },
-          { id: 'opt_mcp_spec', label: '• MCP Autonomous Agent Tools', default: true },
-          { id: 'opt_interview', label: "11. Inventor's Vision & Roadmap", default: true },
-          { id: 'opt_embed_source', label: '📦 Embed Raw Source Code Methods', default: false }
-        ];
-
-        options.forEach(opt => {
-          const chk = makeElement('input', {
-            type: 'checkbox',
-            id: opt.id,
-            checked: opt.default,
-            style: { accentColor: '#00f2fe', cursor: 'pointer' }
           });
-          const lbl = makeElement('label', {
-            htmlFor: opt.id,
+
+          // Preset Selector
+          const presetRow = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, [
+            makeElement('label', { style: { fontWeight: 'bold', color: '#00f2fe' } }, '🎯 Context Granularity & Starter Prompt Preset:'),
+            makeElement('select', {
+              id: 'cp-bundle-preset',
+              style: {
+                background: '#0d1117',
+                color: '#f0f6fc',
+                border: '1px solid #30363d',
+                padding: '6px 8px',
+                borderRadius: '6px',
+                fontFamily: 'monospace'
+              },
+              onchange: (e) => {
+                CadPromptBundlerDialog._applyPreset(e.target.value);
+              }
+            }, [
+              makeElement('option', { value: 'starter' }, '🌱 Starter Prompt (Seeding Next-Level Sub-Task Threads • ~16.5k tokens)'),
+              makeElement('option', { value: 'full', selected: true }, '📚 Full Master System Dossier (All Chapters • ~95k tokens)'),
+              makeElement('option', { value: 'cadcraft_spec' }, '🦀 Deep CADCraft Rust, Wasm & wgpu Spec (~45k tokens)'),
+              makeElement('option', { value: 'spec' }, '📐 Core Geometry & Constraint Spec (~28k tokens)'),
+              makeElement('option', { value: 'lean' }, '⚡ Lean Executive Summary & Directives (~5.5k tokens)'),
+              makeElement('option', { value: 'code' }, '💻 Deep Technical Bundle with Source Code Embeds (~125k+ tokens)')
+            ])
+          ]);
+          content.appendChild(presetRow);
+
+          // Section Checklist
+          const checkGrid = makeElement('div', {
             style: {
-              cursor: 'pointer',
-              fontSize: '11px',
-              color: opt.id === 'opt_embed_source' ? '#e3b341' : (opt.id === 'opt_interview' || opt.id === 'opt_meta' ? '#00f2fe' : (opt.id.startsWith('opt_cadcraft_') || opt.id.startsWith('opt_itwin_') ? '#7ee787' : '#c9d1d9'))
+              display: 'grid',
+              gridTemplateColumns: '1fr 1fr',
+              gap: '8px',
+              background: '#070a13',
+              padding: '10px',
+              borderRadius: '6px',
+              border: '1px solid #21262d',
+              maxHeight: '380px',
+              overflowY: 'auto'
             }
-          }, opt.label);
+          });
 
-          checkGrid.appendChild(makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, [chk, lbl]));
-        });
+          const options = [
+            { id: 'opt_meta', label: '0. Living Dossier & Methodology', default: true },
+            { id: 'opt_origins', label: '1. Rob Brown Story & Playbook', default: true },
+            { id: 'opt_philosophy', label: '2. AccuDraw / CompassDraw Math', default: true },
+            { id: 'opt_accucad', label: '3. accuCad Architecture Audit', default: true },
+            { id: 'opt_shortcuts', label: '4. Key Command Engine (& Syntax)', default: true },
+            { id: 'opt_curvetouch', label: '5. On-Curve Drafting & Touch', default: true },
+            { id: 'opt_touch_webrtc', label: '6. P2P TouchController Protocol', default: true },
+            { id: 'opt_ecosystem', label: '7. Luno Loop & Container Protocol', default: true },
+            { id: 'opt_architecture', label: '8. 4-Layer Headless Kernel', default: true },
+            { id: 'opt_cadcraft', label: '9. CADCraft Rust Crate Topology', default: true },
+            { id: 'opt_cadcraft_store', label: '• EntityStore CoW & Handles', default: true },
+            { id: 'opt_cadcraft_osmode', label: '• 14-Bit OSMODE & Anchors', default: true },
+            { id: 'opt_cadcraft_render', label: '• cadcraft-render (wgpu)', default: true },
+            { id: 'opt_cadcraft_plinem', label: '• PlineM & Mat4::ocs 3D Plane', default: true },
+            { id: 'opt_cadcraft_accept', label: '• Accept::POINT State Loop', default: true },
+            { id: 'opt_cadcraft_lisp', label: '• Pure-Rust AutoLISP Engine', default: true },
+            { id: 'opt_cadcraft_bulge', label: '• Bulge Arc Factor tan(θ/4)', default: true },
+            { id: 'opt_cadcraft_constraints', label: '• Parametric Taxonomy (GC / DC)', default: true },
+            { id: 'opt_itwin', label: '10. iTwin Parity & SmartLine Spec', default: true },
+            { id: 'opt_itwin_snap', label: '• AccuSnap.ts testHit & Latch', default: true },
+            { id: 'opt_itwin_contrast', label: '• Adaptive Contrast Luminance', default: true },
+            { id: 'opt_itwin_history', label: '• Value History Cycling', default: true },
+            { id: 'opt_itwin_tool', label: '• AccuDrawTool.ts Actions', default: true },
+            { id: 'opt_plane_math', label: '• Hard vs. Soft Construction Planes', default: true },
+            { id: 'opt_smart_keyin', label: '• SmartKeyin Sign Inference', default: true },
+            { id: 'opt_itwin_hints', label: '• AccuDrawHintBuilder Protocol', default: true },
+            { id: 'opt_fillet_math', label: '• Newton Fillet vs. 3D Bisector', default: true },
+            { id: 'opt_mcp_spec', label: '• MCP Autonomous Agent Tools', default: true },
+            { id: 'opt_interview', label: '12. Vision & Roadmap', default: true },
+            { id: 'opt_embed_source', label: '📦 Embed Raw Source Code Methods', default: false }
+          ];
 
-        content.appendChild(checkGrid);
+          options.forEach(opt => {
+            const chk = makeElement('input', {
+              type: 'checkbox',
+              id: opt.id,
+              checked: opt.default,
+              style: { accentColor: '#00f2fe', cursor: 'pointer' }
+            });
+            const lbl = makeElement('label', {
+              htmlFor: opt.id,
+              style: {
+                cursor: 'pointer',
+                fontSize: '11px',
+                color: opt.id === 'opt_embed_source' ? '#e3b341' : (opt.id === 'opt_interview' || opt.id === 'opt_meta' ? '#00f2fe' : (opt.id.startsWith('opt_cadcraft_') || opt.id.startsWith('opt_itwin_') ? '#7ee787' : '#c9d1d9'))
+              }
+            }, opt.label);
 
-        const statsBox = makeElement('div', {
-          id: 'cp-bundle-stats',
-          style: { fontSize: '11px', color: '#8b949e', fontStyle: 'italic', textAlign: 'right' }
-        }, 'Estimated payload: ~95,000 tokens • Complete System Context');
-        content.appendChild(statsBox);
+            checkGrid.appendChild(makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, [chk, lbl]));
+          });
 
-        const btnRow = makeElement('div', {
-          style: { display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '6px' }
-        }, [
-          makeElement('button', {
-            className: 'dr-nav-btn',
-            style: { padding: '6px 12px', background: '#271052', color: '#d2a8ff', borderColor: '#8257e5' },
-            onclick: () => {
-              const text = CadPromptBundlerDialog._generateMarkdownBundle();
-              if (typeof OutboxQueue !== 'undefined' && OutboxQueue.addBundle) {
-                OutboxQueue.addBundle('CadPlan Master Specification Bundle', text, { priority: 'high' });
-                alert('Pushed bundle directly to Luno Outbox!');
-                dlg.close();
-              } else {
+          content.appendChild(checkGrid);
+
+          const statsBox = makeElement('div', {
+            id: 'cp-bundle-stats',
+            style: { fontSize: '11px', color: '#8b949e', fontStyle: 'italic', textAlign: 'right' }
+          }, 'Estimated payload: ~95,000 tokens • Complete System Context');
+          content.appendChild(statsBox);
+
+          const btnRow = makeElement('div', {
+            style: { display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '6px' }
+          }, [
+            makeElement('button', {
+              className: 'dr-nav-btn',
+              style: { padding: '6px 12px', background: '#271052', color: '#d2a8ff', borderColor: '#8257e5' },
+              onclick: () => {
+                const text = CadPromptBundlerDialog._generateMarkdownBundle();
+                if (typeof OutboxQueue !== 'undefined' && OutboxQueue.addBundle) {
+                  OutboxQueue.addBundle('CadPlan Master Specification Bundle', text, { priority: 'high' });
+                  alert('Pushed bundle directly to Luno Outbox!');
+                  dlg.close();
+                } else {
+                  CadPromptBundlerDialog._copyText(text);
+                  dlg.close();
+                }
+              }
+            }, '📤 Send to Outbox'),
+            makeElement('button', {
+              className: 'dr-nav-btn',
+              style: { padding: '6px 14px', background: '#238636', color: '#fff', fontWeight: 'bold' },
+              onclick: () => {
+                const text = CadPromptBundlerDialog._generateMarkdownBundle();
                 CadPromptBundlerDialog._copyText(text);
                 dlg.close();
               }
-            }
-          }, '📤 Send to Outbox'),
-          makeElement('button', {
-            className: 'dr-nav-btn',
-            style: { padding: '6px 14px', background: '#238636', color: '#fff', fontWeight: 'bold' },
-            onclick: () => {
-              const text = CadPromptBundlerDialog._generateMarkdownBundle();
-              CadPromptBundlerDialog._copyText(text);
-              dlg.close();
-            }
-          }, '📋 Copy Configured Markdown')
-        ]);
-        content.appendChild(btnRow);
+            }, '📋 Copy Configured Markdown')
+          ]);
+          content.appendChild(btnRow);
 
-        const dlg = UITools.makeDialog({
-          title: '📋 Configure CadPlan Agentic Specification & Starter Prompt Bundle',
-          size: [640, 720],
-          position: [Math.max(20, (window.innerWidth - 640) / 2), Math.max(10, (window.innerHeight - 720) / 2)],
-          contentElement: content,
-          appendTo: hostContainer
-        });
-      }
-
+          const dlg = UITools.makeDialog({
+            title: '📋 Configure CadPlan Agentic Specification & Starter Prompt Bundle',
+            size: [640, 720],
+            position: [Math.max(20, (window.innerWidth - 640) / 2), Math.max(10, (window.innerHeight - 720) / 2)],
+            contentElement: content,
+            appendTo: hostContainer
+          });
+        }
   static _applyPreset(preset) {
           const setChecked = (id, val) => {
             const el = document.getElementById(id);

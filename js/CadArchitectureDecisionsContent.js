@@ -52,69 +52,70 @@ class CadArchitectureDecisionsContent {
         }
       ];
     }
+
   static getMasterMarkdown() {
-      return `# CADPLAN: MASTER ARCHITECTURAL DOSSIER & INVENTOR DIRECTIVE
-  **Author & Inventor:** Rob Brown (Inventor of AccuDraw, SmartLine, US Patent #5,754,182)
-  **Project Dossier:** CadPlan (13 Chapters • Complete Executable Living Specification)
-  **System Mandate:** One Unified Tool — 100% AutoCAD Parity Baseline + AccuDraw/SmartLine Spatial Superpowers
-  **Core Strategy:** AI Rebuilding and Democratizing Proven CAD Tools for Everyone
+        return `# CADPLAN: MASTER ARCHITECTURAL DOSSIER & INVENTOR DIRECTIVE
+    **Author & Inventor:** Rob Brown (Inventor of AccuDraw, SmartLine, US Patent #5,754,182)
+    **Project Dossier:** CadPlan (13 Chapters • Complete Executable Living Specification)
+    **System Mandate:** One Unified Tool — 100% AutoCAD Parity Baseline + AccuDraw/SmartLine Spatial Superpowers
+    **Core Strategy:** AI Rebuilding and Democratizing Proven CAD Tools for Everyone
 
-  ---
+    ---
 
-  ## 1. THE LIVING SPECIFICATION AS A TOTAL TECHNOLOGY SHOWCASE
-  1. **Showcase, Don't Just Tell:** The document itself is the premier deliverable and an active gallery of our entire technological stack:
-     - **Luno Workspace:** Client-side AST method patching, Outbox queuing, and local git checkpoints.
-     - **Aardvark:** Universal element inspection, high-saturation electric blue recognition, and in-situ commenting.
-     - **ColorPicker:** RYB hue ring and barycentric tint/shade triangle controlling live 3D PBR materials.
-     - **SliderControl:** Continuous variable scrubbing with direct numerical valuation popups and MIDI-CC mapping.
-     - **CurveDrawer:** On-curve G1 through-point relaxation and low-pass kinetic string dragging.
-     - **AccuDraw & SmartLine:** 3D direction cosines, closest-point tangent arc swings, and universal DXF bulge factors.
-  2. **Focused Sub-Application Demos (Zero Redundancy):** Instead of running the full heavy CAD suite everywhere, the document mounts lightweight, specialized views into the authentic code:
-     - *Animated Compass Choreography:* Automated plane turns, squircle morphs, and axis locks using authentic AccuDraw classes.
-     - *Deconstructed Squircle Lab:* Displays the radial projection lines to the 8 arc centers and tangency junction dots live from \`SquircleArc.js\`.
-     - *Extensible Steampunk Cursor Demo:* A custom brass-geared reticle demonstrating that cursor HUDs are 100% pluggable without touching the kernel.
-  3. **Total Control of Text & Code:** Because we control both the prose and the runtime, text is migrating from escaped JavaScript strings into clean, semantically addressable HTML templates (\`<article data-page="...">\`, \`<p data-block="...">\`).
+    ## 1. THE LIVING SPECIFICATION AS A TOTAL TECHNOLOGY SHOWCASE
+    1. **Showcase, Don't Just Tell:** The document itself is the premier deliverable and an active gallery of our entire technological stack:
+       - **Luno Workspace:** Client-side AST method patching, Outbox queuing, and local git checkpoints.
+       - **Aardvark:** Universal element inspection, high-saturation electric blue recognition, and in-situ commenting.
+       - **ColorPicker:** RYB hue ring and barycentric tint/shade triangle controlling live 3D PBR materials.
+       - **SliderControl:** Continuous variable scrubbing with direct numerical valuation popups and MIDI-CC mapping.
+       - **CurveDrawer:** On-curve G1 through-point relaxation and low-pass kinetic string dragging.
+       - **AccuDraw & SmartLine:** 3D direction cosines, closest-point tangent arc swings, and universal DXF bulge factors.
+    2. **Focused Sub-Application Demos (Zero Redundancy):** Instead of running the full heavy CAD suite everywhere, the document mounts lightweight, specialized views into the authentic code:
+       - *Animated Compass Choreography:* Automated plane turns, squircle morphs, and axis locks using authentic AccuDraw classes.
+       - *Deconstructed Squircle Lab:* Displays the radial projection lines to the 8 arc centers and tangency junction dots live from \`SquircleArc.js\`.
+       - *Extensible Steampunk Cursor Demo:* A custom brass-geared reticle demonstrating that cursor HUDs are 100% pluggable without touching the kernel.
+    3. **Total Control of Text & Code:** Because we control both the prose and the runtime, text is migrating from escaped JavaScript strings into clean, semantically addressable HTML templates (\`<article data-page="...">\`, \`<p data-block="...">\`).
 
-  ---
+    ---
 
-  ## 2. RETHINKING PROMPT ENGINEERING: THE LIVING SPECIFICATION LOOP
-  1. **The Application IS the Prompt:** Prompt engineering is transformed into an interactive specification-building loop.
-  2. **Human-in-the-Loop Spec Drafting:** The author tours the document, uses Aardvark to attach living directives and voice notes to any DOM element, and dispatches them directly to Luno's Outbox.
-  3. **AI as the Specification Architect:** The LLM refines and updates the technical specification itself, resolving mathematical edge cases and updating chapters before writing production application code.
+    ## 2. RETHINKING PROMPT ENGINEERING: THE LIVING SPECIFICATION LOOP
+    1. **The Application IS the Prompt:** Prompt engineering is transformed into an interactive specification-building loop.
+    2. **Human-in-the-Loop Spec Drafting:** The author tours the document, uses Aardvark to attach living directives and voice notes to any DOM element, and dispatches them directly to Luno's Outbox.
+    3. **AI as the Specification Architect:** The LLM refines and updates the technical specification itself, resolving mathematical edge cases and updating chapters before writing production application code.
 
-  ---
+    ---
 
-  ## 3. INVERTED LUNO INTEGRATION & ZERO-IFRAME ARCHITECTURE
-  1. **Container Inversion:** Instead of trapping CadPlan inside a Luno iframe, **CadPlan embeds Luno natively**.
-  2. **In-Process Cockpit Drawer:** Tapping \`🌙 Luno\` in the header slides out the Luno control panel as an in-process drawer directly within the active window.
-  3. **Zero Iframes Inside CadPlan:** All 3D viewports, labs, and documentation tools run natively in-process within the same DOM and WebGL memory context for peak performance and shared state.
-  4. **Decoupled Mobile Companion:** The desktop workspace remains consolidated, while smartphone trackpads connect over low-latency WebRTC P2P for two-handed CAD modulation.
+    ## 3. INVERTED LUNO INTEGRATION & ZERO-IFRAME ARCHITECTURE
+    1. **Container Inversion:** Instead of trapping CadPlan inside a Luno iframe, **CadPlan embeds Luno natively**.
+    2. **In-Process Cockpit Drawer:** Tapping \`🌙 Luno\` in the header slides out the Luno control panel as an in-process drawer directly within the active window.
+    3. **Zero Iframes Inside CadPlan:** All 3D viewports, labs, and documentation tools run natively in-process within the same DOM and WebGL memory context for peak performance and shared state.
+    4. **Decoupled Mobile Companion:** The desktop workspace remains consolidated, while smartphone trackpads connect over low-latency WebRTC P2P for two-handed CAD modulation.
 
-  ---
+    ---
 
-  ## 4. MATHEMATICAL & GEOMETRIC GROUND TRUTH
-  1. **SmartLine Tangent Arcs (Closest-Point Sweep Principle):**
-     - Tangent arc orientation is governed by finding the candidate circle where the cursor is as close as possible to a point on the circumference.
-     - Naturally sweeps from 0° to +5° or backs up across the tangent line to -6° with zero deadband jitter.
-     - Eye-perpendicular viewing angles are handled as natural degenerate projection limits.
-  2. **Corner Fillets vs. Arcs:**
-     - Type A: Rounded Corner Fillets calculated via closed-form O(1) 3D vector bisector math.
-     - Type B: Tangent Arc Segments calculated via cursor-swing proximity, auto-orienting the compass to the exit tangent vector upon placement.
-  3. **Universal Bulge Representation:**
-     - All arc transitions serialize into standard DXF / CADCraft \`PolyVertex { point, bulge: tan(θ/4) }\`.
-  4. **On-Curve Cubic Spline Relaxation:**
-     - Proprietary 8-iteration solver (\`UpdateControlPoints.js\`) deriving exact cubic Bézier control points and continuous G1 tangencies directly through on-curve user through-points.
+    ## 4. MATHEMATICAL & GEOMETRIC GROUND TRUTH
+    1. **SmartLine Tangent Arcs (Closest-Point Sweep Principle):**
+       - Tangent arc orientation is governed by finding the candidate circle where the cursor is as close as possible to a point on the circumference.
+       - Naturally sweeps from 0° to +5° or backs up across the tangent line to -6° with zero deadband jitter.
+       - Eye-perpendicular viewing angles are handled as natural degenerate projection limits.
+    2. **Corner Fillets vs. Arcs:**
+       - Type A: Rounded Corner Fillets calculated via closed-form O(1) 3D vector bisector math.
+       - Type B: Tangent Arc Segments calculated via cursor-swing proximity, auto-orienting the compass to the exit tangent vector upon placement.
+    3. **Universal Bulge Representation:**
+       - All arc transitions serialize into standard DXF / CADCraft \`PolyVertex { point, bulge: tan(θ/4) }\`.
+    4. **On-Curve Cubic Spline Relaxation:**
+       - Proprietary 8-iteration solver (\`UpdateControlPoints.js\`) deriving exact cubic Bézier control points and continuous G1 tangencies directly through on-curve user through-points.
 
-  ---
+    ---
 
-  ## 5. LOCAL CODEBASE & REPOSITORY TOPOLOGY
-  1. **CADCraft Pure-Rust Workspace (v0.7.0):** \`/Users/rob/bin/cadcraft_repo\` (crates: \`geom\`, \`engine\`, \`constraints\`, \`doc\`, \`render\`, \`mcp\`, \`apps/cadcraft-web\`).
-  2. **Bentley Systems Production Reference:** \`/Users/rob/bin/itwin_reference/\` (\`AccuDraw.ts\` [3,862 lines], \`AccuSnap.ts\`, \`AccuDrawTool.ts\`).
-  3. **AccuDraw Historical Archive:** \`accudraw/\` (Patents US #5,754,182, US #5,371,845, and 1995–1996 *MicroStation Manager* articles).
-  4. **accuCad WebGL Workstation:** \`accuCad/\` (\`AccuDrawLogic.js\`, \`Squircle3D.js\`, \`RoundingUtils3D.js\`, \`TentativePointHandler.js\`, \`SmartDrawKeys.js\`).
-  5. **Curve Drawer Engine:** \`/Users/rob/source/recursi copy/web/DrawingApp/\` & \`CadPlan/js/curve/\` (\`CurveDraw.js\`, \`BezierVertex.js\`, \`UpdateControlPoints.js\`).
-  6. **TouchController:** \`/TouchController/?room=...\` (WebRTC P2P two-handed modulation).`;
-    }
+    ## 5. LOCAL CODEBASE & REPOSITORY TOPOLOGY
+    1. **CADCraft Pure-Rust Workspace (v0.7.0):** \`/Users/rob/bin/cadcraft_repo\` (crates: \`geom\`, \`engine\`, \`constraints\`, \`doc\`, \`render\`, \`mcp\`, \`apps/cadcraft-web\`).
+    2. **Bentley Systems Production Reference:** \`/Users/rob/bin/itwin_reference/\` (\`AccuDraw.ts\` [3,862 lines], \`AccuSnap.ts\`, \`AccuDrawTool.ts\`).
+    3. **AccuDraw Historical Archive:** \`accudraw/\` (Patents US #5,754,182, US #5,461,709, and 1995–1996 *MicroStation Manager* articles).
+    4. **accuCad WebGL Workstation:** \`accuCad/\` (\`AccuDrawLogic.js\`, \`Squircle3D.js\`, \`RoundingUtils3D.js\`, \`TentativePointHandler.js\`, \`SmartDrawKeys.js\`).
+    5. **Curve Drawer Engine:** \`/Users/rob/source/recursi copy/web/DrawingApp/\` & \`CadPlan/js/curve/\` (\`CurveDraw.js\`, \`BezierVertex.js\`, \`UpdateControlPoints.js\`).
+    6. **TouchController:** \`/TouchController/?room=...\` (WebRTC P2P two-handed modulation).`;
+      }
   static p_arch_layers_1() {
     return [
       "Our working `accuCad` prototype proved the interaction ergonomics, but coupled the mathematics directly to Three.js scene objects. For the production engine, the most important architectural mandate is decoupling: the geometric and constraint kernel must have zero rendering dependencies."

@@ -21,53 +21,50 @@ class CadGrandTourDirector {
   }
 
   static mountLaunchButtons(cadPlanInstance) {
-    const navBar = cadPlanInstance?.reader?.navBar || document.querySelector('.dr-nav-bar');
-    if (navBar && !document.getElementById('dr-btn-grand-tour')) {
-      const rightGroup = navBar.lastElementChild || navBar;
-      const btn = makeElement('button', {
-        id: 'dr-btn-grand-tour',
-        className: 'dr-nav-btn primary',
-        title: 'Watch an automated 3D AccuDraw & SmartLine demo across the entire dossier (pause anytime to draw manually)',
-        style: {
-          padding: '5px 13px',
-          fontSize: '0.78rem',
-          fontWeight: '800',
-          borderRadius: '18px',
-          background: 'linear-gradient(135deg, #10b981 0%, #00f2fe 100%)',
-          color: '#050811',
-          border: 'none',
-          boxShadow: '0 0 16px rgba(0, 242, 254, 0.45)',
-          cursor: 'pointer'
-        },
-        onclick: () => CadGrandTourDirector.getInstance().toggle()
-      }, '▶ Watch Live Demo Tour');
-      rightGroup.insertBefore(btn, rightGroup.firstChild);
-    }
+      const navBar = cadPlanInstance?.reader?.navBar || document.querySelector('.dr-nav-bar');
+      if (navBar && !document.getElementById('dr-btn-grand-tour')) {
+        const rightGroup = navBar.lastElementChild || navBar;
+        const btn = makeElement('button', {
+          id: 'dr-btn-grand-tour',
+          className: 'dr-nav-btn',
+          title: 'Step through the chapters, 3D views, and magazine pages in this workspace',
+          style: {
+            padding: '4px 10px',
+            fontSize: '0.74rem',
+            fontWeight: '600',
+            borderRadius: '14px',
+            color: '#cbd5e1',
+            borderColor: '#334155',
+            background: 'rgba(255,255,255,0.03)',
+            cursor: 'pointer'
+          },
+          onclick: () => CadGrandTourDirector.getInstance().toggle()
+        }, '▶ Quick Tour');
+        rightGroup.insertBefore(btn, rightGroup.firstChild);
+      }
 
-    const spContainer = cadPlanInstance?.sidePanel?.contentContainer;
-    if (spContainer && !document.getElementById('sp-btn-grand-tour')) {
-      const spBtn = makeElement('button', {
-        id: 'sp-btn-grand-tour',
-        className: 'dr-nav-btn primary',
-        style: {
-          width: '100%',
-          justifyContent: 'center',
-          padding: '8px 12px',
-          fontSize: '11.5px',
-          fontWeight: '800',
-          borderRadius: '8px',
-          background: 'linear-gradient(135deg, #10b981 0%, #00f2fe 100%)',
-          color: '#050811',
-          border: 'none',
-          boxShadow: '0 4px 16px rgba(0, 242, 254, 0.3)',
-          cursor: 'pointer'
-        },
-        onclick: () => CadGrandTourDirector.getInstance().toggle()
-      }, '▶ Play Interactive 3D Demo Tour');
-      spContainer.insertBefore(spBtn, spContainer.firstChild);
+      const spContainer = cadPlanInstance?.sidePanel?.contentContainer;
+      if (spContainer && !document.getElementById('sp-btn-grand-tour')) {
+        const spBtn = makeElement('button', {
+          id: 'sp-btn-grand-tour',
+          className: 'dr-nav-btn',
+          style: {
+            width: '100%',
+            justifyContent: 'center',
+            padding: '6px 10px',
+            fontSize: '11px',
+            fontWeight: '600',
+            borderRadius: '6px',
+            color: '#cbd5e1',
+            borderColor: '#334155',
+            background: 'rgba(255,255,255,0.03)',
+            cursor: 'pointer'
+          },
+          onclick: () => CadGrandTourDirector.getInstance().toggle()
+        }, '▶ Quick Walkthrough');
+        spContainer.insertBefore(spBtn, spContainer.firstChild);
+      }
     }
-  }
-
   constructor() {
     this.isRunning = false;
     this.isPaused = false;
@@ -86,188 +83,252 @@ class CadGrandTourDirector {
     };
   }
 
-  /**
-   * Lightweight additive 3D Sparkly Plasma & Compass Halo VFX system.
-   * Emits electric-cyan, emerald, magenta, and gold plasma sparks around the AccuDraw compass
-   * whenever it flips planes, indexes an axis, morphs, or commits geometry.
-   */
   _createPlasmaSystem(scene, THREE) {
-    if (!scene || !THREE) return null;
+      if (!scene || !THREE) return null;
 
-    const MAX_PARTICLES = 260;
-    const positions = new Float32Array(MAX_PARTICLES * 3);
-    const colors = new Float32Array(MAX_PARTICLES * 3);
-    const velocities = new Float32Array(MAX_PARTICLES * 3);
-    const ages = new Float32Array(MAX_PARTICLES);
-    const lifetimes = new Float32Array(MAX_PARTICLES);
+      const vertexShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `;
 
-    for (let i = 0; i < MAX_PARTICLES; i++) {
-      positions[i * 3 + 1] = -9999;
-      ages[i] = 1;
-      lifetimes[i] = 1;
-    }
+      const fragmentShader = `
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform float uPulse;
+        uniform vec3 uColor;
 
-    // Soft glowing radial plasma spark texture
-    const spriteCanvas = document.createElement('canvas');
-    spriteCanvas.width = 64;
-    spriteCanvas.height = 64;
-    const gctx = spriteCanvas.getContext('2d');
-    const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-    grad.addColorStop(0.25, 'rgba(180, 250, 255, 0.92)');
-    grad.addColorStop(0.55, 'rgba(0, 242, 254, 0.45)');
-    grad.addColorStop(1.0, 'rgba(0, 242, 254, 0.0)');
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, 64, 64);
+        void main() {
+          vec2 p = (vUv - 0.5) * 2.0;
+          float r = length(p);
+          if (r > 1.0) discard;
 
-    const spriteTex = new THREE.CanvasTexture(spriteCanvas);
+          float ang = atan(p.y, p.x);
+          float w1 = sin(r * 10.5 - uTime * 4.2 + sin(ang * 3.0 + uTime * 1.8) * 1.3);
+          float w2 = cos(r * 6.5 - uTime * 2.9 - cos(ang * 5.0 - uTime * 1.4) * 1.0);
+          float plasma = 0.5 + 0.25 * w1 + 0.25 * w2;
 
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+          float ringRadius = 0.16 + (1.0 - uPulse) * 0.68;
+          float ring = exp(-pow((r - ringRadius) * 6.0, 2.0));
+          float radialFade = exp(-r * r * 5.4) * (1.0 - smoothstep(0.72, 1.0, r));
 
-    const mat = new THREE.PointsMaterial({
-      size: 0.22,
-      map: spriteTex,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.95,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false
-    });
+          float alpha = (ring * 0.55 + plasma * 0.26) * radialFade * uPulse * 0.34;
+          vec3 shiftCol = mix(uColor, vec3(0.55, 0.32, 1.0), 0.32 * sin(ang * 2.0 + uTime * 1.8) + 0.35);
 
-    const points = new THREE.Points(geo, mat);
-    points.frustumCulled = false;
-    points.userData.isPickable = false;
-    points.userData.isCompassPart = true;
-    scene.add(points);
+          gl_FragColor = vec4(shiftCol * alpha, alpha);
+        }
+      `;
 
-    // Subtle glowing plasma comet sphere for virtual cursor tip
-    const cometMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.055, 14, 14),
-      new THREE.MeshBasicMaterial({ color: 0x00f2fe, transparent: true, opacity: 0.9 })
-    );
-    cometMesh.visible = false;
-    cometMesh.userData.isPickable = false;
-    scene.add(cometMesh);
+      const createRipple = () => {
+        const geo = new THREE.PlaneGeometry(1.45, 1.45);
+        const mat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uPulse: { value: 0 },
+            uColor: { value: new THREE.Color(0x00f2fe) }
+          },
+          vertexShader,
+          fragmentShader,
+          transparent: true,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.visible = false;
+        mesh.userData.isPickable = false;
+        mesh.userData.isCompassPart = true;
+        scene.add(mesh);
+        return { mesh, geo, mat, pulse: 0 };
+      };
 
-    let cursorIdx = 0;
-    let disposed = false;
-    let rafId = null;
-    let lastT = performance.now();
+      const ripples = [createRipple(), createRipple()];
+      let rippleIdx = 0;
 
-    const palette = [
-      new THREE.Color(0x00f2fe),
-      new THREE.Color(0x10b981),
-      new THREE.Color(0xc084fc),
-      new THREE.Color(0xfbbf24),
-      new THREE.Color(0x38bdf8)
-    ];
+      // Subtle fading laser-plasma wisp trail for active strokes (zero spheres/balls)
+      const TRAIL_LEN = 22;
+      const trailPts = [];
+      const trailPositions = new Float32Array(TRAIL_LEN * 3);
+      const trailColors = new Float32Array(TRAIL_LEN * 3);
+      const trailGeo = new THREE.BufferGeometry();
+      trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
+      trailGeo.setAttribute('color', new THREE.BufferAttribute(trailColors, 3));
+      trailGeo.setDrawRange(0, 0);
 
-    const emitBurst = (worldPt, count = 28, spread = 0.045, colorHex = null) => {
-      if (disposed || !this.plasmaEnabled || !worldPt) return;
-      const px = Array.isArray(worldPt) ? worldPt[0] : worldPt.x;
-      const py = Array.isArray(worldPt) ? worldPt[1] : worldPt.y;
-      const pz = Array.isArray(worldPt) ? worldPt[2] : worldPt.z;
-      const fixedCol = colorHex !== null ? new THREE.Color(colorHex) : null;
+      const trailMat = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const trailLine = new THREE.Line(trailGeo, trailMat);
+      trailLine.frustumCulled = false;
+      trailLine.visible = false;
+      trailLine.userData.isPickable = false;
+      trailLine.userData.isCompassPart = true;
+      scene.add(trailLine);
 
-      for (let i = 0; i < count; i++) {
-        const idx = cursorIdx % MAX_PARTICLES;
-        cursorIdx++;
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const spd = spread * (0.45 + Math.random() * 1.15);
+      // Tiny soft pinpoint flare at active stroke tip (no sphere geometry)
+      const spriteCanvas = document.createElement('canvas');
+      spriteCanvas.width = 64;
+      spriteCanvas.height = 64;
+      const gctx = spriteCanvas.getContext('2d');
+      const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0.0, 'rgba(255, 255, 255, 0.9)');
+      grad.addColorStop(0.25, 'rgba(0, 242, 254, 0.45)');
+      grad.addColorStop(0.65, 'rgba(130, 87, 229, 0.12)');
+      grad.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+      gctx.fillStyle = grad;
+      gctx.fillRect(0, 0, 64, 64);
+      const tipTex = new THREE.CanvasTexture(spriteCanvas);
 
-        positions[idx * 3] = px + (Math.random() - 0.5) * 0.06;
-        positions[idx * 3 + 1] = py + (Math.random() - 0.5) * 0.06;
-        positions[idx * 3 + 2] = pz + (Math.random() - 0.5) * 0.06;
+      const tipPos = new Float32Array(3);
+      const tipGeo = new THREE.BufferGeometry();
+      tipGeo.setAttribute('position', new THREE.BufferAttribute(tipPos, 3));
+      const tipMat = new THREE.PointsMaterial({
+        size: 0.11,
+        map: tipTex,
+        color: new THREE.Color(0x00f2fe),
+        transparent: true,
+        opacity: 0.55,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const tipPoint = new THREE.Points(tipGeo, tipMat);
+      tipPoint.frustumCulled = false;
+      tipPoint.visible = false;
+      tipPoint.userData.isPickable = false;
+      tipPoint.userData.isCompassPart = true;
+      scene.add(tipPoint);
 
-        velocities[idx * 3] = Math.sin(phi) * Math.cos(theta) * spd;
-        velocities[idx * 3 + 1] = Math.cos(phi) * spd + 0.008;
-        velocities[idx * 3 + 2] = Math.sin(phi) * Math.sin(theta) * spd;
+      let trailFade = 0;
+      let trailColor = new THREE.Color(0x00f2fe);
+      let disposed = false;
+      let rafId = null;
+      let lastT = performance.now();
 
-        const c = fixedCol || palette[idx % palette.length];
-        colors[idx * 3] = c.r;
-        colors[idx * 3 + 1] = c.g;
-        colors[idx * 3 + 2] = c.b;
+      const syncTrail = () => {
+        const n = trailPts.length;
+        if (n < 2 || trailFade <= 0.01) {
+          trailLine.visible = false;
+          return;
+        }
+        trailLine.visible = this.plasmaEnabled;
+        for (let i = 0; i < n; i++) {
+          const pt = trailPts[i];
+          trailPositions[i * 3] = pt[0];
+          trailPositions[i * 3 + 1] = pt[1];
+          trailPositions[i * 3 + 2] = pt[2];
 
-        ages[idx] = 0;
-        lifetimes[idx] = 0.55 + Math.random() * 0.65;
-      }
-      geo.attributes.position.needsUpdate = true;
-      geo.attributes.color.needsUpdate = true;
-    };
+          const t = i / (n - 1);
+          const fade = t * t * trailFade;
+          trailColors[i * 3] = trailColor.r * fade;
+          trailColors[i * 3 + 1] = trailColor.g * fade;
+          trailColors[i * 3 + 2] = trailColor.b * fade;
+        }
+        trailGeo.setDrawRange(0, n);
+        trailGeo.attributes.position.needsUpdate = true;
+        trailGeo.attributes.color.needsUpdate = true;
+      };
 
-    const setComet = (worldPt, visible = true, colorHex = 0x00f2fe) => {
-      if (disposed) return;
-      cometMesh.visible = Boolean(visible && this.plasmaEnabled);
-      if (worldPt) {
+      const emitBurst = (worldPt, _count = 24, _spread = 0.04, colorHex = 0x00f2fe) => {
+        if (disposed || !this.plasmaEnabled || !worldPt) return;
         const px = Array.isArray(worldPt) ? worldPt[0] : worldPt.x;
         const py = Array.isArray(worldPt) ? worldPt[1] : worldPt.y;
         const pz = Array.isArray(worldPt) ? worldPt[2] : worldPt.z;
-        cometMesh.position.set(px, py, pz);
-        cometMesh.material.color.setHex(colorHex);
-        if (Math.random() < 0.65) {
-          emitBurst([px, py, pz], 3, 0.018, colorHex);
+
+        const r = ripples[rippleIdx % ripples.length];
+        rippleIdx++;
+        r.mesh.position.set(px, py + 0.004, pz);
+        r.mat.uniforms.uColor.value.setHex(colorHex !== null ? colorHex : 0x00f2fe);
+        r.pulse = 1.0;
+        r.mesh.visible = true;
+      };
+
+      const setComet = (worldPt, visible = true, colorHex = 0x00f2fe) => {
+        if (disposed) return;
+        if (!visible || !this.plasmaEnabled) {
+          tipPoint.visible = false;
+          return;
         }
-      }
-    };
+        if (worldPt) {
+          const px = Array.isArray(worldPt) ? worldPt[0] : worldPt.x;
+          const py = Array.isArray(worldPt) ? worldPt[1] : worldPt.y;
+          const pz = Array.isArray(worldPt) ? worldPt[2] : worldPt.z;
 
-    const tick = (now) => {
-      if (disposed) return;
-      const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
-      lastT = now;
+          tipPos[0] = px;
+          tipPos[1] = py;
+          tipPos[2] = pz;
+          tipGeo.attributes.position.needsUpdate = true;
+          tipMat.color.setHex(colorHex);
+          tipPoint.visible = true;
 
-      points.visible = this.plasmaEnabled;
-      if (!this.plasmaEnabled) cometMesh.visible = false;
-
-      let dirty = false;
-      for (let i = 0; i < MAX_PARTICLES; i++) {
-        if (ages[i] < lifetimes[i]) {
-          ages[i] += dt;
-          const lifeFrac = Math.min(1, ages[i] / lifetimes[i]);
-          if (lifeFrac >= 1) {
-            positions[i * 3 + 1] = -9999;
-          } else {
-            positions[i * 3] += velocities[i * 3];
-            positions[i * 3 + 1] += velocities[i * 3 + 1];
-            positions[i * 3 + 2] += velocities[i * 3 + 2];
-            velocities[i * 3] *= 0.96;
-            velocities[i * 3 + 1] *= 0.96;
-            velocities[i * 3 + 2] *= 0.96;
-            const fade = 1.0 - lifeFrac;
-            colors[i * 3] *= (0.985 + 0.015 * fade);
-            colors[i * 3 + 1] *= (0.985 + 0.015 * fade);
-            colors[i * 3 + 2] *= (0.985 + 0.015 * fade);
+          trailColor.setHex(colorHex);
+          trailFade = 1.0;
+          const last = trailPts[trailPts.length - 1];
+          if (!last || Math.hypot(px - last[0], py - last[1], pz - last[2]) > 0.015) {
+            trailPts.push([px, py, pz]);
+            if (trailPts.length > TRAIL_LEN) trailPts.shift();
           }
-          dirty = true;
+          syncTrail();
         }
-      }
-      if (dirty) {
-        geo.attributes.position.needsUpdate = true;
-        geo.attributes.color.needsUpdate = true;
-      }
+      };
+
+      const tick = (now) => {
+        if (disposed) return;
+        const dt = Math.min(0.05, Math.max(0.004, (now - lastT) / 1000));
+        lastT = now;
+        const tSec = now * 0.001;
+
+        for (const r of ripples) {
+          if (!this.plasmaEnabled) {
+            r.mesh.visible = false;
+            r.pulse = 0;
+          } else if (r.pulse > 0.005) {
+            r.pulse = Math.max(0, r.pulse - dt * 1.25);
+            r.mat.uniforms.uTime.value = tSec;
+            r.mat.uniforms.uPulse.value = r.pulse;
+            r.mesh.visible = r.pulse > 0.01;
+          } else {
+            r.mesh.visible = false;
+          }
+        }
+
+        if (!tipPoint.visible && trailFade > 0.005) {
+          trailFade = Math.max(0, trailFade - dt * 2.4);
+          syncTrail();
+          if (trailFade <= 0.01) trailPts.length = 0;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      };
       rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
 
-    const dispose = () => {
-      if (disposed) return;
-      disposed = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      if (points.parent) points.parent.remove(points);
-      if (cometMesh.parent) cometMesh.parent.remove(cometMesh);
-      geo.dispose();
-      mat.dispose();
-      spriteTex.dispose();
-      cometMesh.geometry.dispose();
-      cometMesh.material.dispose();
-    };
+      const dispose = () => {
+        if (disposed) return;
+        disposed = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        for (const r of ripples) {
+          if (r.mesh.parent) r.mesh.parent.remove(r.mesh);
+          r.geo.dispose();
+          r.mat.dispose();
+        }
+        if (trailLine.parent) trailLine.parent.remove(trailLine);
+        trailGeo.dispose();
+        trailMat.dispose();
+        if (tipPoint.parent) tipPoint.parent.remove(tipPoint);
+        tipGeo.dispose();
+        tipMat.dispose();
+        tipTex.dispose();
+      };
 
-    this._activeCleanups.push(dispose);
-    return { emitBurst, setComet, dispose };
-  }
-
+      this._activeCleanups.push(dispose);
+      return { emitBurst, setComet, dispose };
+    }
   /**
    * Smoothly animates a rubber-band stroke in an accuCad scene with real AccuDraw index indicator
    * & plasma trail, then commits real geometry and glides AccuDraw's floating origin to the endpoint!
@@ -1109,12 +1170,11 @@ class CadGrandTourDirector {
   }
 
   _syncTriggerButtons() {
-    const topBtn = document.getElementById('dr-btn-grand-tour');
-    const spBtn = document.getElementById('sp-btn-grand-tour');
-    if (topBtn) topBtn.textContent = this.isRunning ? '⏹ Stop Demo Tour' : '▶ Watch Live Demo Tour';
-    if (spBtn) spBtn.textContent = this.isRunning ? '⏹ Stop Interactive Demo' : '▶ Play Interactive 3D Demo Tour';
-  }
-
+      const topBtn = document.getElementById('dr-btn-grand-tour');
+      const spBtn = document.getElementById('sp-btn-grand-tour');
+      if (topBtn) topBtn.textContent = this.isRunning ? '⏹ Stop Tour' : '▶ Quick Tour';
+      if (spBtn) spBtn.textContent = this.isRunning ? '⏹ Stop Walkthrough' : '▶ Quick Walkthrough';
+    }
   _renderHud(scenes) {
     if (this.hudEl) this.hudEl.remove();
 

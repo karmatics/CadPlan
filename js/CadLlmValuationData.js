@@ -1,63 +1,65 @@
 class CadLlmValuationData {
 
   static getBlindTestPrompts() {
-      return [
-        {
-          id: 'search_grounded',
-          title: 'How the Search-Grounded Chats Were Run (Step by Step)',
-          subtitle: 'None of these led the AI with Rob\'s name or suggested "billions." They let the AI explain the product first, then followed up naturally:',
-          step1Prompt: 'Can you tell me everything you know about AccuDraw and SmartLine in Bentley Systems MicroStation—how important they are to the company, their history, and who invented them?',
-          step2Prompt: 'Can you actually tell me who invented them?',
-          step3Prompt: 'Can you estimate how much value hiring that person added to Bentley Systems?',
-          featuredVideo: {
-            youtubeId: '3ztz9h4WkkA',
-            youtubeUrl: 'https://www.youtube.com/watch?v=3ztz9h4WkkA',
-            recordedDate: 'December 18, 2026',
-            title: 'AccuDraw valuation estimate by Google',
-            caption: 'Recorded December 18, 2026 specifically for this page—a fresh Google Search (AI Mode) session starting with zero mention of Rob Brown. Use "Crop Side Bars" below to zoom in past the black borders so the text is easy to read.'
-          },
-          patents: [
-            {
-              number: 'US #5,371,845',
-              assignee: 'Intergraph (1994)',
-              url: 'https://patents.google.com/patent/US5371845A/en'
+        return [
+          {
+            id: 'search_grounded',
+            title: 'The Prompts Provided to Replicate This (Step by Step)',
+            subtitle: 'Prepared in response to requests to provide the exact prompts—split into sequential steps rather than packed into one prompt, with separate paths depending on whether the AI searches the web.',
+            step1Prompt: 'Can you tell me everything you know about AccuDraw and SmartLine in Bentley Systems MicroStation—how important they are to the company, their history, and who invented them?',
+            step1Note: 'Tip for plain Google Search / AI Mode: adding "research deeply" helps keep it from falling back to its low-cost model and skipping live web search.',
+            step2Prompt: 'Can you actually tell me who invented them?',
+            step2Note: 'Most models already know AccuDraw and SmartLine from training data, but usually need a follow-up with web search to pull up my name and patent history.',
+            step3Prompt: "Can you estimate how much value hiring that person added in economic value, such as how much it increased Bentley Systems' market cap over the 30 years since its invention?",
+            step2PremisePrompt: "Assume they were both developed by a single person, who had received a sole-inventor patent for a similar idea at a different company (Intergraph, which at the time owned 50% of Bentley Systems), then arrived at Bentley Systems in 1994 and quickly implemented them while working around the previous patent which was assigned to Intergraph, receiving the sole patent again (Bentley's first patent). What is your rough estimate as to how much value they brought Bentley in terms of profit and/or contribution to market cap?",
+            step2PremiseNote: 'Use this instead of Steps 2 & 3 when web search is off (or if the model does not recall personnel history). It supplies only verifiable public facts about my role—nothing about AccuDraw or SmartLine themselves. If the model replies "I cannot confirm this, so I will treat it as a hypothetical premise," that is fine because those patent facts are confirmable below.',
+            featuredVideo: {
+              youtubeId: '3ztz9h4WkkA',
+              youtubeUrl: 'https://www.youtube.com/watch?v=3ztz9h4WkkA',
+              recordedDate: 'December 18, 2026',
+              title: 'AccuDraw valuation estimate by Google',
+              caption: 'Recorded December 18, 2026 specifically for this page—a fresh Google Search (AI Mode) session starting with zero mention of Rob Brown. Use "Crop Side Bars" below to zoom in past the black borders so the text is easy to read.'
             },
-            {
-              number: 'US #5,754,182',
-              assignee: "Bentley's 1st patent (filed 1995)",
-              url: 'https://patents.google.com/patent/US5754182A/en'
-            },
-            {
-              number: 'US #5,784,068',
-              assignee: 'Bentley (1998)',
-              url: 'https://patents.google.com/patent/US5784068A/en'
-            }
-          ],
-          acclaimQuotes: [
-            {
-              tag: 'AutoCAD Users (comp.cad.autocad • 1997)',
-              quote: 'Anyone who has used MicroStation\'s AccuDraw knows it destroys AutoCAD\'s coordinate entry methods. It is literally 3x to 5x faster for precision drawing. Autodesk needs to copy this immediately.'
-            },
-            {
-              tag: 'CAD Professional Review (Deja News • 1996)',
-              quote: 'AccuDraw is the single greatest drafting improvement since the optical mouse. Once your left hand learns the shortcuts, you feel like you are flying. Plain AutoCAD feels like drawing in quicksand.'
-            },
-            {
-              tag: 'Cadalyst Magazine (Feb 1995)',
-              quote: 'AccuDraw fundamentally redefines the relationship between the keyboard and mouse in CAD. It represents the most significant drafting speed breakthrough of the decade.'
-            },
-            {
-              tag: 'MicroStation Manager ("AccuDreamer" • Dec 1996)',
-              quote: 'AccuDraw represents a new drafting philosophy. It eliminates the mathematical frustration of 3D space, letting designers think directly in geometry.'
-            }
-          ],
-          acclaimGallery: [
-            // Add screenshots/clippings here once dropped into CadPlan/images/acclaim/
-            // { file: 'acclaim/example.png', title: '...', caption: '...', sourceTag: 'Bentley / Press / Forum' }
-          ]
-        }
-      ];
-    }
+            patents: [
+              {
+                number: 'US #5,461,709',
+                assignee: 'Intergraph (issued 1995)',
+                url: 'https://patents.google.com/patent/US5461709A/en'
+              },
+              {
+                number: 'US #5,754,182',
+                assignee: "Bentley's 1st patent (filed 1995)",
+                url: 'https://patents.google.com/patent/US5754182A/en'
+              },
+              {
+                number: 'US #5,784,068',
+                assignee: 'Bentley (1998)',
+                url: 'https://patents.google.com/patent/US5784068A/en'
+              }
+            ],
+            acclaimQuotes: [
+              {
+                tag: 'AutoCAD Users (comp.cad.autocad • 1997)',
+                quote: 'Anyone who has used MicroStation\'s AccuDraw knows it destroys AutoCAD\'s coordinate entry methods. It is literally 3x to 5x faster for precision drawing. Autodesk needs to copy this immediately.'
+              },
+              {
+                tag: 'CAD Professional Review (Deja News • 1996)',
+                quote: 'AccuDraw is the single greatest drafting improvement since the optical mouse. Once your left hand learns the shortcuts, you feel like you are flying. Plain AutoCAD feels like drawing in quicksand.'
+              },
+              {
+                tag: 'Cadalyst Magazine (Feb 1995)',
+                quote: 'AccuDraw fundamentally redefines the relationship between the keyboard and mouse in CAD. It represents the most significant drafting speed breakthrough of the decade.'
+              },
+              {
+                tag: 'MicroStation Manager ("AccuDreamer" • Dec 1996)',
+                quote: 'AccuDraw represents a new drafting philosophy. It eliminates the mathematical frustration of 3D space, letting designers think directly in geometry.'
+              }
+            ],
+            acclaimGallery: [
+            ]
+          }
+        ];
+      }
   static getSessions() {
     const pythonSnippet = [
       '[[CODE:python]]',
@@ -610,7 +612,7 @@ Carl Bass came from outside, rose quickly, and his technical contributions to th
 Here’s what I’ll tell you plainly: the scenario you’re describing — if accurate — may actually be more exceptional than any commonly cited historical analog. The reason is the combination of:
 • A precision input/interaction paradigm (not just an algorithm or data structure)
 • Implemented as the first patent at a company that went on to $10B+ valuation
-• By a sole inventor who had already patented something similar at the prior employer
+�� By a sole inventor who had already patented something similar at the prior employer
 • In a domain (infrastructure CAD) where that tool became the defining competitive differentiator
 
 The closest true structural parallel in terms of a single person’s interaction design becoming foundational to a CAD/engineering company’s valuation might be Ken Turkowski or engineers at PTC who invented parametric constraint-solving — but those were team patents.

@@ -124,80 +124,68 @@ class CadChoreographyEngine {
   }
 
   _tickScenario(now) {
-      const bc = this.baseController;
-      if (!bc || !this.app?.threeDView) return;
+        const bc = this.baseController;
+        if (!bc || !this.app?.threeDView) return;
 
-      const scenarios = this._getScenarioDefinitions();
-      const scenario = scenarios[this.currentScenarioKey] || scenarios['plane_tour'];
-      const steps = scenario.steps;
+        const scenarios = this._getScenarioDefinitions();
+        const scenario = scenarios[this.currentScenarioKey] || scenarios['plane_tour'];
+        const steps = scenario.steps;
 
-      const elapsedTotal = (now - this.scenarioStartTime) / 1000;
-      let accumulatedTime = 0;
-      let activeStep = steps[steps.length - 1];
-      let stepProgress = 1.0;
+        const elapsedTotal = (now - this.scenarioStartTime) / 1000;
+        let accumulatedTime = 0;
+        let activeStep = steps[steps.length - 1];
+        let stepProgress = 1.0;
 
-      for (let i = 0; i < steps.length; i++) {
-        const step = steps[i];
-        if (elapsedTotal >= accumulatedTime && elapsedTotal < accumulatedTime + step.duration) {
-          activeStep = step;
-          stepProgress = (elapsedTotal - accumulatedTime) / step.duration;
-          break;
+        for (let i = 0; i < steps.length; i++) {
+          const step = steps[i];
+          if (elapsedTotal >= accumulatedTime && elapsedTotal < accumulatedTime + step.duration) {
+            activeStep = step;
+            stepProgress = (elapsedTotal - accumulatedTime) / step.duration;
+            break;
+          }
+          accumulatedTime += step.duration;
         }
-        accumulatedTime += step.duration;
+
+        if (elapsedTotal >= accumulatedTime + activeStep.duration) {
+          this.scenarioStartTime = now;
+          if (scenario.onLoop) scenario.onLoop(bc);
+          return;
+        }
+
+        const rect = this.container.getBoundingClientRect();
+        const startX = activeStep.from ? activeStep.from[0] : (rect.width / 2);
+        const startY = activeStep.from ? activeStep.from[1] : (rect.height / 2);
+        const endX = activeStep.to ? activeStep.to[0] : startX;
+        const endY = activeStep.to ? activeStep.to[1] : startY;
+
+        const ease = 0.5 - 0.5 * Math.cos(stepProgress * Math.PI);
+        const curX = startX + (endX - startX) * ease;
+        const curY = startY + (endY - startY) * ease;
+
+        this.ghostCursor.style.left = `${curX}px`;
+        this.ghostCursor.style.top = `${curY}px`;
+
+        if (activeStep.action && !activeStep._fired) {
+          activeStep.action(bc, this);
+          activeStep._fired = true;
+        }
+
+        steps.forEach(s => {
+          if (s !== activeStep) s._fired = false;
+        });
+
+        this.calloutBadge.textContent = `⚡ Ghost Drafter: ${activeStep.label || 'Kinematic CAD Tour'}`;
+
+        const fakeEvent = {
+          clientX: rect.left + curX,
+          clientY: rect.top + curY,
+          altKey: false,
+          shiftKey: false
+        };
+        if (typeof EventHandlers !== 'undefined' && typeof EventHandlers.handleMouseMove === 'function') {
+          EventHandlers.handleMouseMove(bc, fakeEvent);
+        }
       }
-
-      if (elapsedTotal >= accumulatedTime + activeStep.duration) {
-        this.scenarioStartTime = now;
-        if (scenario.onLoop) scenario.onLoop(bc);
-        return;
-      }
-
-      const rect = this.container.getBoundingClientRect();
-      const startX = activeStep.from ? activeStep.from[0] : (rect.width / 2);
-      const startY = activeStep.from ? activeStep.from[1] : (rect.height / 2);
-      const endX = activeStep.to ? activeStep.to[0] : startX;
-      const endY = activeStep.to ? activeStep.to[1] : startY;
-
-      // Smooth sinusoidal motion curve
-      const ease = 0.5 - 0.5 * Math.cos(stepProgress * Math.PI);
-      const curX = startX + (endX - startX) * ease;
-      const curY = startY + (endY - startY) * ease;
-
-      this.ghostCursor.style.left = `${curX}px`;
-      this.ghostCursor.style.top = `${curY}px`;
-
-      // Emit glowing motion trail particle
-      if (Math.random() < 0.35) {
-        const dot = document.createElement('div');
-        dot.className = 'cad-ghost-trail-dot';
-        dot.style.left = `${curX}px`;
-        dot.style.top = `${curY}px`;
-        this.container.appendChild(dot);
-        setTimeout(() => dot.remove(), 500);
-      }
-
-      if (activeStep.action && !activeStep._fired) {
-        activeStep.action(bc, this);
-        activeStep._fired = true;
-      }
-
-      steps.forEach(s => {
-        if (s !== activeStep) s._fired = false;
-      });
-
-      this.calloutBadge.textContent = `⚡ Ghost Drafter: ${activeStep.label || 'Kinematic CAD Tour'}`;
-
-      const fakeEvent = {
-        clientX: rect.left + curX,
-        clientY: rect.top + curY,
-        altKey: false,
-        shiftKey: false
-      };
-      if (typeof EventHandlers !== 'undefined' && typeof EventHandlers.handleMouseMove === 'function') {
-        EventHandlers.handleMouseMove(bc, fakeEvent);
-      }
-    }
-
   _getScenarioDefinitions() {
       const W = this.container.clientWidth || 600;
       const H = this.container.clientHeight || 400;

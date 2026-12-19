@@ -109,46 +109,45 @@ class CadAccuDrawArchiveComponent {
   }
 
   static getTimelineItems() {
-    return [
-      {
-        year: '1986–1990',
-        name: 'Ergoman (Intergraph Industrial Design Co-op → Full-Time Hire)',
-        summary: 'An articulated 3D human-factors model built from Henry Dreyfuss Associates\' Humanscale manuals during Rob Brown\'s co-op in Intergraph\'s Industrial Design Department. It circulated so widely inside Intergraph that it led directly to his full-time hire in 1990.',
-        bullets: [
-          'Built from Humanscale anthropometric reference data while in industrial design school.',
-          'Recently revived in Three.js as a composable 3D Human rig with 2-bone IK and cross-rig animation retargeting.'
-        ]
-      },
-      {
-        year: '1992–1994',
-        name: 'Modelbox & Dynamic Constraints (Intergraph)',
-        summary: 'Early dynamic graphical constraint system conceived at Intergraph (US Patent #5,371,845, sole inventor: Robert J. Brown), along with early handle-free curve-drawing ideas.',
-        bullets: [
-          'Laid the conceptual groundwork for interactive graphical constraints in 3D CAD.',
-          'When moving to Bentley in 1994, Brown engineered a clean-room workaround from first principles.'
-        ]
-      },
-      {
-        year: '1994–1997',
-        name: 'AccuDraw, SmartLine & 3D View Controls (Bentley Systems)',
-        summary: 'Shipped in PowerDraft and MicroStation 95. Replaced command-line coordinate math and disposable construction lines with an active floating compass, unified line/arc/fillet chaining, and fluid 3D view controls.',
-        bullets: [
-          'US Patent #5,754,182 (Bentley Systems\' first issued patent) and US Patent #5,784,068 — sole inventor: Robert J. Brown.',
-          'Hardly altered since 1997, yet still the daily precision engine across MicroStation, OpenRoads, and iTwin 30+ years later.'
-        ]
-      },
-      {
-        year: '2025–2026',
-        name: 'Luno Living Workspace, Open-Web AccuDraw & 3D Ecosystem',
-        summary: 'Brought AccuDraw, SmartLine, drawstring curves, AccuDrawManipulator, and Ergoman (Human) onto the open web in Three.js—co-authoring ~500,000 lines of code in a year through Luno\'s AST-patching workflow.',
-        bullets: [
-          'Zero-install browser WebGL labs embedded directly inside this dossier.',
-          'Composable 3D Lego architecture shared across accuCad, Human, Workshop, and Basic3D.'
-        ]
-      }
-    ];
-  }
-
+      return [
+        {
+          year: '1986–1990',
+          name: 'Ergoman (Intergraph Industrial Design Co-op → Full-Time Hire)',
+          summary: 'An articulated 3D human-factors model built from Henry Dreyfuss Associates\' Humanscale manuals during Rob Brown\'s co-op in Intergraph\'s Industrial Design Department. It circulated so widely inside Intergraph that it led directly to his full-time hire in 1990.',
+          bullets: [
+            'Built from Humanscale anthropometric reference data while in industrial design school.',
+            'Recently revived in Three.js as a composable 3D Human rig with 2-bone IK and cross-rig animation retargeting.'
+          ]
+        },
+        {
+          year: '1992–1994',
+          name: 'Modelbox & Dynamic Constraints (Intergraph)',
+          summary: 'Early dynamic graphical constraint system conceived at Intergraph (US Patent #5,461,709, sole inventor: Robert J. Brown), along with early handle-free curve-drawing ideas.',
+          bullets: [
+            'Laid the conceptual groundwork for interactive graphical constraints in 3D CAD.',
+            'When moving to Bentley in 1994, Brown engineered a clean-room workaround from first principles.'
+          ]
+        },
+        {
+          year: '1994–1997',
+          name: 'AccuDraw, SmartLine & 3D View Controls (Bentley Systems)',
+          summary: 'Shipped in PowerDraft and MicroStation 95. Replaced command-line coordinate math and disposable construction lines with an active floating compass, unified line/arc/fillet chaining, and fluid 3D view controls.',
+          bullets: [
+            'US Patent #5,754,182 (Bentley Systems\' first issued patent) and US Patent #5,784,068 — sole inventor: Robert J. Brown.',
+            'Hardly altered since 1997, yet still the daily precision engine across MicroStation, OpenRoads, and iTwin 30+ years later.'
+          ]
+        },
+        {
+          year: '2025–2026',
+          name: 'Luno Living Workspace, Open-Web AccuDraw & 3D Ecosystem',
+          summary: 'Brought AccuDraw, SmartLine, drawstring curves, AccuDrawManipulator, and Ergoman (Human) onto the open web in Three.js—co-authoring ~500,000 lines of code in a year through Luno\'s AST-patching workflow.',
+          bullets: [
+            'Zero-install browser WebGL labs embedded directly inside this dossier.',
+            'Composable 3D Lego architecture shared across accuCad, Human, Workshop, and Basic3D.'
+          ]
+        }
+      ];
+    }
   static render(container) {
     container.innerHTML = '';
 
