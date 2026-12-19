@@ -1304,9 +1304,3 @@ class CadGrandTourDirector {
 
 globalThis.CadGrandTourDirector = CadGrandTourDirector;
 if (typeof module !== 'undefined' && module.exports) module.exports = CadGrandTourDirector;
-
-globalThis.CadGrandTourDirector = CadGrandTourDirector;
-if (typeof module !== 'undefined' && module.exports) module.exports = CadGrandTourDirector;
-
-globalThis.CadGrandTourDirector = CadGrandTourDirector;
-if (typeof module !== 'undefined' && module.exports) module.exports = CadGrandTourDirector;

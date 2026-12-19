@@ -1,6 +1,6 @@
 {
   "name": "CadPlan",
-  "version": "1.9.36",
+  "version": "1.9.37",
   "description": "CAD Architecture, AccuDraw Provenance, 1995–1996 Magazine Archive, Grand Tour Director, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
   "type": "luno-web-app",
   "mainClass": "CadPlan",
@@ -113,6 +113,17 @@
     "basic3d.css"
   ],
   "visibilitySets": {
+    "skeptics-and-story": [
+      "CadPlan/luno.json",
+      "CadPlan/CadPlan.js",
+      "CadPlan/js/CadLlmValuationContent.js",
+      "CadPlan/js/CadLlmValuationData.js",
+      "CadPlan/js/CadLlmValuationShowcase.js",
+      "CadPlan/js/CadOriginsContent.js",
+      "CadPlan/js/CadOriginsGraphicComponent.js",
+      "CadPlan/js/CadAccuDrawArchiveContent.js",
+      "CadPlan/js/CadAccuDrawArchiveComponent.js"
+    ],
     "lean-architecture": [
       "CadPlan/luno.json",
       "CadPlan/CadPlan.js",
@@ -169,6 +180,7 @@
     ]
   },
   "visibilitySetDescriptions": {
+    "skeptics-and-story": "Lean bundle: For the Skeptics + My Story & The Playbook + 1995-1996 Magazine Archive + router",
     "docs-chapters": "All 16 CadPlan prose chapters + 1995-1996 Historical Archive + For the Skeptics + router",
     "3d-embeds": "Modular Lego 3D embed components + Grand Tour Director",
     "lean-architecture": "Core CadPlan architecture, Meta, iTwin parity, Manipulator & Lego/Unified integration plan",
