@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adblock Plus Reviews — Element Hiding Helper &amp; Aardvark Archive</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px 18px 80px;
+      background: #070a13; color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid #1e293b; padding-bottom: 16px; margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.65rem; color: #f8fafc; }
+    .sub { color: #94a3b8; font-size: 0.92rem; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    }
+    .stat {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 8px;
+      padding: 6px 10px; color: #cbd5e1;
+    }
+    .stat strong { color: #00f2fe; }
+    .controls {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7, 10, 19, 0.95); backdrop-filter: blur(10px);
+      border: 1px solid #1e293b; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    input[type="search"], select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 7px; padding: 6px 10px; font-size: 13px;
+    }
+    input[type="search"] { flex: 1 1 220px; min-width: 180px; }
+    .pill, .btn {
+      background: #111827; color: #cbd5e1; border: 1px solid #334155;
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill:hover, .btn:hover { border-color: #00f2fe; color: #fff; }
+    .pill.active {
+      background: linear-gradient(135deg, #0284c7, #00f2fe);
+      color: #070a13; border-color: transparent; font-weight: 800;
+    }
+    .count-bar { font-family: ui-monospace, monospace; font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .card { position: relative; 
+      background: #0b1120; border: 1px solid #1e293b; border-left: 4px solid #38bdf8;
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .card.aardvark { border-left-color: #f59e0b; background: #141219; }
+    .card.related { border-left-color: #64748b; opacity: 0.92; }
+    .card-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 8px; font-size: 12px; color: #94a3b8;
+    }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .user { color: #f8fafc; font-weight: 700; }
+    .stars { color: #fbbf24; letter-spacing: 1px; }
+    .ver { background: #1e293b; color: #7dd3fc; padding: 1px 6px; border-radius: 5px; font-family: monospace; font-size: 11px; }
+    .tag {
+      font-family: monospace; font-size: 10.5px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(0, 242, 254, 0.12); color: #67e8f9; border: 1px solid rgba(0, 242, 254, 0.3);
+    }
+    .tag.aardvark { background: rgba(245, 158, 11, 0.18); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .body { white-space: pre-wrap; color: #e2e8f0; font-size: 14px; }
+    mark { background: rgba(254, 240, 138, 0.92); color: #111827; padding: 0 2px; border-radius: 2px; font-weight: 600; }
+    .card-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; font-size: 12px; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .card.is-pinned { border-left-color: #00f2fe !important; background: #0d1828; }
+    .push-top-btn {
+      position: absolute; top: 8px; right: 8px;
+      width: 22px; height: 22px; padding: 0; border-radius: 4px;
+      border: 1px solid transparent; background: transparent; color: #64748b;
+      font-size: 13px; line-height: 1; cursor: pointer; opacity: 0.42;
+      transition: opacity 120ms ease, color 120ms ease, background 120ms ease;
+    }
+    .card:hover .push-top-btn { opacity: 0.9; }
+    .push-top-btn:hover { opacity: 1 !important; color: #00f2fe; background: rgba(0,242,254,0.1); border-color: rgba(0,242,254,0.35); }
+    .card.is-pinned .push-top-btn { color: #00f2fe; opacity: 0.85; }
+    .reset-order-btn { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Adblock Plus Firefox Reviews — Element Hiding Helper &amp; Aardvark</h1>
+      <div class="sub">Crawled via Mozilla Add-ons v5 API (<code>addon=1865</code>) • Every written review mentioning Element Hiding Helper / Element Hide Helper / EHH / Aardvark</div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Filter comments (text, username, version)..." />
+      <button class="pill active" data-filter="primary">All EHH / Aardvark</button>
+      <button class="pill" data-filter="exact">Exact Helper</button>
+      <button class="pill" data-filter="aardvark">Mentions Aardvark</button>
+      <button class="pill" data-filter="low">1–2★ Only</button>
+      <button class="pill" data-filter="all">Incl. Broader</button>
+      <select id="sort">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="lowest">Lowest rating</option>
+        <option value="highest">Highest rating</option>
+      </select>
+      <button class="btn reset-order-btn" id="resetOrder">Reset order</button>
+      <button class="btn" id="copyMd">Copy Visible as Markdown</button>
+    </div>
+    <div class="count-bar" id="countBar"></div>
+    <div class="list" id="list"></div>
+  </div>
+  <script>
+    const DATA = {"addonSlug":"adblock-plus","addonId":1865,"crawledAt":"2026-12-21T06:12:20.504Z","filterUsed":"without_empty_body","apiCount":3267,"pageCount":66,"pageSize":50,"totalReviewsScanned":3267,"nonEmptyScanned":3262,"failedPages":[],"counts":{"allMatched":33,"primary":27,"related":6,"exactHelper":16,"mentionsAardvark":1},"matches":[{"id":2117400,"tier":"related","tags":["related-element-hide"],"user":"Fractal Kaleidoscope Spiral","score":1,"created":"2024-09-21T06:45:14Z","version":"4.7","amoPage25":12,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/2117400/","body":"Until today, I've relied on ABP to hide elements that cause photogenic seizures. Today, ABP seems to have changed & I can no longer choose elements to block for myself. That makes ABP worthless to me, so I guess — after all these years of ABP helping me use the internet safely — I need to find a better option that will protect me. Thanks for selling out, ABP."},{"id":1429880,"tier":"related","tags":["related-element-hide"],"user":"Kastytis Grigonis","score":5,"created":"2019-10-10T15:03:38Z","version":"3.6.3","amoPage25":69,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1429880/","body":"Consistently the most reliable Ad Blocker I have used, made better by quality advanced list support. Easy to use and configure, and the element blocker is a great feature."},{"id":1409670,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 13273786","score":3,"created":"2019-08-29T04:20:51Z","version":"3.6.3","amoPage25":71,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1409670/","body":"Does not block some recent AD. But I deleted this addon because it stopped support of custom element removal feature (Element Hiding Helper for Adblock Plus). Without it I cannot hide blocks on pages anymore (some blocs are not AD but are very annoying too)."},{"id":1276277,"tier":"primary","tags":["element-hiding"],"user":"Wirek","score":1,"created":"2019-01-26T18:56:18Z","version":"3.4.3","amoPage25":86,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1276277/","body":"Missing import/export functionality (present in older versions!)! Copying and pasting rules exported from older version into text-box areas is counter-intuitive (some of elements like prefixes and suffixes must be manually removed!)! A separate text-box area for \"Element Hiding Rules\" is missing (it is joined/merged with \"Custom Filter Rules\" now).\nIt lets through far too many advertisements and \"Adblock Warning and blocking\" screens (even with \"Adblock Warning Removal List\" and \"ABP filters\" added and enabled) - so it doesn't really do what it is supposed to do!\nShame on you, Adblock Plus!\nEdit:\nI have abandoned you after many years together in favour of your rival uBlock Origin - their add-on is far more useful."},{"id":1201999,"tier":"primary","tags":["element-hiding-helper"],"user":"catwomann","score":3,"created":"2018-10-02T09:15:54Z","version":"3.3.1","amoPage25":91,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1201999/","body":"Why can we no longer see or download previous versions?? (This is for ALL extensions now.)\nI'm using Adblock Plus 2.9.1 and Element Hiding Helper 1.4 because I am using a previous version of Firefox.\nI just got a new laptop and want to download the above-mentioned previous versions. Can I do that or are they gone forever? Please reply, Mr. Adblock Developer. :-)"},{"id":1190166,"tier":"primary","tags":["element-hiding-helper","ehh"],"user":"Firefox user 13468130","score":2,"created":"2018-09-11T02:49:58Z","version":"3.3.1","amoPage25":93,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1190166/","body":"I want you to capture and implement the \"element hiding helper (EHH)\" function and UI as it is"},{"id":1160892,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 5665518","score":5,"created":"2018-07-22T08:49:12Z","version":"3.2","amoPage25":97,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1160892/","body":"Well done! But it should have more features like \"Element Hiding Helper\""},{"id":1111615,"tier":"primary","tags":["element-hiding"],"user":"Firefox user 12666811","score":3,"created":"2018-04-29T07:25:49Z","version":"3.0.4","amoPage25":104,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1111615/","body":"Does not block ads on Facebook.\nProblems with manual blocking (element hiding)."},{"id":1106586,"tier":"primary","tags":["element-hiding-helper","element-hide-helper","ehh"],"user":"Firefox user 13486949","score":3,"created":"2018-04-20T16:05:15Z","version":"3.0.3","amoPage25":105,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1106586/","body":"for common people: ABP version 3+\nfor somewhat pro or anyone with some knowledge of web codes: ABP version 2.9.1 + Element Hiding Helper version 1.4\nNot only 98% of ads will be block, but other areas, bloated boxes and other trending bullcraps can kiss me ass!\naddons.mozilla.org/en-US/firefox/addon/adblock-plus/versions/ + addons.mozilla.org/en-US/firefox/addon/elemhidehelper/versions/\ndon't know if the ABP v2.9.1 & EHH v1.4 would work on Firefox that is beyond version 52.0.2 though."},{"id":1106506,"tier":"related","tags":["related-element-hide"],"user":"Firefox user 13956739","score":5,"created":"2018-04-20T13:31:31Z","version":"3.0.3","amoPage25":106,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1106506/","body":"Works well, just disable \"acceptable ads\" and add a bunch of custom lists. Too bad it doesn't let you hide elements on facebook."},{"id":1059699,"tier":"primary","tags":["element-hiding-helper"],"user":"YaShum","score":1,"created":"2018-02-16T22:44:14Z","version":"3.0.2","amoPage25":112,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1059699/","body":"In English using translator:\nStarting with version 3.0, the plug-in menu has changed (it became like on Chrome), the plug-in degraded, started to slow down, the \"visual\" tool for setting the blocking is actually text, without the ability to enable additional settings (then what's the meaning of it?).\nSo download the version of \"Adblock Plus 2.9.1\" from the history of the plug-in, download the \"Element Hiding Helper (for Adblock Plus by Felix Dahlke)\" add-on to it. In the compartment with this addition, the older version is getting better than the modern one.\n\nНа русском языке:\nНачиная с версии 3.0 поменялось меню плагина (стал как на Chrome), плагин деградировал, начал тормозить, \"визуальный\" инструмент для настройки блокирования на самом деле текстовый, без возможности включить дополнительные настройки (тогда какой в нём смысл???).\nПо этому скачивайте из истории плагина версию \"Adblock Plus 2.9.1\", к нему скачивайте дополнение \"Element Hiding Helper (for Adblock Plus by Felix Dahlke)\". В купе с этим дополнением, более старая версия становится лучше, чем современная."},{"id":1023425,"tier":"primary","tags":["element-hiding-helper"],"user":"Compupix","score":4,"created":"2018-01-03T15:37:35Z","version":"3.0.2","amoPage25":116,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1023425/","body":"Good, but... It would be much better if Element Hiding Helper were still working."},{"id":1007251,"tier":"related","tags":["related-element-hide"],"user":"Firefox user 13593990","score":5,"created":"2017-12-13T12:17:02Z","version":"3.0.2","amoPage25":119,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1007251/","body":"Yes!! With the LATEST update (3.0.2 in dec 17) they finally fixed the built-in element blocker (previously an add-on) which was broken for me ever since Quantum FF came a long. Infact it's way way easier to use now as there's no need to enlarge/shrink the blocking area and almost guess if you'd end up blocking many more elements on the page than you mean to!. 5 out of 7!"},{"id":1003607,"tier":"primary","tags":["element-hider"],"user":"Firefox user 13581091","score":1,"created":"2017-12-09T20:20:33Z","version":"3.0.1","amoPage25":120,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1003607/","body":"I don't know what happened but this ADBLOCK plugin JUST SUCKS!\n1) NO LONGER can you use the helper element hider.\n2) NO LONGER can you VIEW BLOCKED ELEMENTS and de-select individual blocked elements for a page.\nIN SHORT - THERE IS NO DIFFERENCE BETWEEN THIS ADBLOCK AND ANY OTHER ONE OUT THERE!!!\nThere is NO BENEFIT in using this add-on over anything else - its now CRAP!"},{"id":1000271,"tier":"primary","tags":["element-hiding"],"user":"Firefox user 13570176","score":5,"created":"2017-12-06T18:36:03Z","version":"3.0.1","amoPage25":120,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/1000271/","body":"I've rated it 5* because I've gone back to  legacy versions of both Firefox and Adblock Plus - now the 'element hiding' option works as it always has done.   Firefox 'nags' me to download the latest version (have disabled the automatic download to get round this) so I can enjoy Firefox as it used to be.   Hopefully the developers of Adblock Plus will eventually work out how to code with the newest versions of Firefox."},{"id":998429,"tier":"primary","tags":["element-hiding"],"user":"Firefox user 13334461","score":2,"created":"2017-12-05T05:33:58Z","version":"3.0.1","amoPage25":120,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/998429/","body":"Block Element does not work anymore. When you click or right click any element , ABP just shows an empty windows. Sadly, \"Element hiding\" addon was removed by firefox and block element is there just for show as it cant even block a youtube video in a blog."},{"id":997369,"tier":"primary","tags":["element-hiding"],"user":"glaaaaaa","score":1,"created":"2017-12-04T09:14:57Z","version":"3.0.1","amoPage25":120,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/997369/","body":"Fuckling deleted all my 2000+ custom filters.\nDoes not support element hiding now.\nNo updates on this for over a month.\nThis extension was the main reason I use Firefox instead of Chrome.\nWAS."},{"id":996223,"tier":"primary","tags":["element-hider"],"user":"Anon","score":1,"created":"2017-12-03T09:10:13Z","version":"3.0.1","amoPage25":121,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/996223/","body":"no way to get the element hider to work in quantum"},{"id":989056,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 13531269","score":1,"created":"2017-11-28T04:57:12Z","version":"3.0.1","amoPage25":122,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/989056/","body":"New version somehow missing to filter lot of ads with the same set of downloaded+custom filters. Seems like all rules added previously with Element Hiding Helper are ignored after upgrade... and no Element Hiding Helper here anymore. :("},{"id":983640,"tier":"related","tags":["related-element-hide"],"user":"Firefox user 13336103","score":1,"created":"2017-11-24T18:20:00Z","version":"3.0.1","amoPage25":123,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/983640/","body":"how can i add script?\nno more work 'hide this element menu'\n\nI will roll back 2.9.1\nhttps://addons.mozilla.org/en-US/firefox/addon/adblock-plus/versions/\n\ntip: \nyou don't need uninstall adblock 3.0.1.\njust install 2.9.1. it will work."},{"id":951950,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 12643345","score":1,"created":"2017-11-11T03:48:55Z","version":"3.0.1","amoPage25":127,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/951950/","body":"About version 3.0 and up - when I had seen that I thought to myself \"what da f.ck?\" It is most horrible interface I have ever seen and most of usable options and features are gone. I understand the fact that You guys had been forced to migrate to WebX but this? What was the problem to recreate old functional ABP popup to looks like old popup?\nElement hiding helper looks like sh1t as well. Or maybe it is not even this addon?\n\nBeside, I have seen changelog - where is the damn fix for 2.9.1 to newly saving format? I have lost whole my filters base once (storage.js). The file was there but APB has been ignoring it. So I am slowly recreating it from scratch."},{"id":951901,"tier":"related","tags":["related-element-hide"],"user":"Kevin Brent","score":5,"created":"2017-11-11T01:31:21Z","version":"3.0.1","amoPage25":127,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/951901/","body":"Since the latest update, Element blocker has ceased functioning on Firefox. I can go through the motions to block an element, however, nothing displays in the text box to block. It does however, still work on Opera. Which is making me believe, this is a Firefox problem, rather than an Adblock problem."},{"id":951782,"tier":"primary","tags":["element-hiding-helper"],"user":"bubba","score":1,"created":"2017-11-10T21:47:06Z","version":"3.0.1","amoPage25":127,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/951782/","body":"Please put the interface and control options back to the way it was, including the element hiding helper.  With this new update it works just like the Chrome version which is HORRIBLE and one of the main reasons I have avoided Chrome all these years.  Put it BACK PLEASE!!\n\nPut it back exactly the way it was before all these people dump it for something else, including myself."},{"id":950810,"tier":"primary","tags":["element-hiding"],"user":"bahha","score":2,"created":"2017-11-09T21:53:52Z","version":"3.0.1","amoPage25":128,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/950810/","body":"ruined my Element-hiding  extension wtf, it's the only reason  I use this extension otherwise there are other ad-blocker out there.\nI've reverted to 2.9.1"},{"id":948968,"tier":"primary","tags":["element-hiding-helper"],"user":"Tárnoki Csaba","score":1,"created":"2017-11-08T06:32:16Z","version":"3.0","amoPage25":129,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/948968/","body":"Hun\nÚj verzio Rossz! Lassít! Element Hiding Helperrel nem kompatibilis, kezelhetősége kezelhetetlen, Szürők nem adnak visszajelzést, blookolási képessége a beépített lehetőségeknek felel meg, beállítani nem lehet! Lemondok róla!!!\nEng (translate)\nNew Version Wrong! Slow down! Element Hiding Helper is not compatible, its handling is unmanageable, the filters do not give feedback, its locking ability corresponds to built-in options, it can not be set! I'll leave it !!!"},{"id":948912,"tier":"primary","tags":["element-hiding-helper","ehh","aardvark"],"user":"Mark Craig","score":2,"created":"2017-11-08T04:53:54Z","version":"3.0","amoPage25":129,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/948912/","body":"Without the flexibility of Element Hiding Helper, this extension is DEAD TO ME.  The functionality that tries to replace EHH in the latest AdBlockPlus is apparently no longer based on Aardvark, lacks the utility of the earlier versions that were, and is utterly UNUSABLE... even after I figured out that some old syntax was no longer recognized and caused ALL the custom filters to be ignored until I removed the offending rules, which had to be done in a separate text editor because the error dialog made LINE references that were not duplicated in the built-in textarea editor.\n\nThe world is soon to gain another Luddite, because I won't want to set foot in the Corporate Web without sufficient tools to combat it.  Adblock Plus alone is a toy for idiots that, much like the Corporate Web itself, leaves all the crucial decisions in the hands of someone other than me."},{"id":948663,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 13417971","score":1,"created":"2017-11-07T21:09:27Z","version":"3.0","amoPage25":129,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/948663/","body":"Too bad that element hiding helper not working anymore."},{"id":948579,"tier":"primary","tags":["element-hider"],"user":"Kris W","score":1,"created":"2017-11-07T19:36:09Z","version":"3.0","amoPage25":129,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/948579/","body":"Version 3.0 seems to have broken the Element hider which is most of the reason I use adblock plus over others. \nAlso it hangs whenever I go to change any of the settings, The page dies with a non responsive javascript desktop-settings.js\n\nIt dissapoints me that this version is dumbed down like adblock was in chrome. The ability to tweak so many aspects was why I continued with adblock plus in firefox in the first place. I might just move to vivaldi if I can find an adblocker similar to adblock plus before 3.0"},{"id":947914,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 13415449","score":1,"created":"2017-11-07T06:40:56Z","version":"3.0","amoPage25":130,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/947914/","body":"Had to downgrade to previous version. No open blockable items menu and incompatible with element hiding helper. If it is not broken then don't fix it."},{"id":947906,"tier":"primary","tags":["element-hiding-helper"],"user":"alkoro","score":3,"created":"2017-11-07T06:25:55Z","version":"3.0","amoPage25":130,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/947906/","body":"I hope, this 57+ update is not completed. Where detailed blocked list on page? Element hiding helper not work anymore, probably cause of WebExtension ADB update."},{"id":947834,"tier":"primary","tags":["element-hiding-helper"],"user":"Firefox user 12924301","score":1,"created":"2017-11-07T04:24:27Z","version":"3.0","amoPage25":131,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/947834/","body":"Without easily usable element hiding helper, the usability of adblock plus has drastically come down."},{"id":947747,"tier":"primary","tags":["element-hider"],"user":"sugarcoookie","score":1,"created":"2017-11-07T01:30:51Z","version":"3.0","amoPage25":131,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/947747/","body":"I've enjoyed adblock for many years, but version 3 is terrible. The new version is so striped down, it's missing every useful tool from the old adblock. Element hider is gone, and while you can still click on elements, you can't use the short cuts that I used almost every day, like the \"narrower\"/\"wider\" keyboard shortcuts. You can no longer see blockable elements on a page. Supposedly there is a way to see them, but it didn't work and it was much more difficult to get to. Don't even bother with this version - look for 2.99."},{"id":947525,"tier":"primary","tags":["element-hiding"],"user":"Firefox user 13414129","score":1,"created":"2017-11-06T20:07:39Z","version":"3.0","amoPage25":131,"reviewUrl":"https://addons.mozilla.org/en-US/firefox/addon/adblock-plus/reviews/947525/","body":"Seriously ? I mean SERIOUSLY ??\n \n*The new UI is a joke and the options are TOO less in this 3.0 version ! \n*Worse thing is the Custom filters were you can't Enable or Disable filters anymore, they are all togheter now enabled...\n*And the NEW Element hiding feature in web pages is stupid AF !! \n \nBack to 2.9.1 ver' ..."}]};
+    const HIGHLIGHT_RE = /(element\s*[- ]?\s*(?:hiding|hide|hider)(?:\s*helper)?|hiding\s*helper|hide\s*helper|elemhidehelper|elem\s*hide|\behh\b|\baardvark\b)/gi;
+
+    let filterMode = "primary";
+    let sortMode = "newest";
+    let query = "";
+    let pinnedIds = [];
+
+    const statsEl = document.getElementById("stats");
+    const listEl = document.getElementById("list");
+    const countBar = document.getElementById("countBar");
+
+    const addStat = (label, val) => {
+      const d = document.createElement("div");
+      d.className = "stat";
+      d.append(label + ": ");
+      const s = document.createElement("strong");
+      s.textContent = String(val);
+      d.append(s);
+      statsEl.append(d);
+    };
+    addStat("Pages Scanned", DATA.pageCount);
+    addStat("Written Reviews", DATA.nonEmptyScanned);
+    addStat("EHH / Aardvark Hits", DATA.counts.primary);
+    addStat("Exact Helper", DATA.counts.exactHelper);
+    addStat("Mentions Aardvark", DATA.counts.mentionsAardvark);
+    addStat("Broader Related", DATA.counts.related);
+    if (DATA.failedPages && DATA.failedPages.length) addStat("Failed Pages", DATA.failedPages.length);
+
+    function getFiltered() {
+      let arr = DATA.matches.slice();
+      if (filterMode === "primary") arr = arr.filter(r => r.tier === "primary");
+      else if (filterMode === "exact") arr = arr.filter(r => r.tags.includes("element-hiding-helper") || r.tags.includes("element-hide-helper"));
+      else if (filterMode === "aardvark") arr = arr.filter(r => r.tags.includes("aardvark"));
+      else if (filterMode === "low") arr = arr.filter(r => r.tier === "primary" && r.score <= 2);
+
+      if (query) {
+        const ql = query.toLowerCase();
+        arr = arr.filter(r =>
+          (r.body || "").toLowerCase().includes(ql) ||
+          (r.user || "").toLowerCase().includes(ql) ||
+          String(r.version || "").toLowerCase().includes(ql)
+        );
+      }
+
+      if (sortMode === "newest") arr.sort((a, b) => String(b.created).localeCompare(String(a.created)));
+      else if (sortMode === "oldest") arr.sort((a, b) => String(a.created).localeCompare(String(b.created)));
+      else if (sortMode === "lowest") arr.sort((a, b) => (a.score - b.score) || String(b.created).localeCompare(String(a.created)));
+      else if (sortMode === "highest") arr.sort((a, b) => (b.score - a.score) || String(b.created).localeCompare(String(a.created)));
+      if (pinnedIds.length > 0) {
+        const rank = new Map(pinnedIds.map((id, i) => [id, i]));
+        const p = [], rest = [];
+        for (const r of arr) (rank.has(r.id) ? p : rest).push(r);
+        p.sort((a, b) => rank.get(a.id) - rank.get(b.id));
+        arr = p.concat(rest);
+      }
+      return arr;
+    }
+
+    function appendHighlighted(parent, text) {
+      let last = 0;
+      HIGHLIGHT_RE.lastIndex = 0;
+      let m;
+      while ((m = HIGHLIGHT_RE.exec(text)) !== null) {
+        if (m.index > last) parent.append(document.createTextNode(text.slice(last, m.index)));
+        const mk = document.createElement("mark");
+        mk.textContent = m[0];
+        parent.append(mk);
+        last = m.index + m[0].length;
+      }
+      if (last < text.length) parent.append(document.createTextNode(text.slice(last)));
+    }
+
+    function render() {
+      const rows = getFiltered();
+      const roBtn = document.getElementById("resetOrder"); if (roBtn) roBtn.style.display = pinnedIds.length ? "inline-block" : "none";
+      countBar.textContent = "Showing " + rows.length + " review(s) (filter: " + filterMode + ", sort: " + sortMode + ")";
+      listEl.textContent = "";
+      for (const r of rows) {
+        const card = document.createElement("article");
+        const isPinned = pinnedIds.includes(r.id);
+        card.className = "card" + (r.tags.includes("aardvark") ? " aardvark" : (r.tier === "related" ? " related" : "")) + (isPinned ? " is-pinned" : "");
+        const pushBtn = document.createElement("button");
+        pushBtn.className = "push-top-btn";
+        pushBtn.textContent = "↑";
+        pushBtn.title = "Push this comment to the top";
+        pushBtn.onclick = () => {
+          pinnedIds = [r.id].concat(pinnedIds.filter(id => id !== r.id));
+          document.getElementById("resetOrder").onclick = () => { pinnedIds = []; render(); };
+    render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        card.append(pushBtn);
+
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const meta = document.createElement("div");
+        meta.className = "meta";
+
+        const user = document.createElement("span");
+        user.className = "user";
+        user.textContent = r.user;
+        const stars = document.createElement("span");
+        stars.className = "stars";
+        stars.textContent = "★".repeat(r.score) + "☆".repeat(Math.max(0, 5 - r.score));
+        const date = document.createElement("span");
+        date.textContent = String(r.created || "").slice(0, 10);
+        meta.append(user, stars, date);
+        if (r.version) {
+          const ver = document.createElement("span");
+          ver.className = "ver";
+          ver.textContent = "v" + r.version;
+          meta.append(ver);
+        }
+        const pg = document.createElement("span");
+        pg.textContent = "AMO p." + r.amoPage25;
+        meta.append(pg);
+
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "meta";
+        for (const t of r.tags) {
+          const tg = document.createElement("span");
+          tg.className = "tag" + (t === "aardvark" ? " aardvark" : "");
+          tg.textContent = t;
+          tagsWrap.append(tg);
+        }
+        top.append(meta, tagsWrap);
+
+        const body = document.createElement("div");
+        body.className = "body";
+        appendHighlighted(body, r.body);
+
+        const acts = document.createElement("div");
+        acts.className = "card-actions";
+        const link = document.createElement("a");
+        link.href = r.reviewUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open review on addons.mozilla.org ↗";
+        const copyBtn = document.createElement("button");
+        copyBtn.className = "btn";
+        copyBtn.textContent = "Copy quote";
+        copyBtn.onclick = () => {
+          const txt = "> " + r.body.replace(/\n+/g, "\n> ") + "\n— " + r.user + " (" + String(r.created).slice(0, 10) + ", " + r.score + "★, v" + (r.version || "?") + ") " + r.reviewUrl;
+          navigator.clipboard?.writeText(txt).then(() => {
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy quote"; }, 1400);
+          });
+        };
+        acts.append(link, copyBtn);
+
+        card.append(top, body, acts);
+        listEl.append(card);
+      }
+    }
+
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filterMode = btn.dataset.filter;
+        render();
+      };
+    });
+    document.getElementById("q").oninput = (e) => { query = e.target.value.trim(); render(); };
+    document.getElementById("sort").onchange = (e) => { sortMode = e.target.value; render(); };
+    document.getElementById("copyMd").onclick = (e) => {
+      const rows = getFiltered();
+      const md = rows.map(r =>
+        "### " + r.user + " — " + r.score + "★ (" + String(r.created).slice(0, 10) + ", ABP v" + (r.version || "?") + ", AMO p." + r.amoPage25 + ")\n" +
+        r.reviewUrl + "\n\n" + r.body.split("\n").map(l => "> " + l).join("\n")
+      ).join("\n\n---\n\n");
+      navigator.clipboard?.writeText(md).then(() => {
+        e.target.textContent = "Copied " + rows.length + " reviews!";
+        setTimeout(() => { e.target.textContent = "Copy Visible as Markdown"; }, 1600);
+      });
+    };
+
+    render();
+  </script>
+</body>
+</html>

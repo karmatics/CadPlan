@@ -60,6 +60,38 @@ class CadLlmValuationData {
         return [
           {
             id: 'gemini-helium-accudraw',
+          video: {
+            "youtubeId": "3fypjrqPPT8",
+            "youtubeUrl": "https://www.youtube.com/watch?v=3fypjrqPPT8",
+            "recordedDate": "December 19, 2026",
+            "title": "Crazy LLM Valuations re: AccuDraw etc",
+            "startSec": 163,
+            "startLabel": "2:43",
+            "badge": "13-Min Video • Dec 19, 2026",
+            "note": "Captured live in the 13-minute walkthrough video (Gemini Helium run begins at 2:43).",
+            "chapters": [
+              {
+                "label": "0:00 Premise",
+                "sec": 0
+              },
+              {
+                "label": "2:43 Helium Run",
+                "sec": 163
+              },
+              {
+                "label": "4:55 Market Cap",
+                "sec": 295
+              },
+              {
+                "label": "7:38 Aardvark",
+                "sec": 458
+              },
+              {
+                "label": "9:43 Reflection",
+                "sec": 583
+              }
+            ]
+          },
             provider: 'Google Gemini Helium (AI Studio)',
             speakerName: 'Gemini Helium',
             archiveHost: 'aistudio.google.com',
@@ -208,6 +240,26 @@ class CadLlmValuationData {
           },
           {
             id: 'gemini-helium-aardvark',
+          video: {
+            "youtubeId": "3fypjrqPPT8",
+            "youtubeUrl": "https://www.youtube.com/watch?v=3fypjrqPPT8",
+            "recordedDate": "December 19, 2026",
+            "title": "Crazy LLM Valuations re: AccuDraw etc (Aardvark Section)",
+            "startSec": 458,
+            "startLabel": "7:38",
+            "badge": "13-Min Video • Starts at 7:38",
+            "note": "Chapter 4 of the 13-minute walkthrough video covers this Aardvark chat live.",
+            "chapters": [
+              {
+                "label": "7:38 Aardvark Extension",
+                "sec": 458
+              },
+              {
+                "label": "9:43 Reflection",
+                "sec": 583
+              }
+            ]
+          },
             provider: 'Google Gemini Helium (AI Studio)',
             speakerName: 'Gemini Helium',
             archiveHost: 'aistudio.google.com',
@@ -310,6 +362,16 @@ class CadLlmValuationData {
           },
           {
             id: 'google-aimode-today',
+          video: {
+            "youtubeId": "3ztz9h4WkkA",
+            "youtubeUrl": "https://www.youtube.com/watch?v=3ztz9h4WkkA",
+            "recordedDate": "December 18, 2026",
+            "title": "AccuDraw valuation estimate by Google",
+            "startSec": 0,
+            "startLabel": "0:00",
+            "badge": "Video • Dec 18, 2026",
+            "note": "Recorded live in a fresh Google Search (AI Mode) session with zero mention of Rob Brown."
+          },
             provider: 'Google Search (AI Mode)',
             speakerName: 'Google AI Mode',
             archiveHost: 'google.com',

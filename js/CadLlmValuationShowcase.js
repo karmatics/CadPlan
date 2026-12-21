@@ -159,8 +159,7 @@ class CadLlmValuationShowcase {
               youtubeId: '3ztz9h4WkkA',
               youtubeUrl: 'https://www.youtube.com/watch?v=3ztz9h4WkkA',
               recordedDate: 'December 18, 2026',
-              title: 'AccuDraw valuation estimate by Google',
-              caption: 'Recorded December 18, 2026 in a fresh Google Search (AI Mode) session.'
+              title: 'AccuDraw valuation estimate by Google'
             };
             const walkthroughVideo = kit.walkthroughVideo || null;
 
@@ -191,92 +190,104 @@ class CadLlmValuationShowcase {
               return `${m}:${rem < 10 ? '0' : ''}${rem}`;
             };
 
-            const openVideoTheaterModal = (videoId, title, recordedDate, startSec = 0) => {
-              const existing = document.getElementById('llm-val-theater-overlay');
-              if (existing) existing.remove();
+            // Non-modal floating, movable, resizable video player dialog (NO dark backdrop!)
+            const openFloatingVideoDialog = (videoId, title, recordedDate, startSec = 0) => {
+              const cleanStart = Math.max(0, Math.floor(Number(startSec) || 0));
+              const existing = globalThis._llmValFloatingVideo;
 
-              let isZoomed = true;
-              let ytPlayer = null;
-              let pollTimer = null;
-              let isScrubbing = false;
+              // Reuse existing floating dialog so jumping chapters is instant with zero overlapping players
+              if (existing && existing.dlg?.element?.isConnected) {
+                existing.dlg.bringToFront();
+                if (existing.dlg._minimized) existing.dlg.restore();
+                existing.setMeta(videoId, title, recordedDate, cleanStart);
+                if (existing.currentVideoId === videoId) {
+                  if (existing.ytPlayer?.isReady) {
+                    existing.ytPlayer.seekTo(cleanStart);
+                    existing.ytPlayer.play();
+                  } else if (existing.iframeEl) {
+                    existing.iframeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&start=${cleanStart}`;
+                  }
+                } else {
+                  existing.currentVideoId = videoId;
+                  if (existing.ytPlayer?.isReady) {
+                    existing.ytPlayer.loadVideo(videoId, cleanStart);
+                  } else if (existing.iframeEl) {
+                    existing.iframeEl.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&start=${cleanStart}`;
+                  }
+                }
+                return existing.dlg;
+              }
 
-              const backdrop = makeElement('div', {
-                id: 'llm-val-theater-overlay',
+              const stateObj = {
+                dlg: null,
+                ytPlayer: null,
+                iframeEl: null,
+                pollTimer: null,
+                currentVideoId: videoId,
+                isZoomed: false,
+                isScrubbing: false,
+                setMeta: null
+              };
+
+              const hostWrapper = document.createElement('div');
+              const innerShell = makeElement('div', {
                 style: {
-                  position: 'fixed',
-                  inset: '0',
-                  zIndex: '100000',
-                  background: 'rgba(5, 8, 15, 0.95)',
-                  backdropFilter: 'blur(12px)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '10px',
-                  boxSizing: 'border-box'
-                },
-                onclick: (e) => { if (e.target === backdrop) closeOverlay(); }
-              });
-
-              const modalBox = makeElement('div', {
-                style: {
-                  width: 'calc(100vw - 20px)',
-                  maxWidth: '1320px',
-                  height: 'calc(100vh - 20px)',
-                  background: '#080c16',
-                  border: '1.5px solid #38bdf8',
-                  borderRadius: '12px',
-                  padding: '10px 12px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '8px',
+                  width: '100%',
+                  height: '100%',
+                  background: '#080c16',
                   boxSizing: 'border-box',
-                  overflow: 'hidden',
-                  boxShadow: '0 24px 60px rgba(0,0,0,0.85)'
+                  overflow: 'hidden'
                 }
               });
-
-              const closeOverlay = () => {
-                if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-                if (ytPlayer && typeof ytPlayer.destroy === 'function') {
-                  try { ytPlayer.destroy(); } catch (e) {}
-                  ytPlayer = null;
-                }
-                backdrop.remove();
-                window.removeEventListener('keydown', onEsc);
-              };
-              const onEsc = (e) => { if (e.key === 'Escape') closeOverlay(); };
-              window.addEventListener('keydown', onEsc);
+              hostWrapper.appendChild(innerShell);
 
               const zoomToggleBtn = makeElement('button', {
-                className: 'dr-nav-btn primary',
-                style: { padding: '4px 11px', fontSize: '11.5px', fontWeight: '700' },
+                className: 'dr-nav-btn',
+                style: { padding: '3px 9px', fontSize: '10.5px', fontWeight: '700' },
                 onclick: () => {
-                  isZoomed = !isZoomed;
+                  stateObj.isZoomed = !stateObj.isZoomed;
                   applyZoomLayout();
                 }
-              }, '🔍 Zoomed Text (Click for 1x)');
+              }, '🔍 Zoom Text (1.5x)');
+
+              const ytLinkEl = makeElement('a', {
+                href: `https://www.youtube.com/watch?v=${videoId}${cleanStart > 0 ? `&t=${cleanStart}s` : ''}`,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                className: 'dr-nav-btn',
+                style: { padding: '3px 9px', fontSize: '10.5px', textDecoration: 'none' }
+              }, 'YouTube ↗');
+
+              const dateBadge = makeElement('span', {
+                style: { fontSize: '10px', fontFamily: 'monospace', color: '#34d399' }
+              }, recordedDate ? recordedDate : '');
+
+              const dragHint = makeElement('span', {
+                style: { fontSize: '10px', color: '#64748b', fontFamily: 'monospace' }
+              }, 'Drag titlebar to move • Resize corners');
 
               const topBar = makeElement('div', {
-                style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', flexShrink: '0' }
+                style: {
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 10px',
+                  borderBottom: '1px solid #1e293b',
+                  background: '#0c1322',
+                  flexWrap: 'wrap',
+                  flexShrink: '0'
+                }
               }, [
                 makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
-                  makeElement('strong', { style: { color: '#f8fafc', fontSize: '14px' } }, title),
-                  recordedDate ? makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', color: '#34d399' } }, `(${recordedDate})`) : null
+                  dateBadge,
+                  dragHint
                 ]),
-                makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
+                makeElement('div', { style: { display: 'flex', gap: '5px', alignItems: 'center', flexWrap: 'wrap' } }, [
                   zoomToggleBtn,
-                  makeElement('a', {
-                    href: `https://www.youtube.com/watch?v=${videoId}${startSec > 0 ? `&t=${Math.floor(startSec)}s` : ''}`,
-                    target: '_blank',
-                    rel: 'noopener noreferrer',
-                    className: 'dr-nav-btn',
-                    style: { padding: '4px 10px', fontSize: '11px', textDecoration: 'none' }
-                  }, 'YouTube ↗'),
-                  makeElement('button', {
-                    className: 'dr-nav-btn',
-                    style: { padding: '4px 11px', fontSize: '11.5px', color: '#f87171', borderColor: '#f8717166' },
-                    onclick: closeOverlay
-                  }, '✕ Close (Esc)')
+                  ytLinkEl
                 ])
               ]);
 
@@ -284,12 +295,10 @@ class CadLlmValuationShowcase {
                 style: {
                   position: 'relative',
                   flex: '1',
-                  minHeight: '0',
+                  minHeight: '180px',
                   width: '100%',
                   background: '#050811',
-                  borderRadius: '8px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(56, 189, 248, 0.3)'
+                  overflow: 'hidden'
                 }
               });
 
@@ -297,8 +306,8 @@ class CadLlmValuationShowcase {
                 style: {
                   position: 'absolute',
                   top: '0',
-                  left: '-26%',
-                  width: '152%',
+                  left: '0%',
+                  width: '100%',
                   height: '100%',
                   transition: 'width 0.2s ease, left 0.2s ease'
                 }
@@ -307,11 +316,11 @@ class CadLlmValuationShowcase {
 
               const playPauseBtn = makeElement('button', {
                 className: 'dr-nav-btn',
-                style: { padding: '3px 10px', fontSize: '11px', minWidth: '72px', justifyContent: 'center' },
+                style: { padding: '2px 9px', fontSize: '10.5px', minWidth: '66px', justifyContent: 'center' },
                 onclick: () => {
-                  if (!ytPlayer || !ytPlayer.isReady) return;
-                  if (ytPlayer.isPlaying()) ytPlayer.pause();
-                  else ytPlayer.play();
+                  if (!stateObj.ytPlayer?.isReady) return;
+                  if (stateObj.ytPlayer.isPlaying()) stateObj.ytPlayer.pause();
+                  else stateObj.ytPlayer.play();
                 }
               }, '⏸ Pause');
 
@@ -321,115 +330,164 @@ class CadLlmValuationShowcase {
                 max: '100',
                 value: '0',
                 step: '0.5',
-                style: { flex: '1', accentColor: '#00f2fe', cursor: 'pointer', height: '6px' }
+                style: { flex: '1', accentColor: '#00f2fe', cursor: 'pointer', height: '5px' }
               });
 
               const timeReadout = makeElement('span', {
-                style: { fontFamily: 'monospace', fontSize: '11px', color: '#cbd5e1', minWidth: '82px', textAlign: 'right' }
+                style: { fontFamily: 'monospace', fontSize: '10.5px', color: '#cbd5e1', minWidth: '78px', textAlign: 'right' }
               }, '0:00 / 0:00');
 
               const transportBar = makeElement('div', {
                 style: {
                   display: 'none',
                   alignItems: 'center',
-                  gap: '10px',
-                  padding: '6px 10px',
+                  gap: '8px',
+                  padding: '5px 10px',
                   background: '#0c1322',
-                  border: '1px solid #1e293b',
-                  borderRadius: '8px',
+                  borderTop: '1px solid #1e293b',
                   flexShrink: '0'
                 }
               }, [playPauseBtn, progressRange, timeReadout]);
 
-              progressRange.addEventListener('pointerdown', () => { isScrubbing = true; });
+              progressRange.addEventListener('pointerdown', () => { stateObj.isScrubbing = true; });
               progressRange.addEventListener('pointerup', () => {
-                isScrubbing = false;
-                if (ytPlayer && ytPlayer.isReady) ytPlayer.seekTo(parseFloat(progressRange.value) || 0);
+                stateObj.isScrubbing = false;
+                if (stateObj.ytPlayer?.isReady) stateObj.ytPlayer.seekTo(parseFloat(progressRange.value) || 0);
               });
               progressRange.addEventListener('change', () => {
-                if (ytPlayer && ytPlayer.isReady) ytPlayer.seekTo(parseFloat(progressRange.value) || 0);
+                if (stateObj.ytPlayer?.isReady) stateObj.ytPlayer.seekTo(parseFloat(progressRange.value) || 0);
               });
 
               const applyZoomLayout = () => {
-                if (isZoomed) {
+                if (stateObj.isZoomed) {
                   innerHost.style.width = '152%';
                   innerHost.style.left = '-26%';
-                  zoomToggleBtn.textContent = '🔍 Zoomed Text (Click for 1x)';
+                  zoomToggleBtn.textContent = '1x Full Frame';
                   zoomToggleBtn.className = 'dr-nav-btn primary';
                 } else {
                   innerHost.style.width = '100%';
                   innerHost.style.left = '0%';
-                  zoomToggleBtn.textContent = '1x Full Frame (Click to Zoom Text)';
+                  zoomToggleBtn.textContent = '🔍 Zoom Text (1.5x)';
                   zoomToggleBtn.className = 'dr-nav-btn';
                 }
-                if (ytPlayer) {
-                  transportBar.style.display = isZoomed ? 'flex' : 'none';
+                if (stateObj.ytPlayer) {
+                  transportBar.style.display = stateObj.isZoomed ? 'flex' : 'none';
                 }
               };
 
-              modalBox.append(topBar, viewport, transportBar);
-              backdrop.appendChild(modalBox);
-              document.body.appendChild(backdrop);
+              stateObj.setMeta = (vid, t, rd, ss) => {
+                const titleText = `▶ ${t}${ss > 0 ? ` (${formatSec(ss)})` : ''}`;
+                stateObj.dlg?.setTitle?.(titleText);
+                dateBadge.textContent = rd || '';
+                ytLinkEl.href = `https://www.youtube.com/watch?v=${vid}${ss > 0 ? `&t=${ss}s` : ''}`;
+              };
+
+              innerShell.append(topBar, viewport, transportBar);
+
+              const dlgW = Math.min(760, Math.max(340, window.innerWidth - 40));
+              const dlgH = Math.min(500, Math.max(300, window.innerHeight - 90));
+              const initLeft = Math.max(16, window.innerWidth - dlgW - 24);
+              const initTop = Math.max(66, Math.min(110, window.innerHeight - dlgH - 24));
+
+              if (typeof UITools !== 'undefined' && typeof UITools.makeDialog === 'function') {
+                const dlg = UITools.makeDialog({
+                  title: `▶ ${title}${cleanStart > 0 ? ` (${formatSec(cleanStart)})` : ''}`,
+                  contentElement: hostWrapper,
+                  size: [dlgW, dlgH],
+                  position: [initLeft, initTop],
+                  minWidth: 320,
+                  minHeight: 240,
+                  noPadding: true,
+                  allowMaximize: true,
+                  allowMinimize: true,
+                  onClose: () => {
+                    if (stateObj.pollTimer) { clearInterval(stateObj.pollTimer); stateObj.pollTimer = null; }
+                    if (stateObj.ytPlayer?.destroy) {
+                      try { stateObj.ytPlayer.destroy(); } catch (e) {}
+                      stateObj.ytPlayer = null;
+                    }
+                    if (globalThis._llmValFloatingVideo === stateObj) {
+                      globalThis._llmValFloatingVideo = null;
+                    }
+                  }
+                });
+                // Give a crisp accent border so the floating window clearly separates from the page behind it
+                if (dlg?.element) {
+                  dlg.element.style.border = '1.5px solid #00f2fe';
+                  dlg.element.style.boxShadow = '0 16px 46px rgba(0, 0, 0, 0.72), 0 0 22px rgba(0, 242, 254, 0.25)';
+                }
+                stateObj.dlg = dlg;
+                globalThis._llmValFloatingVideo = stateObj;
+              } else {
+                // Graceful fallback if UITools is absent
+                hostWrapper.style.cssText = `position:fixed;bottom:18px;right:18px;width:${dlgW}px;height:${dlgH}px;z-index:99999;border:1.5px solid #00f2fe;border-radius:10px;overflow:hidden;box-shadow:0 16px 46px rgba(0,0,0,0.75);`;
+                document.body.appendChild(hostWrapper);
+              }
 
               if (typeof VideoPlayer !== 'undefined') {
-                ytPlayer = new VideoPlayer({
+                stateObj.ytPlayer = new VideoPlayer({
                   container: innerHost,
                   playerType: 'youtube',
                   videoId: videoId,
-                  startTime: Math.max(0, Math.floor(startSec || 0)),
+                  startTime: cleanStart,
                   autoplay: 1,
                   controls: 1
                 }, (evt) => {
                   if (evt.type === 'ready' || evt.type === 'play') {
                     playPauseBtn.textContent = '⏸ Pause';
-                    if (isZoomed) transportBar.style.display = 'flex';
+                    if (stateObj.isZoomed) transportBar.style.display = 'flex';
                   } else if (evt.type === 'pause' || evt.type === 'end') {
                     playPauseBtn.textContent = '▶ Play';
                   }
                 });
 
-                pollTimer = setInterval(() => {
-                  if (!ytPlayer || !ytPlayer.isReady) return;
-                  const dur = ytPlayer.getDuration() || 0;
-                  const cur = ytPlayer.getCurrentRawTime() || 0;
+                stateObj.pollTimer = setInterval(() => {
+                  if (!stateObj.ytPlayer?.isReady) return;
+                  const dur = stateObj.ytPlayer.getDuration() || 0;
+                  const cur = stateObj.ytPlayer.getCurrentRawTime() || 0;
                   if (dur > 0) {
                     progressRange.max = String(dur);
-                    if (!isScrubbing) progressRange.value = String(Math.min(dur, cur));
+                    if (!stateObj.isScrubbing) progressRange.value = String(Math.min(dur, cur));
                     timeReadout.textContent = `${formatSec(cur)} / ${formatSec(dur)}`;
-                    playPauseBtn.textContent = ytPlayer.isPlaying() ? '⏸ Pause' : '▶ Play';
+                    playPauseBtn.textContent = stateObj.ytPlayer.isPlaying() ? '⏸ Pause' : '▶ Play';
                   }
                 }, 250);
               } else {
-                const startParam = startSec > 0 ? `&start=${Math.floor(startSec)}` : '';
-                innerHost.appendChild(makeElement('iframe', {
+                const startParam = cleanStart > 0 ? `&start=${cleanStart}` : '';
+                stateObj.iframeEl = makeElement('iframe', {
                   src: `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1${startParam}`,
                   title: title,
                   style: { width: '100%', height: '100%', border: 'none', display: 'block' },
                   allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
                   allowFullscreen: true
-                }));
+                });
+                innerHost.appendChild(stateObj.iframeEl);
               }
 
               applyZoomLayout();
+              return stateObj.dlg;
             };
 
-            const buildVideoCard = (videoObj, accentColor, badgeText) => {
-              const videoThumb = makeElement('img', {
+            // Compact playable video thumbnail strip embedded RIGHT INSIDE any conversation card with s.video
+            const buildInlineSessionVideo = (videoObj, accentColor) => {
+              const thumbImg = makeElement('img', {
                 src: `https://img.youtube.com/vi/${videoObj.youtubeId}/maxresdefault.jpg`,
                 alt: videoObj.title,
-                style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: '0.9' }
+                style: { width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: '0.92' }
               });
-              videoThumb.onerror = () => {
-                if (!videoThumb.dataset.fb) {
-                  videoThumb.dataset.fb = '1';
-                  videoThumb.src = `https://img.youtube.com/vi/${videoObj.youtubeId}/hqdefault.jpg`;
+              thumbImg.onerror = () => {
+                if (!thumbImg.dataset.fb) {
+                  thumbImg.dataset.fb = '1';
+                  thumbImg.src = `https://img.youtube.com/vi/${videoObj.youtubeId}/hqdefault.jpg`;
                 }
               };
 
+              const startSec = Number(videoObj.startSec) || 0;
               const thumbBox = makeElement('div', {
+                title: 'Open floating movable video player (keeps page interactive)',
                 style: {
                   position: 'relative',
-                  width: '250px',
+                  width: '216px',
                   maxWidth: '100%',
                   aspectRatio: '16 / 9',
                   borderRadius: '8px',
@@ -439,9 +497,9 @@ class CadLlmValuationShowcase {
                   flexShrink: '0',
                   cursor: 'pointer'
                 },
-                onclick: () => openVideoTheaterModal(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, 0)
+                onclick: () => openFloatingVideoDialog(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, startSec)
               }, [
-                videoThumb,
+                thumbImg,
                 makeElement('div', {
                   style: {
                     position: 'absolute',
@@ -449,78 +507,92 @@ class CadLlmValuationShowcase {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    background: 'rgba(5, 8, 17, 0.28)'
+                    background: 'rgba(5, 8, 17, 0.25)'
                   }
                 }, makeElement('div', {
                   style: {
-                    width: '54px',
-                    height: '38px',
-                    borderRadius: '11px',
+                    width: '48px',
+                    height: '34px',
+                    borderRadius: '10px',
                     background: 'rgba(15, 23, 42, 0.92)',
                     border: `2px solid ${accentColor}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: `0 0 22px ${accentColor}66`
+                    boxShadow: `0 0 18px ${accentColor}66`
                   }
-                }, makeElement('span', { style: { color: '#fff', fontSize: '18px', marginLeft: '3px' } }, '▶')))
+                }, makeElement('span', { style: { color: '#fff', fontSize: '15px', marginLeft: '2px' } }, '▶'))),
+                startSec > 0 ? makeElement('span', {
+                  style: {
+                    position: 'absolute',
+                    bottom: '6px',
+                    right: '6px',
+                    fontSize: '10px',
+                    fontFamily: 'monospace',
+                    fontWeight: '800',
+                    background: 'rgba(5, 8, 17, 0.88)',
+                    color: accentColor,
+                    border: `1px solid ${accentColor}66`,
+                    borderRadius: '5px',
+                    padding: '1px 6px'
+                  }
+                }, `@ ${formatSec(startSec)}`) : null
               ]);
 
               const chapterRow = Array.isArray(videoObj.chapters) && videoObj.chapters.length > 0
                 ? makeElement('div', { style: { display: 'flex', gap: '5px', flexWrap: 'wrap', alignItems: 'center' } },
                     videoObj.chapters.map(ch => makeElement('button', {
                       className: 'dr-nav-btn',
-                      style: { padding: '2px 8px', fontSize: '10.5px', fontFamily: 'monospace', color: accentColor, borderColor: `${accentColor}44` },
-                      onclick: () => openVideoTheaterModal(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, ch.sec)
+                      style: { padding: '2px 7px', fontSize: '10px', fontFamily: 'monospace', color: accentColor, borderColor: `${accentColor}44` },
+                      onclick: () => openFloatingVideoDialog(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, ch.sec)
                     }, ch.label))
                   )
                 : null;
 
               return makeElement('div', {
                 style: {
-                  background: '#080d18',
-                  border: `1.5px solid ${accentColor}77`,
-                  borderRadius: '12px',
-                  padding: '14px 16px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '16px',
+                  gap: '14px',
                   flexWrap: 'wrap',
-                  boxShadow: '0 10px 28px rgba(0,0,0,0.45)'
+                  padding: '10px 12px',
+                  background: '#070b14',
+                  border: `1px solid ${accentColor}55`,
+                  borderRadius: '10px'
                 }
               }, [
                 thumbBox,
-                makeElement('div', { style: { flex: '1 1 260px', display: 'flex', flexDirection: 'column', gap: '8px' } }, [
-                  makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
-                    makeElement('strong', { style: { fontSize: '15px', color: '#f8fafc' } }, videoObj.title),
-                    makeElement('span', {
+                makeElement('div', { style: { flex: '1 1 220px', display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '0' } }, [
+                  makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' } }, [
+                    makeElement('strong', { style: { fontSize: '13px', color: '#f8fafc' } }, videoObj.title),
+                    videoObj.badge ? makeElement('span', {
                       style: {
-                        fontSize: '10.5px',
+                        fontSize: '10px',
                         fontFamily: 'monospace',
                         fontWeight: '700',
                         color: accentColor,
-                        background: `${accentColor}1f`,
+                        background: `${accentColor}1c`,
                         border: `1px solid ${accentColor}55`,
-                        padding: '2px 8px',
-                        borderRadius: '12px'
+                        padding: '1px 7px',
+                        borderRadius: '10px'
                       }
-                    }, badgeText || `Recorded ${videoObj.recordedDate}`)
+                    }, videoObj.badge) : null
                   ]),
-                  makeElement('p', { style: { margin: 0, fontSize: '12.5px', color: '#94a3b8', lineHeight: '1.5' } }, videoObj.caption),
+                  videoObj.note ? makeElement('div', { style: { fontSize: '11.5px', color: '#94a3b8', lineHeight: '1.45' } }, videoObj.note) : null,
                   chapterRow,
-                  makeElement('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' } }, [
+                  makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' } }, [
                     makeElement('button', {
                       className: 'dr-nav-btn primary',
-                      style: { padding: '6px 14px', fontSize: '12px', fontWeight: '800' },
-                      onclick: () => openVideoTheaterModal(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, 0)
-                    }, '▶ Watch Full-Window'),
+                      style: { padding: '4px 11px', fontSize: '11px', fontWeight: '800' },
+                      onclick: () => openFloatingVideoDialog(videoObj.youtubeId, videoObj.title, videoObj.recordedDate, startSec)
+                    }, startSec > 0 ? `▶ Play Floating @ ${formatSec(startSec)}` : '▶ Play Floating Video'),
                     makeElement('a', {
-                      href: videoObj.youtubeUrl,
+                      href: `${videoObj.youtubeUrl}${startSec > 0 ? `&t=${startSec}s` : ''}`,
                       target: '_blank',
                       rel: 'noopener noreferrer',
                       className: 'dr-nav-btn',
-                      style: { padding: '6px 11px', fontSize: '11.5px', textDecoration: 'none' }
-                    }, 'Open on YouTube ↗')
+                      style: { padding: '4px 9px', fontSize: '10.5px', textDecoration: 'none' }
+                    }, 'YouTube ↗')
                   ])
                 ])
               ]);
@@ -703,23 +775,7 @@ class CadLlmValuationShowcase {
             wrap.appendChild(promptsBox);
 
             // =========================================================================
-            // 2. VIDEO RECORDINGS (NEW 13-MIN WALKTHROUGH + DEC 18 GOOGLE AI MODE)
-            // =========================================================================
-            if (walkthroughVideo) {
-              wrap.appendChild(buildVideoCard(
-                walkthroughVideo,
-                '#00f2fe',
-                `NEW • ${walkthroughVideo.recordedDate} (${walkthroughVideo.durationLabel || '13 min'})`
-              ));
-            }
-            wrap.appendChild(buildVideoCard(
-              featuredVideo,
-              '#10b981',
-              `Recorded ${featuredVideo.recordedDate}`
-            ));
-
-            // =========================================================================
-            // 3. INTERACTIVE JUMP HELPER
+            // 2. INTERACTIVE JUMP HELPER
             // =========================================================================
             const jumpToSessionCard = (sessionObj, targetMode = 'highlights', targetQuoteIdx = null) => {
               if (providerFilter !== 'all' && sessionObj.filterKey !== providerFilter) {
@@ -752,7 +808,7 @@ class CadLlmValuationShowcase {
             };
 
             // =========================================================================
-            // 4. NOT A ONE-TRICK PONY: AARDVARK (COMPLETELY SEPARATE PROJECT)
+            // 3. NOT A ONE-TRICK PONY: AARDVARK (COMPLETELY SEPARATE PROJECT)
             // =========================================================================
             const aardvarkSession = sessions.find(s => s.id === 'gemini-helium-aardvark');
             const aardvarkCard = makeElement('div', {
@@ -784,7 +840,7 @@ class CadLlmValuationShowcase {
                   walkthroughVideo ? makeElement('button', {
                     className: 'dr-nav-btn',
                     style: { padding: '4px 10px', fontSize: '11px', color: '#00f2fe', borderColor: '#00f2fe55' },
-                    onclick: () => openVideoTheaterModal(walkthroughVideo.youtubeId, walkthroughVideo.title, walkthroughVideo.recordedDate, 458)
+                    onclick: () => openFloatingVideoDialog(walkthroughVideo.youtubeId, walkthroughVideo.title, walkthroughVideo.recordedDate, 458)
                   }, '▶ Watch at 7:38') : null,
                   aardvarkSession ? makeElement('button', {
                     className: 'dr-nav-btn',
@@ -800,7 +856,7 @@ class CadLlmValuationShowcase {
             wrap.appendChild(aardvarkCard);
 
             // =========================================================================
-            // 5. OTHER THINGS POINTING THE SAME DIRECTION
+            // 4. OTHER THINGS POINTING THE SAME DIRECTION
             // =========================================================================
             const acclaimSection = makeElement('div', {
               style: {
@@ -831,7 +887,7 @@ class CadLlmValuationShowcase {
             wrap.appendChild(acclaimSection);
 
             // =========================================================================
-            // 6. INTERACTIVE CLICKABLE LIST OF ALL ARCHIVED CONVERSATIONS
+            // 5. INTERACTIVE CLICKABLE LIST OF ALL ARCHIVED CONVERSATIONS
             // =========================================================================
             const overviewCard = makeElement('div', {
               style: {
@@ -849,7 +905,7 @@ class CadLlmValuationShowcase {
               style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }
             }, [
               makeElement('strong', { style: { fontSize: '14.5px', color: '#f8fafc' } }, `All ${sessions.length} Archived AI Conversations`),
-              makeElement('span', { style: { fontSize: '11.5px', color: '#94a3b8' } }, 'Click any row to open that conversation below')
+              makeElement('span', { style: { fontSize: '11.5px', color: '#94a3b8' } }, 'Videos are embedded directly inside their matching conversations below')
             ]));
 
             const overviewRowsHost = makeElement('div', {
@@ -908,7 +964,15 @@ class CadLlmValuationShowcase {
                   ]),
                   makeElement('div', { style: { fontSize: '12.5px', fontWeight: '700', color: '#fef08a' } }, s.valuationRange)
                 ]),
-                makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexShrink: '0' } }, [
+                makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexShrink: '0', flexWrap: 'wrap' } }, [
+                  s.video ? makeElement('button', {
+                    className: 'dr-nav-btn',
+                    style: { padding: '4px 9px', fontSize: '10.5px', fontFamily: 'monospace', color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.45)', background: 'rgba(16, 185, 129, 0.1)' },
+                    onclick: (e) => {
+                      e.stopPropagation();
+                      openFloatingVideoDialog(s.video.youtubeId, s.video.title, s.video.recordedDate, s.video.startSec || 0);
+                    }
+                  }, `▶ Video${s.video.startSec > 0 ? ` @ ${formatSec(s.video.startSec)}` : ''}`) : null,
                   makeElement('a', {
                     href: s.shareUrl,
                     target: '_blank',
@@ -930,7 +994,7 @@ class CadLlmValuationShowcase {
             wrap.appendChild(overviewCard);
 
             // =========================================================================
-            // 7. ARCHIVE VIEW & FILTER CONTROLS
+            // 6. ARCHIVE VIEW & FILTER CONTROLS
             // =========================================================================
             const viewModeBtns = new Map();
             const filterButtons = new Map();
@@ -994,7 +1058,7 @@ class CadLlmValuationShowcase {
             wrap.appendChild(cardsHost);
 
             // =========================================================================
-            // 8. ARCHIVED CONVERSATION CARDS
+            // 7. ARCHIVED CONVERSATION CARDS (WITH EMBEDDED PLAYABLE VIDEO THUMBNAILS)
             // =========================================================================
             const renderCards = () => {
               cardsHost.innerHTML = '';
@@ -1076,6 +1140,11 @@ class CadLlmValuationShowcase {
 
                 body.appendChild(makeElement('div', { style: { fontSize: '15px', fontWeight: '800', color: '#f8fafc' } }, `${s.provider}: ${s.title}`));
 
+                // Video lives RIGHT INSIDE the matching conversation card!
+                if (s.video) {
+                  body.appendChild(buildInlineSessionVideo(s.video, s.badgeColor));
+                }
+
                 const archiveBanner = makeElement('div', {
                   style: {
                     display: 'flex',
@@ -1083,36 +1152,24 @@ class CadLlmValuationShowcase {
                     gap: '8px',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '10px 13px',
+                    padding: '9px 13px',
                     background: `${s.badgeColor}14`,
                     border: `1.5px solid ${s.badgeColor}55`,
                     borderRadius: '9px'
                   }
                 }, [
-                  makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
-                    s.id === 'google-aimode-today' ? makeElement('button', {
-                      className: 'dr-nav-btn primary',
-                      style: { padding: '6px 14px', fontSize: '12px', fontWeight: '800' },
-                      onclick: () => openVideoTheaterModal(featuredVideo.youtubeId, featuredVideo.title, featuredVideo.recordedDate, 0)
-                    }, '▶ Watch the Dec 18 Google Video (Full Window)') : null,
-                    (walkthroughVideo && typeof s.videoJumpSec === 'number') ? makeElement('button', {
-                      className: 'dr-nav-btn primary',
-                      style: { padding: '6px 14px', fontSize: '12px', fontWeight: '800' },
-                      onclick: () => openVideoTheaterModal(walkthroughVideo.youtubeId, walkthroughVideo.title, walkthroughVideo.recordedDate, s.videoJumpSec)
-                    }, `▶ Watch in 13-Min Video (${formatSec(s.videoJumpSec)})`) : null,
-                    makeElement('a', {
-                      href: s.shareUrl,
-                      target: '_blank',
-                      rel: 'noopener noreferrer',
-                      style: {
-                        fontSize: '13px',
-                        fontWeight: '800',
-                        color: s.badgeColor,
-                        textDecoration: 'underline',
-                        textUnderlineOffset: '3px'
-                      }
-                    }, s.archiveActionLabel || `See the actual conversation archived on ${s.archiveHost || 'source'} ↗`)
-                  ]),
+                  makeElement('a', {
+                    href: s.shareUrl,
+                    target: '_blank',
+                    rel: 'noopener noreferrer',
+                    style: {
+                      fontSize: '12.5px',
+                      fontWeight: '800',
+                      color: s.badgeColor,
+                      textDecoration: 'underline',
+                      textUnderlineOffset: '3px'
+                    }
+                  }, s.archiveActionLabel || `See the actual conversation archived on ${s.archiveHost || 'source'} ↗`),
                   makeElement('button', {
                     className: 'dr-nav-btn',
                     style: { padding: '3px 9px', fontSize: '10.5px' },
