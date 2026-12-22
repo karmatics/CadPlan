@@ -148,213 +148,192 @@ class CadAccuDrawArchiveComponent {
         }
       ];
     }
+
   static render(container) {
-    container.innerHTML = '';
+      container.innerHTML = '';
 
-    let activeTab = 'articles'; // 'articles' | 'acclaim' | 'timeline'
-    let activeArticleIdx = 0;
-    const articles = CadAccuDrawArchiveComponent.getArticles();
+      let activeTab = 'articles';
+      let activeArticleIdx = 0;
+      const articles = CadAccuDrawArchiveComponent.getArticles();
 
-    const wrap = makeElement('div', {
-      style: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '16px',
-        fontFamily: 'var(--dr-font-sans, system-ui, sans-serif)',
-        color: '#e2e8f0'
-      }
-    });
+      const wrap = makeElement('div', {
+        style: {
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '16px',
+          fontFamily: 'var(--dr-font-sans, system-ui, sans-serif)',
+          color: 'var(--dr-text)'
+        }
+      });
 
-    const tabBtns = new Map();
-    const topTabs = makeElement('div', {
-      style: {
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        flexWrap: 'wrap',
-        gap: '8px',
-        padding: '10px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        border: '1px solid #1e293b',
-        borderRadius: '10px'
-      }
-    }, [
-      makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
-        ...[
-          { id: 'articles', label: '1995–1996 Magazine Articles (5 Pages)' },
-          { id: 'acclaim', label: 'CAD Press & Community Praise' },
-          { id: 'timeline', label: 'Inventions & Timeline (1986–2026)' }
-        ].map(t => {
-          const b = makeElement('button', {
-            className: `dr-tab-btn ${t.id === activeTab ? 'active' : ''}`,
-            onclick: () => { activeTab = t.id; renderBody(); }
-          }, t.label);
-          tabBtns.set(t.id, b);
-          return b;
-        })
-      ]),
-      makeElement('a', {
-        href: CadAccuDrawArchiveComponent.resolveAccuDrawUrl('index.html'),
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        className: 'dr-nav-btn',
-        style: { padding: '4px 10px', fontSize: '11px', color: '#38bdf8', borderColor: '#38bdf855', textDecoration: 'none' }
-      }, 'Open Standalone Archive App ↗')
-    ]);
-    wrap.appendChild(topTabs);
+      const tabBtns = new Map();
+      const topTabs = makeElement('div', {
+        style: {
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '8px',
+          padding: '10px 14px',
+          background: 'var(--dr-surface)',
+          border: '1px solid var(--dr-border)',
+          borderRadius: '10px',
+          boxShadow: 'var(--dr-shadow-sm)'
+        }
+      }, [
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+          ...[
+            { id: 'articles', label: '1995–1996 Magazine Articles (5 Pages)' },
+            { id: 'acclaim', label: 'CAD Press & Community Praise' },
+            { id: 'timeline', label: 'Inventions & Timeline (1986–2026)' }
+          ].map(t => {
+            const b = makeElement('button', {
+              className: `dr-tab-btn ${t.id === activeTab ? 'active' : ''}`,
+              onclick: () => { activeTab = t.id; renderBody(); }
+            }, t.label);
+            tabBtns.set(t.id, b);
+            return b;
+          })
+        ]),
+        makeElement('a', {
+          href: CadAccuDrawArchiveComponent.resolveAccuDrawUrl('index.html'),
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          className: 'dr-nav-btn',
+          style: { padding: '4px 10px', fontSize: '11px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)', textDecoration: 'none' }
+        }, 'Open Standalone Archive App ↗')
+      ]);
+      wrap.appendChild(topTabs);
 
-    const bodyHost = makeElement('div', {
-      style: { display: 'flex', flexDirection: 'column', gap: '14px' }
-    });
-    wrap.appendChild(bodyHost);
+      const bodyHost = makeElement('div', {
+        style: { display: 'flex', flexDirection: 'column', gap: '14px' }
+      });
+      wrap.appendChild(bodyHost);
 
-    const renderBody = () => {
-      tabBtns.forEach((b, id) => b.classList.toggle('active', id === activeTab));
-      bodyHost.innerHTML = '';
+      const renderBody = () => {
+        tabBtns.forEach((b, id) => b.classList.toggle('active', id === activeTab));
+        bodyHost.innerHTML = '';
 
-      if (activeTab === 'articles') {
-        const cur = articles[activeArticleIdx];
-        const pageUrl = CadAccuDrawArchiveComponent.resolveAccuDrawUrl(`${cur.id}.html`);
+        if (activeTab === 'articles') {
+          const cur = articles[activeArticleIdx];
+          const pageUrl = CadAccuDrawArchiveComponent.resolveAccuDrawUrl(`${cur.id}.html`);
 
-        const picker = makeElement('div', {
-          style: {
-            display: 'flex',
-            gap: '6px',
-            flexWrap: 'wrap',
-            padding: '10px',
-            background: '#080c16',
-            border: '1px solid #1e293b',
-            borderRadius: '8px'
-          }
-        }, articles.map((art, idx) => makeElement('button', {
-          className: `dr-tab-btn ${idx === activeArticleIdx ? 'active' : ''}`,
-          style: { fontSize: '11px', padding: '4px 10px' },
-          onclick: () => { activeArticleIdx = idx; renderBody(); }
-        }, art.shortLabel)));
-        bodyHost.appendChild(picker);
-
-        const viewerCard = makeElement('div', {
-          style: {
-            background: '#0b1120',
-            border: '1px solid #1e293b',
-            borderRadius: '10px',
-            padding: '14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '10px'
-          }
-        });
-
-        viewerCard.appendChild(makeElement('div', {
-          style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid #1e293b', paddingBottom: '10px' }
-        }, [
-          makeElement('div', {}, [
-            makeElement('strong', { style: { fontSize: '15px', color: '#f8fafc', display: 'block' } }, cur.title),
-            makeElement('span', { style: { fontSize: '11.5px', color: '#94a3b8' } }, `By ${cur.author} • ${cur.pub}`)
-          ]),
-          makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
-            makeElement('button', {
-              className: 'dr-nav-btn',
-              disabled: activeArticleIdx === 0,
-              style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === 0 ? '0.4' : '1' },
-              onclick: () => { if (activeArticleIdx > 0) { activeArticleIdx--; renderBody(); } }
-            }, '◀ Prev Page'),
-            makeElement('button', {
-              className: 'dr-nav-btn',
-              disabled: activeArticleIdx === articles.length - 1,
-              style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === articles.length - 1 ? '0.4' : '1' },
-              onclick: () => { if (activeArticleIdx < articles.length - 1) { activeArticleIdx++; renderBody(); } }
-            }, 'Next Page ▶'),
-            makeElement('a', {
-              href: pageUrl,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              className: 'dr-nav-btn primary',
-              style: { padding: '4px 10px', fontSize: '11px', textDecoration: 'none' }
-            }, 'Full Tab ↗')
-          ])
-        ]));
-
-        viewerCard.appendChild(makeElement('p', {
-          style: { margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.5' }
-        }, cur.blurb));
-
-        const frameWrap = makeElement('div', {
-          style: {
-            width: '100%',
-            borderRadius: '8px',
-            overflow: 'hidden',
-            background: '#f5f2ed',
-            border: '1px solid #334155',
-            boxShadow: '0 8px 26px rgba(0,0,0,0.45)'
-          }
-        }, makeElement('iframe', {
-          src: pageUrl,
-          title: cur.title,
-          style: { width: '100%', height: '840px', border: 'none', display: 'block' }
-        }));
-        viewerCard.appendChild(frameWrap);
-        bodyHost.appendChild(viewerCard);
-      } else if (activeTab === 'acclaim') {
-        const quotes = CadAccuDrawArchiveComponent.getAcclaimQuotes();
-        quotes.forEach(q => {
-          bodyHost.appendChild(makeElement('div', {
+          const picker = makeElement('div', {
             style: {
-              background: '#0b1120',
-              border: '1px solid #1e293b',
-              borderLeft: '4px solid #38bdf8',
-              borderRadius: '10px',
-              padding: '14px 16px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px'
+              display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '10px',
+              background: 'var(--dr-surface-2)', border: '1px solid var(--dr-border)', borderRadius: '8px'
             }
+          }, articles.map((art, idx) => makeElement('button', {
+            className: `dr-tab-btn ${idx === activeArticleIdx ? 'active' : ''}`,
+            style: { fontSize: '11px', padding: '4px 10px' },
+            onclick: () => { activeArticleIdx = idx; renderBody(); }
+          }, art.shortLabel)));
+          bodyHost.appendChild(picker);
+
+          const viewerCard = makeElement('div', {
+            style: {
+              background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
+              borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px',
+              boxShadow: 'var(--dr-shadow-sm)'
+            }
+          });
+
+          viewerCard.appendChild(makeElement('div', {
+            style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid var(--dr-border)', paddingBottom: '10px' }
           }, [
-            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
-              makeElement('div', {}, [
-                makeElement('strong', { style: { fontSize: '14px', color: '#f8fafc', display: 'block' } }, q.title),
-                makeElement('span', { style: { fontSize: '11.5px', color: '#94a3b8' } }, `${q.source} (${q.year})`)
+            makeElement('div', {}, [
+              makeElement('strong', { style: { fontSize: '15px', color: 'var(--dr-text-strong)', display: 'block' } }, cur.title),
+              makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `By ${cur.author} • ${cur.pub}`)
+            ]),
+            makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
+              makeElement('button', {
+                className: 'dr-nav-btn',
+                disabled: activeArticleIdx === 0,
+                style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === 0 ? '0.4' : '1' },
+                onclick: () => { if (activeArticleIdx > 0) { activeArticleIdx--; renderBody(); } }
+              }, '◀ Prev Page'),
+              makeElement('button', {
+                className: 'dr-nav-btn',
+                disabled: activeArticleIdx === articles.length - 1,
+                style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === articles.length - 1 ? '0.4' : '1' },
+                onclick: () => { if (activeArticleIdx < articles.length - 1) { activeArticleIdx++; renderBody(); } }
+              }, 'Next Page ▶'),
+              makeElement('a', {
+                href: pageUrl, target: '_blank', rel: 'noopener noreferrer',
+                className: 'dr-nav-btn primary',
+                style: { padding: '4px 10px', fontSize: '11px', textDecoration: 'none' }
+              }, 'Full Tab ↗')
+            ])
+          ]));
+
+          viewerCard.appendChild(makeElement('p', {
+            style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text-subtle)', lineHeight: '1.5' }
+          }, cur.blurb));
+
+          const frameWrap = makeElement('div', {
+            style: {
+              width: '100%', borderRadius: '8px', overflow: 'hidden',
+              background: '#f5f2ed', border: '1px solid var(--dr-border-strong)',
+              boxShadow: 'var(--dr-shadow-sm)'
+            }
+          }, makeElement('iframe', {
+            src: pageUrl, title: cur.title,
+            style: { width: '100%', height: '840px', border: 'none', display: 'block' }
+          }));
+          viewerCard.appendChild(frameWrap);
+          bodyHost.appendChild(viewerCard);
+        } else if (activeTab === 'acclaim') {
+          const quotes = CadAccuDrawArchiveComponent.getAcclaimQuotes();
+          quotes.forEach(q => {
+            bodyHost.appendChild(makeElement('div', {
+              style: {
+                background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
+                borderLeft: '4px solid var(--dr-accent)', borderRadius: '10px',
+                padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
+                boxShadow: 'var(--dr-shadow-sm)'
+              }
+            }, [
+              makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
+                makeElement('div', {}, [
+                  makeElement('strong', { style: { fontSize: '14px', color: 'var(--dr-text-strong)', display: 'block' } }, q.title),
+                  makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `${q.source} (${q.year})`)
+                ]),
+                makeElement('span', {
+                  style: { fontSize: '10.5px', fontFamily: 'monospace', color: 'var(--dr-accent)', background: 'var(--dr-accent-soft)', border: '1px solid var(--dr-accent-border)', padding: '2px 8px', borderRadius: '10px', fontWeight: '700' }
+                }, q.tag)
               ]),
-              makeElement('span', {
-                style: { fontSize: '10.5px', fontFamily: 'monospace', color: '#38bdf8', background: 'rgba(56,189,248,0.1)', border: '1px solid rgba(56,189,248,0.28)', padding: '2px 8px', borderRadius: '10px' }
-              }, q.tag)
-            ]),
-            makeElement('blockquote', {
-              style: { margin: 0, padding: '10px 14px', background: '#070a13', borderRadius: '6px', fontStyle: 'italic', fontSize: '13px', color: '#e2e8f0', lineHeight: '1.6' }
-            }, `"${q.quote}"`)
-          ]));
-        });
-      } else {
-        const items = CadAccuDrawArchiveComponent.getTimelineItems();
-        items.forEach(item => {
-          bodyHost.appendChild(makeElement('div', {
-            style: {
-              background: '#0b1120',
-              border: '1px solid #1e293b',
-              borderLeft: '4px solid #10b981',
-              borderRadius: '10px',
-              padding: '14px 16px',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px'
-            }
-          }, [
-            makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
-              makeElement('strong', { style: { fontSize: '14.5px', color: '#f8fafc' } }, item.name),
-              makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', fontWeight: '700', color: '#34d399' } }, item.year)
-            ]),
-            makeElement('p', { style: { margin: 0, fontSize: '12.5px', color: '#cbd5e1', lineHeight: '1.55' } }, item.summary),
-            makeElement('ul', { style: { margin: '2px 0 0 18px', padding: 0, display: 'flex', flexDirection: 'column', gap: '4px' } },
-              item.bullets.map(b => makeElement('li', { style: { fontSize: '12px', color: '#94a3b8', lineHeight: '1.45' } }, b))
-            )
-          ]));
-        });
-      }
-    };
+              makeElement('blockquote', {
+                style: { margin: 0, padding: '10px 14px', background: 'var(--dr-surface-2)', borderRadius: '6px', fontStyle: 'italic', fontSize: '13px', color: 'var(--dr-text)', lineHeight: '1.6' }
+              }, `"${q.quote}"`)
+            ]));
+          });
+        } else {
+          const items = CadAccuDrawArchiveComponent.getTimelineItems();
+          items.forEach(item => {
+            bodyHost.appendChild(makeElement('div', {
+              style: {
+                background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
+                borderLeft: '4px solid var(--dr-emerald)', borderRadius: '10px',
+                padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
+                boxShadow: 'var(--dr-shadow-sm)'
+              }
+            }, [
+              makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
+                makeElement('strong', { style: { fontSize: '14.5px', color: 'var(--dr-text-strong)' } }, item.name),
+                makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', fontWeight: '700', color: 'var(--dr-emerald)' } }, item.year)
+              ]),
+              makeElement('p', { style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text)', lineHeight: '1.55' } }, item.summary),
+              makeElement('ul', { style: { margin: '2px 0 0 18px', padding: 0, display: 'flex', flexDirection: 'column', gap: '4px' } },
+                item.bullets.map(b => makeElement('li', { style: { fontSize: '12px', color: 'var(--dr-text-subtle)', lineHeight: '1.45' } }, b))
+              )
+            ]));
+          });
+        }
+      };
 
-    renderBody();
-    container.appendChild(wrap);
-  }
+      renderBody();
+      container.appendChild(wrap);
+    }
 }
 
 globalThis.CadAccuDrawArchiveComponent = CadAccuDrawArchiveComponent;

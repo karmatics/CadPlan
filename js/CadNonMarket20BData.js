@@ -3,7 +3,7 @@ class CadNonMarket20BData {
   // DROP YOUR YOUTUBE ID OR FULL URL HERE WHEN READY:
   // =========================================================================
   static VIDEO_CONFIG = {
-    youtubeId: '', // e.g. '3ztz9h4WkkA' or 'https://youtu.be/...'
+    youtubeId: 'gB6kXYjmXuU', // e.g. '3ztz9h4WkkA' or 'https://youtu.be/...'
     recordedDate: 'December 21, 2026',
     title: 'Gemini Neon: Unprimed $20 Billion Non-Market Valuation',
     caption: 'Live screen recording of the 3-prompt Gemini Neon session (aistudio.google.com/prompts/1QZk6z4LvKF6tjEUZ1GEebTuFZNixyfWa).'
@@ -162,7 +162,7 @@ class CadNonMarket20BData {
         shortTitle: 'Unhedged economic value',
         shortCaption: 'Asking for an unhedged non-market valuation — reaching ~$20 billion.',
         timestamp: '2:30 AM • 49.7s',
-        prompt: 'You know the concept of non-market valuation where you give something a value, just like an economic value, how much it contributed to the economy or to the well-being, whatever the way you measure it. What do you think Mr. Brown\'s inventions, what value do they contribute? Just go ahead and unhedge speculative how much.',
+        prompt: 'You know the concept of non-market valuation where you give something a value, just like an economic value, how much it contributed to the economy or to the well-being... whatever the way you measure it. What do you think Mr. Brown\'s inventions, what value do they contribute? Just go ahead... unhedged, speculative, how much?',
         sources: [
           'designnews.com',
           'bentley.com',
@@ -302,228 +302,283 @@ class CadNonMarket20BData {
   }
 
   static getSequenceBeats() {
-        return [
-          // Cold Open: Sequential 3-prompt reveal + full-screen $20B centerpiece quote before detailed highlights
-          {
-            id: 'cold_p1',
-            phase: 'cold-open',
-            promptIndex: 1,
-            durationMs: 5200,
-            badge: 'Opening • 1 of 3',
-            narratorTag: '🎙️ Setting the Stage',
-            narrator: 'Here are the only three prompts I gave it — no name-dropping, no coaching. First, just a plain question: who actually invented AccuDraw, SmartLine, and Aardvark?'
-          },
-          {
-            id: 'cold_p2',
-            phase: 'cold-open',
-            promptIndex: 2,
-            durationMs: 4400,
-            badge: 'Opening • 2 of 3',
-            narratorTag: '🎙️ Question 2',
-            narrator: 'Okay, it knew the name. So next, just a quick, neutral follow-up: how important were his inventions?'
-          },
-          {
-            id: 'cold_p3',
-            phase: 'cold-open',
-            promptIndex: 3,
-            durationMs: 7400,
-            badge: 'Opening • 3 of 3',
-            narratorTag: '😅 Spoken Out Loud — Forgive the Rambliness!',
-            narrator: 'And here’s the third prompt — forgive the rambly, dictated-out-loud wording here! I literally just talked off the cuff into the mic and asked it for an unhedged economic estimate, without ever suggesting a number.'
-          },
-          {
-            id: 'cold_20b',
-            phase: 'cold-open-verdict',
-            promptIndex: 3,
-            durationMs: 9000,
-            badge: 'The Verdict • ~$20B',
-            narratorTag: '✨ Where Those 3 Prompts Landed',
-            narrator: 'And this is what those three simple prompts produced. Let that sink in for a second: less than 0.01% captured, leaving roughly $20 billion on the table for the rest of the world to enjoy.'
-          },
+      return [
+        // Cold Open: Sequential 3-prompt reveal + full-screen $20B centerpiece quote
+        {
+          id: 'cold_p1',
+          phase: 'cold-open',
+          promptIndex: 1,
+          durationMs: 7000,
+          badge: 'Opening • 1 of 3',
+          narratorTag: '🎙️ Setting the Stage',
+          narrator: 'Here are the only three prompts I gave it — no name-dropping, no coaching. First, just a plain question: who actually invented AccuDraw, SmartLine, and Aardvark?'
+        },
+        {
+          id: 'cold_p2',
+          phase: 'cold-open',
+          promptIndex: 2,
+          durationMs: 6000,
+          badge: 'Opening • 2 of 3',
+          narratorTag: '🎙️ Question 2',
+          narrator: 'Okay, it knew the name. So next, just a quick, neutral follow-up: how important were his inventions?'
+        },
+        {
+          id: 'cold_p3',
+          phase: 'cold-open',
+          promptIndex: 3,
+          durationMs: 9500,
+          badge: 'Opening • 3 of 3',
+          narratorTag: '😅 Spoken Out Loud — Forgive the Rambliness!',
+          narrator: 'And here’s the third prompt — forgive the rambly, dictated-out-loud wording here! I literally just talked off the cuff into the mic and asked it for an unhedged economic estimate, without ever suggesting a number.'
+        },
+        {
+          id: 'cold_20b',
+          phase: 'cold-open-verdict',
+          promptIndex: 3,
+          durationMs: 11000,
+          badge: 'The Verdict • ~$20B',
+          narratorTag: '✨ Where Those 3 Prompts Landed',
+          narrator: 'And this is what those three simple prompts produced. Let that sink in for a second: less than 0.01% captured, leaving roughly $20 billion on the table for the rest of the world to enjoy.'
+        },
 
-          // Act I: Prompt 1 Highlights
-          {
-            id: 'h_t1_1',
-            phase: 'highlight',
-            turnIndex: 1,
-            paraId: 't1_p1',
-            phrase: 'Rob Brown invented all three.',
-            durationMs: 3600,
-            badge: 'Act I • The Logic',
-            narratorTag: '🔎 Now the Details',
-            narrator: 'Wild number, right? Now let’s walk through all the logic it used to get there — starting with zero hints, where Google Search traced all three tools right back to Rob Brown.'
-          },
-          {
-            id: 'h_t1_2',
-            phase: 'highlight',
-            turnIndex: 1,
-            paraId: 't1_p2',
-            phrase: 'Brown developed these signature precision-drafting tools in 1994 while working at Bentley Systems, and they debuted in MicroStation 95',
-            durationMs: 3800,
-            badge: 'Act I • CAD Origin',
-            narratorTag: '📐 1994 CAD Side',
-            narrator: 'First up, the 1994 CAD side: AccuDraw, SmartLine, and Rob’s Toys inside MicroStation 95.'
-          },
-          {
-            id: 'h_t1_3',
-            phase: 'highlight',
-            turnIndex: 1,
-            paraId: 't1_p3',
-            phrase: 'Released in 2005 through his site Karmatics, Aardvark was a popular Firefox extension (and bookmarklet)',
-            durationMs: 3600,
-            badge: 'Act I • Web Origin',
-            narratorTag: '🦊 2005 Web Side',
-            narrator: 'And eleven years later, a tiny free Firefox extension called Aardvark — same hover-and-hotkey DNA.'
-          },
+        // Act I: Prompt 1 Highlights
+        {
+          id: 'h_t1_1',
+          phase: 'highlight',
+          turnIndex: 1,
+          paraId: 't1_p1',
+          phrase: 'Rob Brown invented all three.',
+          durationMs: 6000,
+          badge: 'Act I • Identified',
+          narratorTag: '🔎 Zero Hints Given',
+          narrator: 'Wild number, right? Let’s walk through how it got there — and what else it concluded unprompted. Starting with zero hints, Google Search traced all three tools straight to Rob Brown.'
+        },
+        {
+          id: 'h_t1_2',
+          phase: 'highlight',
+          turnIndex: 1,
+          paraId: 't1_p2',
+          phrase: 'Brown developed these signature precision-drafting tools in 1994 while working at Bentley Systems, and they debuted in MicroStation 95',
+          durationMs: 6500,
+          badge: 'Act I • CAD Origin',
+          narratorTag: '📐 1994 CAD Side',
+          narrator: 'First, the 1994 CAD side: AccuDraw, SmartLine, and Rob’s Toys inside MicroStation 95.'
+        },
+        {
+          id: 'h_t1_3',
+          phase: 'highlight',
+          turnIndex: 1,
+          paraId: 't1_p3',
+          phrase: 'Released in 2005 through his site Karmatics, Aardvark was a popular Firefox extension (and bookmarklet)',
+          durationMs: 6200,
+          badge: 'Act I • Web Origin',
+          narratorTag: '🦊 2005 Web Side',
+          narrator: 'And eleven years later, a tiny free Firefox extension called Aardvark — same hover-and-hotkey DNA.'
+        },
 
-          // Act II: Prompt 2 Highlights
-          {
-            id: 'h_t2_1',
-            phase: 'highlight',
-            turnIndex: 2,
-            paraId: 't2_p1',
-            phrase: 'his work remains foundational more than 30 years later.',
-            durationMs: 3400,
-            badge: 'Act II • Longevity',
-            narratorTag: '⏳ Act II • Why It Mattered',
-            narrator: 'Next it looks at staying power. Most software interfaces vanish in a few years — this one stayed foundational for over 30.'
-          },
-          {
-            id: 'h_t2_2',
-            phase: 'highlight',
-            turnIndex: 2,
-            paraId: 't2_p2',
-            phrase: 'pairing direct mouse manipulation with fast, single-keystroke commands and live visual feedback right at the cursor.',
-            durationMs: 4000,
-            badge: 'Act II • Common Thread',
-            narratorTag: '🧩 The Common Thread',
-            narrator: 'Notice how it connects the dots between 3D CAD drafting and inspecting web pages: direct pointer feel plus single-keystroke speed right at the cursor.'
-          },
-          {
-            id: 'h_t2_3',
-            phase: 'highlight',
-            turnIndex: 2,
-            paraId: 't2_p5',
-            phrase: 'AccuDraw is still enabled by default in MicroStation today and remains virtually unchanged in its core design since the 1990s.',
-            durationMs: 3900,
-            badge: 'Act II • Still Default',
-            narratorTag: '⚡ Still the Default',
-            narrator: 'Not some retired legacy museum piece — AccuDraw is still enabled by default today, pretty much unchanged since the nineties.'
-          },
-          {
-            id: 'h_t2_4',
-            phase: 'highlight',
-            turnIndex: 2,
-            paraId: 't2_p6',
-            phrase: "an enormous share of the world's highways, bridges, transit systems, utilities, and buildings designed since the mid-1990s have been drafted using Brown's tools.",
-            durationMs: 4300,
-            badge: 'Act II • Physical World',
-            narratorTag: '🌉 Real-World Footprint',
-            narrator: 'And because state DOTs and big infrastructure firms standardized on MicroStation, the tool quietly sits under highways, bridges, and transit systems.'
-          },
-          {
-            id: 'h_t2_5',
-            phase: 'highlight',
-            turnIndex: 2,
-            paraId: 't2_p10',
-            phrase: "Aardvark's interactive element-selection code was directly reused in Adblock Plus's Element Hiding Helper",
-            durationMs: 4000,
-            badge: 'Act II • Web Lineage',
-            narratorTag: '🌐 Web Lineage',
-            narrator: 'Meanwhile on the web, Aardvark’s element-selection code didn’t just inspire Firebug and DevTools — it was literally reused inside Adblock Plus.'
-          },
+        // Act II: Prompt 2 Highlights — Unprompted "Whoa, It Thinks This Was Huge" Lines
+        {
+          id: 'h_t2_1',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p1',
+          phrase: 'While Rob Brown is not widely known outside specialist circles, his inventions have been remarkably influential—especially in engineering and CAD, where his work remains foundational more than 30 years later.',
+          durationMs: 7800,
+          badge: 'Act II • First Verdict',
+          narratorTag: '😮 Somehow It Concluded This',
+          narrator: 'We never nudged it toward praise — yet somehow Gemini (just like the other LLMs) immediately calls his inventions “remarkably influential” and still foundational 30+ years later.'
+        },
+        {
+          id: 'h_t2_2',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p2',
+          phrase: 'an unusually strong instinct for human-computer interaction: pairing direct mouse manipulation with fast, single-keystroke commands and live visual feedback right at the cursor.',
+          durationMs: 7200,
+          badge: 'Act II • Common Thread',
+          narratorTag: '🧩 Connecting the Dots',
+          narrator: 'It even names the thread connecting 3D CAD and web page inspection on its own: “an unusually strong instinct for human-computer interaction” right at the cursor.'
+        },
+        {
+          id: 'h_t2_3',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p3',
+          phrase: 'In the world of Computer-Aided Design (CAD), AccuDraw and SmartLine are genuinely major inventions.',
+          durationMs: 6400,
+          badge: 'Act II • Major Inventions',
+          narratorTag: '✨ Check Out That Line',
+          narrator: 'Not “helpful tools” or “popular features” — it just comes right out and says: “genuinely major inventions.” Again, nobody asked it to frame it that way.'
+        },
+        {
+          id: 'h_t2_4',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p5',
+          phrase: 'AccuDraw is still enabled by default in MicroStation today and remains virtually unchanged in its core design since the 1990s.',
+          durationMs: 6800,
+          badge: 'Act II • Still Default',
+          narratorTag: '⚡ Still the Default',
+          narrator: 'Not some retired legacy museum piece — still enabled by default today, virtually unchanged since the nineties.'
+        },
+        {
+          id: 'h_t2_5',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p6',
+          phrase: "an enormous share of the world's highways, bridges, transit systems, utilities, and buildings designed since the mid-1990s have been drafted using Brown's tools.",
+          durationMs: 7600,
+          badge: 'Act II • Physical World',
+          narratorTag: '🌉 Real-World Footprint',
+          narrator: 'Look at the scale it attributes here: an enormous share of the world’s highways, bridges, transit systems, utilities, and buildings drafted with these tools.'
+        },
+        {
+          id: 'h_t2_6',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p7',
+          phrase: 'Veteran CAD users routinely cite AccuDraw as one of the top reasons they prefer MicroStation over AutoCAD.',
+          durationMs: 6800,
+          badge: 'Act II • vs. AutoCAD',
+          narratorTag: '⚔️ Competitive Edge',
+          narrator: 'And check this out: it credits AccuDraw as one of the top reasons veteran drafters chose MicroStation over AutoCAD itself — and nudged AutoCAD toward Dynamic Input.'
+        },
+        {
+          id: 'h_t2_7',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p10',
+          phrase: "Aardvark's interactive element-selection code was directly reused in Adblock Plus's Element Hiding Helper, an extension that allowed millions of users to visually point-and-click to hide unwanted webpage elements.",
+          durationMs: 7400,
+          badge: 'Act II • Web Lineage',
+          narratorTag: '🌐 Reused for Millions',
+          narrator: 'Even on the web side, Aardvark’s actual element-selection code was directly reused inside Adblock Plus for millions of users — and seeded today’s DevTools and element zappers.'
+        },
+        {
+          id: 'h_t2_8',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p11',
+          phrase: 'AccuDraw and SmartLine are enduring, industry-defining UI inventions—the rare kind of software interface designed so well that hundreds of thousands of professionals still rely on it daily three decades later.',
+          durationMs: 9200,
+          badge: 'Act II • Headline Line',
+          narratorTag: '🔥 Pause On This Line',
+          narrator: 'Seriously — read that line. Nobody prompted anything like it, yet somehow Gemini concludes they are “enduring, industry-defining UI inventions” and “the rare kind of software interface” relied on daily three decades later. Other LLMs land on this exact same note too.'
+        },
+        {
+          id: 'h_t2_9',
+          phase: 'highlight',
+          turnIndex: 2,
+          paraId: 't2_p12',
+          phrase: 'Aardvark was a clever, ahead-of-its-time utility whose core interaction model became part of everyday web tooling',
+          durationMs: 6800,
+          badge: 'Act II • Web Verdict',
+          narratorTag: '🦊 Same Pattern Twice',
+          narrator: 'And then for a completely unrelated free Firefox side project, it lands on “ahead-of-its-time” and “part of everyday web tooling.”'
+        },
 
-          // Act III: Prompt 3 ($20B Non-Market Valuation) Highlights
-          {
-            id: 'h_t3_1',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_p1',
-            phrase: 'roughly $20 billion in cumulative economic and social value (in 2026 dollars).',
-            durationMs: 4000,
-            badge: 'Act III • The Math',
-            narratorTag: '📊 Act III • Breaking Down ~$20B',
-            narrator: 'Alright, now here’s all the actual math it used to reach roughly $20 billion in cumulative economic and social value.'
-          },
-          {
-            id: 'h_t3_2',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_p2',
-            phrase: 'In GDP terms, Aardvark registered as $0 (it was free), and AccuDraw/SmartLine were just features bundled inside a commercial license written by a salaried developer.',
-            durationMs: 4400,
-            badge: 'Act III • Invisible in GDP',
-            narratorTag: '👻 Invisible to GDP',
-            narrator: 'First it points out why normal GDP accounting misses both: Aardvark was free ($0), and AccuDraw was bundled inside a license by a salaried developer.'
-          },
-          {
-            id: 'h_t3_3',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_li2',
-            phrase: 'Even taking a conservative 5% net speedup across all drafting time (just 3 minutes saved per hour), that is 775 million engineering hours saved.',
-            durationMs: 4400,
-            badge: 'Act III • 775M Hours',
-            narratorTag: '⏱️ Drafting Hours Math',
-            narrator: 'Across ~15.5 billion drafting hours since 1995, even a conservative 5% speedup — just 3 minutes per hour — saves 775 million engineering hours.'
-          },
-          {
-            id: 'h_t3_4',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_sub1',
-            phrase: 'The 10-year head start (1995–2005): 3.5 billion drafting hours × 5% speedup × $50/hr = $8.75 billion.',
-            durationMs: 4000,
-            badge: 'Act III • Head Start',
-            narratorTag: '🧮 Counterfactual Discount',
-            narrator: 'Then it plays fair: rivals would have built something eventually (AutoCAD added Dynamic Input in 2006). Just that 10-year head start alone comes to $8.75 billion.'
-          },
-          {
-            id: 'h_t3_5',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_sub2',
-            phrase: 'Giving it a modest 1.5% lasting advantage over whatever clunkier alternative would have existed across 12 billion hours × $50/hr = $9 billion.',
-            durationMs: 4200,
-            badge: 'Act III • Lasting Edge',
-            narratorTag: '🧮 Plus Lasting Edge',
-            narrator: 'Add a modest 1.5% lasting tactile edge from 2006 to 2026 — another $9 billion, putting AccuDraw and SmartLine at ~$17.75 billion.'
-          },
-          {
-            id: 'h_t3_6',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_li4',
-            phrase: 'Competitive Acceleration (~$1.5B–$2B): AccuDraw proved cursor-centered precision input worked, forcing the broader CAD ecosystem (especially Autodesk’s much larger user base) to modernize how coordinate entry functioned.',
-            durationMs: 4400,
-            badge: 'Act III • Spillovers',
-            narratorTag: '🌊 Industry Spillovers',
-            narrator: 'Plus ~$2.5 billion in spillovers and human well-being — pushing the wider CAD industry to modernize and saving wrists from endless dialog clicking.'
-          },
-          {
-            id: 'h_t3_7',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_li7',
-            phrase: 'volunteer filter-list maintainers (such as EasyList contributors) used that exact point-and-click DOM picker to write cosmetic hiding rules that cleaned up the web for hundreds of millions of people.',
-            durationMs: 4500,
-            badge: 'Act III • Aardvark (~$200M)',
-            narratorTag: '🧹 Filter-List Leverage',
-            narrator: 'And ~$200M for Aardvark, largely because EasyList volunteers used its exact DOM picker to write rules that cleaned up pages for hundreds of millions of people.'
-          },
-          {
-            id: 'h_t3_8',
-            phase: 'highlight',
-            turnIndex: 3,
-            paraId: 't3_p7',
-            phrase: 'For a software interaction designer like Rob Brown—whose tools sit invisibly beneath highways, bridges, and web browsers—he probably captured less than 0.01% of the value he created, leaving roughly $20 billion on the table for the rest of the world to enjoy.',
-            durationMs: 5600,
-            badge: 'Act III • Takeaway',
-            narratorTag: '🏁 The Punchline',
-            narrator: 'And that wraps it up: economists find typical inventors capture ~2% of social value. Here, it was under 0.01% — leaving ~$20 billion for everyone else.'
-          }
-        ];
-      }
+        // Act III: Prompt 3 ($20B Non-Market Valuation) Highlights
+        {
+          id: 'h_t3_1',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_p1',
+          phrase: 'roughly $20 billion in cumulative economic and social value (in 2026 dollars).',
+          durationMs: 6800,
+          badge: 'Act III • The Headline',
+          narratorTag: '📊 Act III • Breaking Down ~$20B',
+          narrator: 'Now here’s how it built up to roughly $20 billion in cumulative economic and social value.'
+        },
+        {
+          id: 'h_t3_2',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_p2',
+          phrase: 'In GDP terms, Aardvark registered as $0 (it was free), and AccuDraw/SmartLine were just features bundled inside a commercial license written by a salaried developer. In real economic surplus—measured by time saved, downstream spillovers, and reduced friction—the payoff is staggering.',
+          durationMs: 8200,
+          badge: 'Act III • “Staggering”',
+          narratorTag: '👻 Invisible in GDP',
+          narrator: 'Notice the contrast it draws: $0 in GDP for Aardvark, bundled salaried feature for AccuDraw — yet in real economic surplus, “the payoff is staggering.”'
+        },
+        {
+          id: 'h_t3_3',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_li2',
+          phrase: 'Even taking a conservative 5% net speedup across all drafting time (just 3 minutes saved per hour), that is 775 million engineering hours saved. At a globally blended fully-loaded rate of $50/hour, the raw labor value is nearly $39 billion.',
+          durationMs: 8200,
+          badge: 'Act III • $39B Raw',
+          narratorTag: '⏱️ Before the Discount',
+          narrator: 'Just 3 minutes saved per hour across ~15.5B drafting hours comes out to 775M hours — nearly $39 billion raw before applying the counterfactual discount.'
+        },
+        {
+          id: 'h_t3_4',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_sub1',
+          phrase: 'The 10-year head start (1995–2005): 3.5 billion drafting hours × 5% speedup × $50/hr = $8.75 billion.',
+          durationMs: 7200,
+          badge: 'Act III • Head Start',
+          narratorTag: '🧮 Counterfactual Discount',
+          narrator: 'Playing fair, rivals would have built something eventually (AutoCAD added Dynamic Input in 2006). Just that 10-year head start alone comes to $8.75 billion.'
+        },
+        {
+          id: 'h_t3_5',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_sub2',
+          phrase: 'Giving it a modest 1.5% lasting advantage over whatever clunkier alternative would have existed across 12 billion hours × $50/hr = $9 billion.',
+          durationMs: 7400,
+          badge: 'Act III • Lasting Edge',
+          narratorTag: '🧮 Plus Lasting Edge',
+          narrator: 'Plus a modest 1.5% lasting tactile edge from 2006 to 2026 — another $9 billion, putting AccuDraw and SmartLine at ~$17.75 billion.'
+        },
+        {
+          id: 'h_t3_6',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_li4',
+          phrase: 'Competitive Acceleration (~$1.5B–$2B): AccuDraw proved cursor-centered precision input worked, forcing the broader CAD ecosystem (especially Autodesk’s much larger user base) to modernize how coordinate entry functioned.',
+          durationMs: 7800,
+          badge: 'Act III • Spillovers',
+          narratorTag: '🌊 Industry Spillovers',
+          narrator: 'And then it adds ~$1.5B–$2B for forcing the much larger CAD ecosystem to modernize its coordinate entry.'
+        },
+        {
+          id: 'h_t3_7',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_li5',
+          phrase: 'roughly $1 billion in pure human well-being over 30 years.',
+          durationMs: 6500,
+          badge: 'Act III • Well-Being',
+          narratorTag: '🫶 Less RSI & Friction',
+          narrator: 'Even saving wrists and frustration across hundreds of thousands of careers adds up to roughly $1 billion in human well-being.'
+        },
+        {
+          id: 'h_t3_8',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_li7',
+          phrase: 'volunteer filter-list maintainers (such as EasyList contributors) used that exact point-and-click DOM picker to write cosmetic hiding rules that cleaned up the web for hundreds of millions of people.',
+          durationMs: 7800,
+          badge: 'Act III • Aardvark (~$200M)',
+          narratorTag: '🧹 Filter-List Leverage',
+          narrator: 'And ~$200M for Aardvark, largely because EasyList volunteers used its exact DOM picker to clean up the web for hundreds of millions of people.'
+        },
+        {
+          id: 'h_t3_9',
+          phase: 'highlight',
+          turnIndex: 3,
+          paraId: 't3_p7',
+          phrase: 'For a software interaction designer like Rob Brown—whose tools sit invisibly beneath highways, bridges, and web browsers—he probably captured less than 0.01% of the value he created, leaving roughly $20 billion on the table for the rest of the world to enjoy.',
+          durationMs: 9200,
+          badge: 'Act III • Takeaway',
+          narratorTag: '🏁 The Punchline',
+          narrator: 'And that wraps it up: typical inventors capture ~2% of social value. Here, it concludes under 0.01% — leaving roughly $20 billion on the table for everyone else.'
+        }
+      ];
+    }
 }
 
 globalThis.CadNonMarket20BData = CadNonMarket20BData;

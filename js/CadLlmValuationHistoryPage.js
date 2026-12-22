@@ -162,44 +162,39 @@ class CadLlmValuationHistoryViewer {
           flexDirection: 'column',
           gap: '18px',
           fontFamily: 'var(--dr-font-sans, system-ui, sans-serif)',
-          color: '#e2e8f0'
+          color: 'var(--dr-text)'
         }
       });
 
       const bannerBox = makeElement('div', {
         style: {
-          background: 'rgba(28, 20, 8, 0.94)',
-          border: '1.5px solid rgba(245, 158, 11, 0.65)',
-          borderLeft: '5px solid #f59e0b',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-amber-border)',
+          borderLeft: '5px solid var(--dr-amber)',
           borderRadius: '12px',
           padding: '15px 18px',
           display: 'flex',
           flexDirection: 'column',
           gap: '11px',
-          boxShadow: '0 10px 28px rgba(0,0,0,0.45)'
+          boxShadow: 'var(--dr-shadow-sm)'
         }
       });
 
-      const bannerDateEl = makeElement('strong', { style: { fontSize: '15.5px', color: '#fef3c7' } }, '');
+      const bannerDateEl = makeElement('strong', { style: { fontSize: '15.5px', color: 'var(--dr-text-strong)' } }, '');
       const bannerCommitBadge = makeElement('span', {
         style: {
-          fontSize: '11px',
-          fontFamily: 'monospace',
-          fontWeight: '700',
-          color: '#fbbf24',
-          background: 'rgba(245, 158, 11, 0.16)',
-          border: '1px solid rgba(245, 158, 11, 0.45)',
-          padding: '2px 8px',
-          borderRadius: '8px'
+          fontSize: '11px', fontFamily: 'monospace', fontWeight: '700',
+          color: 'var(--dr-amber)', background: 'var(--dr-amber-soft)',
+          border: '1px solid var(--dr-amber-border)', padding: '2px 8px', borderRadius: '8px'
         }
       }, '');
       const bannerSummaryEl = makeElement('p', {
-        style: { margin: 0, fontSize: '12.5px', color: '#fde68a', lineHeight: '1.55', opacity: '0.92' }
+        style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text-subtle)', lineHeight: '1.55' }
       }, '');
 
       const copyLinkBtn = makeElement('button', {
         className: 'dr-nav-btn',
-        style: { padding: '4px 10px', fontSize: '11px', color: '#fbbf24', borderColor: 'rgba(245, 158, 11, 0.5)' },
+        style: { padding: '4px 10px', fontSize: '11px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
         onclick: () => {
           const hash = activeKey === 'a31d909b' ? '#llm-valuation-dec18' : `#llm-valuation-dec18/${activeKey}`;
           const url = `${window.location.origin}${window.location.pathname}${hash}`;
@@ -235,14 +230,11 @@ class CadLlmValuationHistoryViewer {
           bannerDateEl,
           bannerCommitBadge
         ]),
-        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
-          copyLinkBtn,
-          backToCurrentBtn
-        ])
+        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [copyLinkBtn, backToCurrentBtn])
       ]));
 
       bannerBox.appendChild(makeElement('div', {
-        style: { fontSize: '12px', color: '#cbd5e1', lineHeight: '1.5' }
+        style: { fontSize: '12px', color: 'var(--dr-text-subtle)', lineHeight: '1.5' }
       }, 'Restored verbatim from the repository\'s Git history with zero rewrites so anyone can inspect how "For the Skeptics" appeared on December 18, 2026 before later cleanups and additions.'));
 
       bannerBox.appendChild(bannerSummaryEl);
@@ -266,16 +258,9 @@ class CadLlmValuationHistoryViewer {
       };
 
       const switcherBar = makeElement('div', {
-        style: {
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px',
-          flexWrap: 'wrap',
-          paddingTop: '8px',
-          borderTop: '1px solid rgba(245, 158, 11, 0.22)'
-        }
+        style: { display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', paddingTop: '8px', borderTop: '1px solid var(--dr-border)' }
       }, [
-        makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', color: '#fbbf24', fontWeight: '700', marginRight: '4px' } }, 'Dec 18 Snapshots:'),
+        makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-amber)', fontWeight: '700', marginRight: '4px' } }, 'Dec 18 Snapshots:'),
         ...snaps.map(s => {
           const b = makeElement('button', {
             className: `dr-tab-btn ${s.key === activeKey ? 'active' : ''}`,
@@ -289,10 +274,13 @@ class CadLlmValuationHistoryViewer {
       bannerBox.appendChild(switcherBar);
       wrap.appendChild(bannerBox);
 
+      // Note: verbatim Dec 18 snapshots render their original dark-styled HTML inside a framed archival viewport
       const snapshotFrame = makeElement('div', {
+        className: 'theme-dark',
         style: {
-          background: '#090d16',
-          border: '1.5px solid #1e293b',
+          background: '#111318',
+          color: '#e6e8ec',
+          border: '1.5px solid var(--dr-border-strong)',
           borderRadius: '12px',
           padding: '22px 20px',
           display: 'flex',
@@ -325,25 +313,19 @@ class CadLlmValuationHistoryViewer {
           const manifest = bundle.Content?.manifest ? bundle.Content.manifest() : [];
 
           const origHeader = makeElement('div', {
-            style: { borderBottom: '1px solid #1e293b', paddingBottom: '16px', marginBottom: '4px' }
+            style: { borderBottom: '1px solid #2a2f3a', paddingBottom: '16px', marginBottom: '4px' }
           }, [
             meta.kicker ? makeElement('div', { className: 'dr-kicker', style: { marginBottom: '6px' } }, `${meta.kicker} • Restored Snapshot (${snapMeta.shortLabel})`) : null,
             makeElement('h2', { style: { margin: '0 0 8px 0', fontSize: '1.85rem', fontWeight: '800', color: '#f8fafc', fontFamily: 'var(--dr-font-sans)' } }, meta.title || 'For the Skeptics'),
-            meta.subtitle ? makeElement('p', { className: 'dr-subtitle', style: { margin: 0, fontSize: '1.05rem' } }, meta.subtitle) : null
+            meta.subtitle ? makeElement('p', { className: 'dr-subtitle', style: { margin: 0, fontSize: '1.05rem', color: '#a7b0be' } }, meta.subtitle) : null
           ]);
           snapshotFrame.appendChild(origHeader);
 
           manifest.forEach((sec) => {
             if (sec.section === 'back_to_story') return;
-            const secEl = makeElement('div', {
-              style: { display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '6px' }
-            });
-            if (sec.partLabel) {
-              secEl.appendChild(makeElement('div', { className: 'dr-section-part', style: { marginBottom: '0' } }, sec.partLabel));
-            }
-            if (sec.title) {
-              secEl.appendChild(makeElement('h3', { style: { margin: '0 0 6px 0', fontSize: '1.3rem', fontWeight: '800', color: '#f8fafc', fontFamily: 'var(--dr-font-sans)' } }, sec.title));
-            }
+            const secEl = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '6px' } });
+            if (sec.partLabel) secEl.appendChild(makeElement('div', { className: 'dr-section-part', style: { marginBottom: '0' } }, sec.partLabel));
+            if (sec.title) secEl.appendChild(makeElement('h3', { style: { margin: '0 0 6px 0', fontSize: '1.3rem', fontWeight: '800', color: '#f8fafc', fontFamily: 'var(--dr-font-sans)' } }, sec.title));
             (sec.blocks || []).forEach((b) => {
               if (b.type === 'component') {
                 const mount = makeElement('div', { style: { width: '100%' } });
@@ -354,7 +336,7 @@ class CadLlmValuationHistoryViewer {
               } else if (bundle.Content && typeof bundle.Content[b.id] === 'function') {
                 const raw = bundle.Content[b.id]();
                 const arr = Array.isArray(raw) ? raw : [raw];
-                const proseBox = makeElement('div', { style: { fontFamily: 'var(--dr-font-body)' } });
+                const proseBox = makeElement('div', { style: { fontFamily: 'var(--dr-font-body)', color: '#e6e8ec' } });
                 this._formatParagraphs(proseBox, arr);
                 secEl.appendChild(proseBox);
               }
@@ -364,7 +346,7 @@ class CadLlmValuationHistoryViewer {
         } catch (err) {
           if (myToken !== renderToken) return;
           delete snapshotFrame.dataset.loading;
-          snapshotFrame.innerHTML = `<div style="padding:20px;color:#ff7b72;font-family:monospace;">Could not load historical snapshot (${snapMeta.shortCommit}): ${err.message}</div>`;
+          snapshotFrame.innerHTML = `<div style="padding:20px;color:#f07178;font-family:monospace;">Could not load historical snapshot (${snapMeta.shortCommit}): ${err.message}</div>`;
         }
       };
 
@@ -387,7 +369,7 @@ class CadLlmValuationHistoryViewer {
           obs.disconnect();
         }
       });
-      obs.observe(container.parentNode || document.body, { childList: true, subtree: true });
+      obs.observe(document.body, { childList: true, subtree: true });
 
       container.appendChild(wrap);
       renderActiveSnapshot();
@@ -404,7 +386,7 @@ class CadLlmValuationHistoryBanner {
 
       const copyBtn = makeElement('button', {
         className: 'dr-nav-btn',
-        style: { padding: '3px 9px', fontSize: '10.5px', color: '#94a3b8', borderColor: '#334155' },
+        style: { padding: '3px 9px', fontSize: '10.5px', color: 'var(--dr-text-subtle)' },
         onclick: () => {
           if (navigator.clipboard?.writeText) {
             navigator.clipboard.writeText(origUrl).then(() => {
@@ -420,9 +402,9 @@ class CadLlmValuationHistoryBanner {
 
       const strip = makeElement('div', {
         style: {
-          background: 'rgba(245, 158, 11, 0.08)',
-          border: '1px solid rgba(245, 158, 11, 0.42)',
-          borderLeft: '4px solid #f59e0b',
+          background: 'var(--dr-amber-soft)',
+          border: '1px solid var(--dr-amber-border)',
+          borderLeft: '4px solid var(--dr-amber)',
           borderRadius: '10px',
           padding: '11px 14px',
           display: 'flex',
@@ -434,8 +416,8 @@ class CadLlmValuationHistoryBanner {
         makeElement('div', {
           style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }
         }, [
-          makeElement('div', { style: { fontSize: '12.5px', color: '#fde68a', lineHeight: '1.45' } }, [
-            makeElement('strong', { style: { color: '#fbbf24' } }, '🕰️ Page History (December 18, 2026 Original Preserved): '),
+          makeElement('div', { style: { fontSize: '12.5px', color: 'var(--dr-text)', lineHeight: '1.45' } }, [
+            makeElement('strong', { style: { color: 'var(--dr-amber)' } }, '🕰️ Page History (December 18, 2026 Original Preserved): '),
             'This page was cleaned up and expanded after it was first shared on December 18, 2026. Every original December 18 Git snapshot is preserved verbatim below so you can inspect the exact earlier version:'
           ])
         ]),
@@ -445,8 +427,8 @@ class CadLlmValuationHistoryBanner {
           ...snaps.map((s, idx) => makeElement('button', {
             className: idx === 0 ? 'dr-nav-btn primary' : 'dr-nav-btn',
             style: idx === 0
-              ? { padding: '4px 11px', fontSize: '11px', fontWeight: '800', background: 'linear-gradient(135deg, #d97706 0%, #fbbf24 100%)', color: '#070a13' }
-              : { padding: '4px 9px', fontSize: '10.5px', color: '#fde68a', borderColor: 'rgba(245, 158, 11, 0.4)' },
+              ? { padding: '4px 11px', fontSize: '11px', fontWeight: '800' }
+              : { padding: '4px 9px', fontSize: '10.5px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
             onclick: () => CadLlmValuationHistoryViewer.openSnapshot(s.key)
           }, idx === 0 ? `View As It Appeared ${s.shortLabel} →` : s.shortLabel)),
           copyBtn

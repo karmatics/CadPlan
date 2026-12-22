@@ -71,6 +71,7 @@ class CadPlan {
                       brandTitle: 'Next-Gen CAD Architecture',
                       brandIcon: '📐',
                       dossierId: 'CadPlan',
+                      defaultTheme: 'light',
                       pages: pages,
                       itemNotes: globalThis.CadPlanItemNotes || null,
                       itemNotesClass: globalThis.CadPlanItemNotes || null,
@@ -120,289 +121,290 @@ class CadPlan {
                     this._setupHeaderToggleButton();
                     return this;
                   }
+
   _buildSidePanelNavigation(pages) {
-            if (!this.sidePanel) return;
+      if (!this.sidePanel) return;
 
-            globalThis._cadPlanInstance = this;
+      globalThis._cadPlanInstance = this;
 
-            this.sidePanel.header.innerHTML = '';
-            const headerTitle = document.createElement('div');
-            headerTitle.style.cssText = 'font-family: var(--cp-font-mono, monospace); font-size: 11px; font-weight: 800; color: #00f2fe; display: flex; align-items: center; gap: 8px; flex: 1;';
-            headerTitle.innerHTML = '<span>📐</span><span>CadPlan Workspace</span>';
+      this.sidePanel.header.innerHTML = '';
+      const headerTitle = document.createElement('div');
+      headerTitle.style.cssText = 'font-family: var(--cp-font-mono, monospace); font-size: 11px; font-weight: 800; color: var(--cp-cyan); display: flex; align-items: center; gap: 8px; flex: 1;';
+      headerTitle.innerHTML = '<span>📐</span><span>CadPlan Workspace</span>';
 
-            const closeBtn = document.createElement('button');
-            closeBtn.className = 'dr-nav-btn';
-            closeBtn.style.cssText = 'padding: 3px 8px; font-size: 10px; border-radius: 4px;';
-            closeBtn.textContent = '✕';
-            closeBtn.onclick = () => this.sidePanel.close();
+      const closeBtn = document.createElement('button');
+      closeBtn.className = 'dr-nav-btn';
+      closeBtn.style.cssText = 'padding: 3px 8px; font-size: 10px; border-radius: 4px;';
+      closeBtn.textContent = '✕';
+      closeBtn.onclick = () => this.sidePanel.close();
 
-            this.sidePanel.header.appendChild(headerTitle);
-            this.sidePanel.header.appendChild(closeBtn);
+      this.sidePanel.header.appendChild(headerTitle);
+      this.sidePanel.header.appendChild(closeBtn);
 
-            const container = this.sidePanel.contentContainer;
-            container.innerHTML = '';
-            container.style.cssText = 'flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px; display: flex; flex-direction: column; gap: 10px; font-family: var(--cp-font-sans, system-ui);';
+      const container = this.sidePanel.contentContainer;
+      container.innerHTML = '';
+      container.style.cssText = 'flex: 1; overflow-y: auto; overflow-x: hidden; padding: 12px; display: flex; flex-direction: column; gap: 10px; font-family: var(--cp-font-sans, system-ui);';
 
-            let activeProfile = null;
-            if (typeof CommunityOracle !== 'undefined' && typeof CommunityOracle.loadProfiles === 'function') {
-              try {
-                CommunityOracle.loadProfiles();
-                activeProfile = CommunityOracle.getAllProfiles()[0] || null;
-              } catch (e) {}
+      let activeProfile = null;
+      if (typeof CommunityOracle !== 'undefined' && typeof CommunityOracle.loadProfiles === 'function') {
+        try {
+          CommunityOracle.loadProfiles();
+          activeProfile = CommunityOracle.getAllProfiles()[0] || null;
+        } catch (e) {}
+      }
+
+      const identityBox = document.createElement('div');
+      identityBox.style.cssText = 'background: var(--cp-cyan-soft); border: 1px solid var(--cp-border-active); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-family: var(--cp-font-mono, monospace);';
+
+      const idText = activeProfile ? `${activeProfile.name} #${activeProfile.tag}` : 'Rob Brown #1001';
+      const idRep = activeProfile ? Math.round((activeProfile.reputation || 0.98) * 100) : 98;
+
+      identityBox.innerHTML = `
+        <div>
+          <strong style="color: var(--cp-cyan); display: block;">🌐 ${idText}</strong>
+          <span style="color: var(--cp-emerald); font-size: 10px;">${idRep}% Rep Weight</span>
+        </div>
+      `;
+
+      const btnSwitch = document.createElement('button');
+      btnSwitch.className = 'dr-nav-btn';
+      btnSwitch.style.cssText = 'font-size: 10px; padding: 3px 8px; color: var(--cp-cyan);';
+      btnSwitch.textContent = 'Switch';
+      btnSwitch.onclick = () => {
+        const content = makeElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } });
+        const profilesList = (typeof CommunityOracle !== 'undefined' && typeof CommunityOracle.getAllProfiles === 'function')
+          ? CommunityOracle.getAllProfiles()
+          : [{ name: 'Rob Brown', tag: 1001, reputation: 0.98 }, { name: 'Sarah', tag: 1002, reputation: 0.88 }];
+
+        profilesList.forEach(p => {
+          content.appendChild(makeElement('button', {
+            className: 'dr-nav-btn',
+            style: { padding: '6px 8px', textAlign: 'left', display: 'flex', flexDirection: 'column' },
+            onclick: () => {
+              identityBox.querySelector('strong').textContent = `🌐 ${p.name} #${p.tag}`;
+              identityBox.querySelector('span').textContent = `${Math.round((p.reputation || 0.5) * 100)}% Rep Weight`;
+              dlg.close();
             }
+          }, [
+            makeElement('strong', { style: { color: 'var(--cp-cyan)', fontSize: '11px' } }, `${p.name} #${p.tag}`),
+            makeElement('span', { style: { color: 'var(--cp-emerald)', fontSize: '9px', fontFamily: 'monospace' } }, `${Math.round((p.reputation || 0.5) * 100)}% Rep`)
+          ]));
+        });
 
-            const identityBox = document.createElement('div');
-            identityBox.style.cssText = 'background: rgba(0, 242, 254, 0.08); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 8px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-family: monospace;';
+        const dlg = UITools.makeDialog({
+          title: 'Switch Community Identity',
+          contentElement: content,
+          width: '380px'
+        });
+      };
 
-            const idText = activeProfile ? `${activeProfile.name} #${activeProfile.tag}` : 'Rob Brown #1001';
-            const idRep = activeProfile ? Math.round((activeProfile.reputation || 0.98) * 100) : 98;
+      identityBox.appendChild(btnSwitch);
+      container.appendChild(identityBox);
 
-            identityBox.innerHTML = `
-              <div>
-                <strong style="color: #00f2fe; display: block;">🌐 ${idText}</strong>
-                <span style="color: #10b981; font-size: 10px;">${idRep}% Rep Weight</span>
-              </div>
-            `;
+      const searchInput = document.createElement('input');
+      searchInput.className = 'cp-sidebar-search';
+      searchInput.placeholder = '🔍 Filter chapters, labs, or topics...';
+      searchInput.oninput = (e) => {
+        const q = e.target.value.toLowerCase().trim();
+        container.querySelectorAll('.cp-chapter-card').forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = (!q || text.includes(q)) ? 'block' : 'none';
+        });
+      };
+      container.appendChild(searchInput);
 
-            const btnSwitch = document.createElement('button');
-            btnSwitch.className = 'dr-nav-btn';
-            btnSwitch.style.cssText = 'font-size: 10px; padding: 3px 8px; color: #00f2fe;';
-            btnSwitch.textContent = 'Switch';
-            btnSwitch.onclick = () => {
-              const content = makeElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' } });
-              const profilesList = (typeof CommunityOracle !== 'undefined' && typeof CommunityOracle.getAllProfiles === 'function')
-                ? CommunityOracle.getAllProfiles()
-                : [{ name: 'Rob Brown', tag: 1001, reputation: 0.98 }, { name: 'Sarah', tag: 1002, reputation: 0.88 }];
+      const chaptersWrapper = document.createElement('div');
+      chaptersWrapper.style.cssText = 'display: flex; flex-direction: column; gap: 8px;';
 
-              profilesList.forEach(p => {
-                content.appendChild(makeElement('button', {
-                  className: 'dr-nav-btn',
-                  style: { padding: '6px 8px', textAlign: 'left', display: 'flex', flexDirection: 'column' },
-                  onclick: () => {
-                    identityBox.querySelector('strong').textContent = `🌐 ${p.name} #${p.tag}`;
-                    identityBox.querySelector('span').textContent = `${Math.round((p.reputation || 0.5) * 100)}% Rep Weight`;
-                    dlg.close();
-                  }
-                }, [
-                  makeElement('strong', { style: { color: '#00f2fe', fontSize: '11px' } }, `${p.name} #${p.tag}`),
-                  makeElement('span', { style: { color: '#10b981', fontSize: '9px', fontFamily: 'monospace' } }, `${Math.round((p.reputation || 0.5) * 100)}% Rep`)
-                ]));
-              });
+      const localMap = (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getLocalMap === 'function')
+        ? CadPlanItemNotes.getLocalMap()
+        : {};
 
-              const dlg = UITools.makeDialog({
-                title: 'Switch Community Identity',
-                contentElement: content,
-                width: '380px'
-              });
-            };
+      const mainPages = pages.filter(p => !p.isSidePage);
+      const sidePages = pages.filter(p => p.isSidePage);
 
-            identityBox.appendChild(btnSwitch);
-            container.appendChild(identityBox);
+      mainPages.forEach((page) => {
+        const doc = page.docClass ? page.docClass() : null;
+        const manifest = doc?.manifest ? doc.manifest() : [];
+        const isCur = page.id === this.activePageId;
 
-            const searchInput = document.createElement('input');
-            searchInput.className = 'cp-sidebar-search';
-            searchInput.placeholder = '🔍 Filter chapters, labs, or topics...';
-            searchInput.oninput = (e) => {
-              const q = e.target.value.toLowerCase().trim();
-              container.querySelectorAll('.cp-chapter-card').forEach(card => {
-                const text = card.textContent.toLowerCase();
-                card.style.display = (!q || text.includes(q)) ? 'block' : 'none';
-              });
-            };
-            container.appendChild(searchInput);
+        let chapterNotesCount = 0;
+        Object.keys(localMap).forEach(k => {
+          if (k.startsWith(`CadPlan:${page.id}:`)) {
+            chapterNotesCount += (localMap[k] || []).filter(n => n.status !== 'resolved').length;
+          }
+        });
 
-            const chaptersWrapper = document.createElement('div');
-            chaptersWrapper.style.cssText = 'display: flex; flex-direction: column; gap: 8px;';
+        const hasLab = manifest.some(sec => (sec.blocks || []).some(b => b.type === 'component'));
 
-            const localMap = (typeof CadPlanItemNotes !== 'undefined' && typeof CadPlanItemNotes.getLocalMap === 'function')
-              ? CadPlanItemNotes.getLocalMap()
-              : {};
+        const card = document.createElement('div');
+        card.className = `cp-chapter-card ${isCur ? 'active' : ''}`;
+        card.dataset.pageId = page.id;
 
-            const mainPages = pages.filter(p => !p.isSidePage);
-            const sidePages = pages.filter(p => p.isSidePage);
+        const headerRow = document.createElement('div');
+        headerRow.className = 'cp-chapter-header-row';
 
-            mainPages.forEach((page) => {
-              const doc = page.docClass ? page.docClass() : null;
-              const manifest = doc?.manifest ? doc.manifest() : [];
-              const isCur = page.id === this.activePageId;
+        const leftGroup = document.createElement('div');
+        leftGroup.style.cssText = 'display: flex; align-items: flex-start; gap: 8px; flex: 1; min-width: 0;';
 
-              let chapterNotesCount = 0;
-              Object.keys(localMap).forEach(k => {
-                if (k.startsWith(`CadPlan:${page.id}:`)) {
-                  chapterNotesCount += (localMap[k] || []).filter(n => n.status !== 'resolved').length;
-                }
-              });
+        const chevron = document.createElement('span');
+        chevron.className = 'cp-chapter-chevron';
+        chevron.style.cssText = 'font-size: 9px; color: var(--cp-text-muted); width: 10px; flex-shrink: 0; margin-top: 2px;';
+        chevron.textContent = isCur ? '▼' : '▶';
 
-              const hasLab = manifest.some(sec => (sec.blocks || []).some(b => b.type === 'component'));
+        const titleParts = page.title.split('.');
+        const chapterNum = titleParts[0].trim();
+        const chapterName = titleParts.slice(1).join('.').trim() || page.title;
 
-              const card = document.createElement('div');
-              card.className = `cp-chapter-card ${isCur ? 'active' : ''}`;
-              card.dataset.pageId = page.id;
+        const numBadge = document.createElement('span');
+        numBadge.className = 'cp-chapter-num-badge';
+        numBadge.textContent = chapterNum;
 
-              const headerRow = document.createElement('div');
-              headerRow.className = 'cp-chapter-header-row';
+        const titleText = document.createElement('span');
+        titleText.className = 'cp-chapter-title-text';
+        titleText.textContent = chapterName;
 
-              const leftGroup = document.createElement('div');
-              leftGroup.style.cssText = 'display: flex; align-items: flex-start; gap: 8px; flex: 1; min-width: 0;';
+        leftGroup.appendChild(chevron);
+        leftGroup.appendChild(numBadge);
+        leftGroup.appendChild(titleText);
+        headerRow.appendChild(leftGroup);
 
-              const chevron = document.createElement('span');
-              chevron.className = 'cp-chapter-chevron';
-              chevron.style.cssText = 'font-size: 9px; color: #64748b; width: 10px; flex-shrink: 0; margin-top: 2px;';
-              chevron.textContent = isCur ? '▼' : '▶';
+        const badgesGroup = document.createElement('div');
+        badgesGroup.style.cssText = 'display: flex; gap: 4px; align-items: center; flex-shrink: 0; margin-top: 1px;';
 
-              const titleParts = page.title.split('.');
-              const chapterNum = titleParts[0].trim();
-              const chapterName = titleParts.slice(1).join('.').trim() || page.title;
-
-              const numBadge = document.createElement('span');
-              numBadge.className = 'cp-chapter-num-badge';
-              numBadge.textContent = chapterNum;
-
-              const titleText = document.createElement('span');
-              titleText.className = 'cp-chapter-title-text';
-              titleText.textContent = chapterName;
-
-              leftGroup.appendChild(chevron);
-              leftGroup.appendChild(numBadge);
-              leftGroup.appendChild(titleText);
-              headerRow.appendChild(leftGroup);
-
-              const badgesGroup = document.createElement('div');
-              badgesGroup.style.cssText = 'display: flex; gap: 4px; align-items: center; flex-shrink: 0; margin-top: 1px;';
-
-              if (hasLab) {
-                const labBadge = document.createElement('span');
-                labBadge.style.cssText = 'background: rgba(245, 158, 11, 0.18); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); font-size: 8.5px; padding: 1px 5px; border-radius: 4px; font-weight: 800; font-family: var(--cp-font-mono);';
-                labBadge.textContent = '⚡ Lab';
-                badgesGroup.appendChild(labBadge);
-              }
-
-              if (chapterNotesCount > 0) {
-                const noteBadge = document.createElement('span');
-                noteBadge.style.cssText = 'background: rgba(0, 242, 254, 0.2); color: #00f2fe; border: 1px solid #00f2fe88; font-size: 9px; padding: 1px 6px; border-radius: 10px; font-weight: 800; font-family: monospace;';
-                noteBadge.textContent = `${chapterNotesCount} 📝`;
-                badgesGroup.appendChild(noteBadge);
-              }
-
-              headerRow.appendChild(badgesGroup);
-              card.appendChild(headerRow);
-
-              const sectionsList = document.createElement('div');
-              sectionsList.className = 'cp-chapter-sections-list';
-              sectionsList.style.display = isCur ? 'flex' : 'none';
-
-              manifest.forEach((sec) => {
-                const secItem = document.createElement('div');
-                secItem.className = 'cp-section-item';
-                secItem.textContent = `• ${sec.title}`;
-                secItem.title = sec.title;
-                secItem.dataset.sectionTitle = sec.title;
-
-                secItem.onclick = (e) => {
-                  e.stopPropagation();
-                  const firstBlockId = sec.blocks?.[0]?.id || (sec.section ? `sec-${sec.section}` : null);
-                  this.selectChapter(page.id, firstBlockId);
-                };
-
-                sectionsList.appendChild(secItem);
-              });
-
-              card.appendChild(sectionsList);
-
-              headerRow.onclick = () => {
-                this.selectChapter(page.id, null);
-              };
-
-              chaptersWrapper.appendChild(card);
-            });
-            container.appendChild(chaptersWrapper);
-
-            if (sidePages.length > 0) {
-              const sideWrap = document.createElement('div');
-              sideWrap.style.cssText = 'margin-top: 6px; padding-top: 8px; border-top: 1px dashed #1e293b; display: flex; flex-direction: column; gap: 6px;';
-              const sideHdr = document.createElement('div');
-              sideHdr.style.cssText = 'font-size: 9.5px; font-family: var(--cp-font-mono); color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; padding: 0 4px;';
-              sideHdr.textContent = '📎 Side Pages & Records';
-              sideWrap.appendChild(sideHdr);
-
-              sidePages.forEach((sp) => {
-                const isCur = sp.id === this.activePageId;
-                const spCard = document.createElement('div');
-                spCard.className = `cp-chapter-card ${isCur ? 'active' : ''}`;
-                spCard.dataset.pageId = sp.id;
-                spCard.style.cssText = 'padding: 7px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px;';
-                spCard.innerHTML = `<span style="color:#cbd5e1;font-weight:600;">📎 ${sp.title.replace(/^Side Record:\s*/i, '')}</span><span style="color:#64748b;font-size:9.5px;font-family:monospace;">#${sp.id}</span>`;
-                spCard.onclick = () => this.selectChapter(sp.id, null);
-                sideWrap.appendChild(spCard);
-              });
-              container.appendChild(sideWrap);
-            }
-
-            if (!this._scrollSpyBound) {
-              this._scrollSpyBound = true;
-              window.addEventListener('cadplan-section-visible', (e) => {
-                const { pageId, sectionTitle } = e.detail || {};
-                if (pageId === this.activePageId && this.sidePanel) {
-                  this.sidePanel.contentContainer.querySelectorAll('.cp-section-item').forEach(item => {
-                    const match = item.dataset.sectionTitle === sectionTitle;
-                    item.classList.toggle('active-subchapter', match);
-                  });
-                }
-              });
-            }
-
-            const settingsDet = document.createElement('details');
-            settingsDet.open = true;
-            settingsDet.style.cssText = 'margin-top: 10px; border: 1px solid #1e293b; background: #080c16; border-radius: 8px; overflow: hidden;';
-
-            const settingsSummary = document.createElement('summary');
-            settingsSummary.style.cssText = 'padding: 8px 12px; font-family: var(--cp-font-mono); font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; cursor: pointer; user-select: none; background: #0f172a;';
-            settingsSummary.textContent = '⚙️ Settings & Tools';
-            settingsDet.appendChild(settingsSummary);
-
-            const settingsBody = document.createElement('div');
-            settingsBody.style.cssText = 'padding: 10px; display: flex; flex-direction: column; gap: 8px; font-family: var(--cp-font-sans); font-size: 11px;';
-
-            const toolsGrid = document.createElement('div');
-            toolsGrid.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr; gap: 6px;';
-
-            const makeToolBtn = (label, icon, color, onClick) => {
-              const b = document.createElement('button');
-              b.className = 'dr-nav-btn';
-              b.style.cssText = `padding: 6px 8px; font-size: 10px; justify-content: center; color: ${color}; border-color: ${color}44; border-radius: 6px; font-family: monospace; font-weight: bold;`;
-              b.innerHTML = `<span>${icon}</span> <span>${label}</span>`;
-              b.onclick = onClick;
-              return b;
-            };
-
-            toolsGrid.appendChild(makeToolBtn('Living Spec', '⚡', '#00f2fe', () => {
-              if (typeof CadPlanItemNotes !== 'undefined') {
-                CadPlanItemNotes.openPromptBuilderDialog(this.reader);
-              }
-            }));
-
-            toolsGrid.appendChild(makeToolBtn('Bundler', '📋', '#38bdf8', () => {
-              if (typeof CadPromptBundlerDialog !== 'undefined') {
-                CadPromptBundlerDialog.open();
-              }
-            }));
-
-            toolsGrid.appendChild(makeToolBtn('Voice Notes', '🎙️', '#10b981', () => {
-              if (typeof CadPlanNotesManager !== 'undefined') {
-                CadPlanNotesManager.openDialog();
-              }
-            }));
-
-            toolsGrid.appendChild(makeToolBtn('Touch Pair', '📱', '#c084fc', () => {
-              if (typeof CadTouchPairingDialog !== 'undefined') {
-                CadTouchPairingDialog.open();
-              }
-            }));
-
-            settingsBody.appendChild(toolsGrid);
-            settingsDet.appendChild(settingsBody);
-            container.appendChild(settingsDet);
+        if (hasLab) {
+          const labBadge = document.createElement('span');
+          labBadge.style.cssText = 'background: var(--dr-amber-soft, rgba(180,83,9,0.12)); color: var(--cp-amber); border: 1px solid var(--dr-amber-border, rgba(180,83,9,0.35)); font-size: 8.5px; padding: 1px 5px; border-radius: 4px; font-weight: 800; font-family: var(--cp-font-mono);';
+          labBadge.textContent = '⚡ Lab';
+          badgesGroup.appendChild(labBadge);
         }
+
+        if (chapterNotesCount > 0) {
+          const noteBadge = document.createElement('span');
+          noteBadge.style.cssText = 'background: var(--cp-cyan-soft); color: var(--cp-cyan); border: 1px solid var(--cp-border-active); font-size: 9px; padding: 1px 6px; border-radius: 10px; font-weight: 800; font-family: monospace;';
+          noteBadge.textContent = `${chapterNotesCount} 📝`;
+          badgesGroup.appendChild(noteBadge);
+        }
+
+        headerRow.appendChild(badgesGroup);
+        card.appendChild(headerRow);
+
+        const sectionsList = document.createElement('div');
+        sectionsList.className = 'cp-chapter-sections-list';
+        sectionsList.style.display = isCur ? 'flex' : 'none';
+
+        manifest.forEach((sec) => {
+          const secItem = document.createElement('div');
+          secItem.className = 'cp-section-item';
+          secItem.textContent = `• ${sec.title}`;
+          secItem.title = sec.title;
+          secItem.dataset.sectionTitle = sec.title;
+
+          secItem.onclick = (e) => {
+            e.stopPropagation();
+            const firstBlockId = sec.blocks?.[0]?.id || (sec.section ? `sec-${sec.section}` : null);
+            this.selectChapter(page.id, firstBlockId);
+          };
+
+          sectionsList.appendChild(secItem);
+        });
+
+        card.appendChild(sectionsList);
+
+        headerRow.onclick = () => {
+          this.selectChapter(page.id, null);
+        };
+
+        chaptersWrapper.appendChild(card);
+      });
+      container.appendChild(chaptersWrapper);
+
+      if (sidePages.length > 0) {
+        const sideWrap = document.createElement('div');
+        sideWrap.style.cssText = 'margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--cp-border-subtle); display: flex; flex-direction: column; gap: 6px;';
+        const sideHdr = document.createElement('div');
+        sideHdr.style.cssText = 'font-size: 9.5px; font-family: var(--cp-font-mono); color: var(--cp-text-muted); text-transform: uppercase; letter-spacing: 0.08em; padding: 0 4px;';
+        sideHdr.textContent = '📎 Side Pages & Records';
+        sideWrap.appendChild(sideHdr);
+
+        sidePages.forEach((sp) => {
+          const isCur = sp.id === this.activePageId;
+          const spCard = document.createElement('div');
+          spCard.className = `cp-chapter-card ${isCur ? 'active' : ''}`;
+          spCard.dataset.pageId = sp.id;
+          spCard.style.cssText = 'padding: 7px 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px;';
+          spCard.innerHTML = `<span style="color:var(--cp-text-primary);font-weight:600;">📎 ${sp.title.replace(/^Side Record:\s*/i, '')}</span><span style="color:var(--cp-text-muted);font-size:9.5px;font-family:monospace;">#${sp.id}</span>`;
+          spCard.onclick = () => this.selectChapter(sp.id, null);
+          sideWrap.appendChild(spCard);
+        });
+        container.appendChild(sideWrap);
+      }
+
+      if (!this._scrollSpyBound) {
+        this._scrollSpyBound = true;
+        window.addEventListener('cadplan-section-visible', (e) => {
+          const { pageId, sectionTitle } = e.detail || {};
+          if (pageId === this.activePageId && this.sidePanel) {
+            this.sidePanel.contentContainer.querySelectorAll('.cp-section-item').forEach(item => {
+              const match = item.dataset.sectionTitle === sectionTitle;
+              item.classList.toggle('active-subchapter', match);
+            });
+          }
+        });
+      }
+
+      const settingsDet = document.createElement('details');
+      settingsDet.open = true;
+      settingsDet.style.cssText = 'margin-top: 10px; border: 1px solid var(--cp-border-subtle); background: var(--cp-bg-card); border-radius: 8px; overflow: hidden;';
+
+      const settingsSummary = document.createElement('summary');
+      settingsSummary.style.cssText = 'padding: 8px 12px; font-family: var(--cp-font-mono); font-size: 10px; font-weight: 800; color: var(--cp-text-secondary); text-transform: uppercase; cursor: pointer; user-select: none; background: var(--cp-bg-section-list);';
+      settingsSummary.textContent = '⚙️ Settings & Tools';
+      settingsDet.appendChild(settingsSummary);
+
+      const settingsBody = document.createElement('div');
+      settingsBody.style.cssText = 'padding: 10px; display: flex; flex-direction: column; gap: 8px; font-family: var(--cp-font-sans); font-size: 11px;';
+
+      const toolsGrid = document.createElement('div');
+      toolsGrid.style.cssText = 'display: grid; grid-template-columns: 1fr 1fr; gap: 6px;';
+
+      const makeToolBtn = (label, icon, colorVar, onClick) => {
+        const b = document.createElement('button');
+        b.className = 'dr-nav-btn';
+        b.style.cssText = `padding: 6px 8px; font-size: 10px; justify-content: center; color: ${colorVar}; border-color: var(--cp-border-subtle); border-radius: 6px; font-family: monospace; font-weight: bold;`;
+        b.innerHTML = `<span>${icon}</span> <span>${label}</span>`;
+        b.onclick = onClick;
+        return b;
+      };
+
+      toolsGrid.appendChild(makeToolBtn('Living Spec', '⚡', 'var(--cp-cyan)', () => {
+        if (typeof CadPlanItemNotes !== 'undefined') {
+          CadPlanItemNotes.openPromptBuilderDialog(this.reader);
+        }
+      }));
+
+      toolsGrid.appendChild(makeToolBtn('Bundler', '📋', 'var(--cp-sky)', () => {
+        if (typeof CadPromptBundlerDialog !== 'undefined') {
+          CadPromptBundlerDialog.open();
+        }
+      }));
+
+      toolsGrid.appendChild(makeToolBtn('Voice Notes', '🎙️', 'var(--cp-emerald)', () => {
+        if (typeof CadPlanNotesManager !== 'undefined') {
+          CadPlanNotesManager.openDialog();
+        }
+      }));
+
+      toolsGrid.appendChild(makeToolBtn('Touch Pair', '📱', 'var(--cp-amethyst)', () => {
+        if (typeof CadTouchPairingDialog !== 'undefined') {
+          CadTouchPairingDialog.open();
+        }
+      }));
+
+      settingsBody.appendChild(toolsGrid);
+      settingsDet.appendChild(settingsBody);
+      container.appendChild(settingsDet);
+    }
   selectChapter(pageId, targetBlockId = null) {
       const isPageChange = (this.activePageId !== pageId);
       this.activePageId = pageId;
