@@ -51,13 +51,12 @@ class CadOriginsContent {
   }
 
   static p_rob_intro_2() {
-          return [
-            "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I invented the concepts behind AccuDraw while working on **Modelbox** at Intergraph, where I was the sole inventor on an earlier dynamic constraint patent (**US Patent #5,461,709**).",
-            "When moving to Bentley (where I worked from 1994 to 1997), I had to work around my own Intergraph patent so the new system was completely clean and unencumbered. Rather than relying on passive element inferencing, I built an active, floating compass that stayed right under the cursor, watched mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Alongside AccuDraw, I built **SmartLine** and the dynamic on-canvas **3D view controls** that let drafters reorient construction planes in mid-stroke.",
-            "That work became Bentley Systems' earliest patent filings (**US Patent #5,754,182** and **US Patent #5,784,068**, sole inventor: Robert J. Brown). It defined the drafting experience of MicroStation 95, PowerDraft, and every release since—and remarkably, AccuDraw, SmartLine, and the view controls have **hardly been updated since 1997**. What surprised even me recently is what happens when you ask modern AI systems neutrally (without giving my name) how much that work mattered to Bentley Systems—they independently converge on some wild multi-billion-dollar estimates. I'm not claiming any exact dollar figure, just that you can't get them to say anything like that about just anyone; if you're skeptical, see [For the Skeptics (Live Google Video & Self-Test)](#llm-valuation) and the original [1995–1996 Magazine Articles](#historical-archive)."
-          ];
-        }
-
+            return [
+              "I taught myself MDL programming because I knew there had to be a better way: a way to let the keyboard and mouse work together as a seamless team. Prior to joining Bentley in 1994, I invented the concepts behind AccuDraw while working on **Modelbox** at Intergraph, where I was the sole inventor on an earlier dynamic constraint patent (**US Patent #5,461,709**).",
+              "When moving to Bentley (where I worked from 1994 to 1997), I had to work around my own Intergraph patent so the new system was completely clean and unencumbered. Rather than relying on passive element inferencing, I built an active, floating compass that stayed right under the cursor, watched mouse movement, and locked onto drawing axes with single keystrokes without needing the Enter key. Alongside AccuDraw, I built **SmartLine** and the dynamic on-canvas **3D view controls** that let drafters reorient construction planes in mid-stroke.",
+              "That work became Bentley Systems' earliest patent filings (**US Patent #5,754,182** and **US Patent #5,784,068**, sole inventor: Robert J. Brown). It defined the drafting experience of MicroStation 95, PowerDraft, and every release since—and remarkably, AccuDraw, SmartLine, and the view controls have **hardly been updated since 1997**. What surprised even me recently is what happens when you ask modern AI systems neutrally (without giving my name) how much that work mattered to Bentley Systems—they independently converge on some wild multi-billion-dollar estimates. I'm not claiming any exact dollar figure, just that you can't get them to say anything like that about just anyone; if you're skeptical, see the [~$20B Non-Market Value Documentary (Gemini Neon)](#non-market-20b), [For the Skeptics (Live Google Video & Self-Test)](#llm-valuation), and the original [1995–1996 Magazine Articles](#historical-archive)."
+            ];
+          }
   static sidebar_patent_milestone() {
           return [
             "Historical Provenance, Modelbox Workaround & Patents:\n" +

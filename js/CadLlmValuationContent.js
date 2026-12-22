@@ -55,10 +55,10 @@ class CadLlmValuationContent {
         }
 
   static p_val_backlink() {
-      return [
-        "Back to [Chapter 1: My Story & The Playbook](#origins), view the [Original December 18, 2026 Snapshot of This Page](#llm-valuation-dec18), or jump to the [1995–1996 Magazine Articles & CAD Lore](#historical-archive)."
-      ];
-    }
+        return [
+          "Open the interactive [~$20B Non-Market Value Documentary (Gemini Neon)](#non-market-20b), return to [Chapter 1: My Story & The Playbook](#origins), view the [Original December 18, 2026 Snapshot of This Page](#llm-valuation-dec18), or jump to the [1995–1996 Magazine Articles & CAD Lore](#historical-archive)."
+        ];
+      }
 }
 
 globalThis.CadLlmValuationContent = CadLlmValuationContent;

@@ -1,7 +1,7 @@
 {
   "name": "CadPlan",
-  "version": "1.9.39",
-  "description": "CAD Architecture, AccuDraw Provenance, 1995–1996 Magazine Archive, Grand Tour Director, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
+  "version": "1.9.40",
+  "description": "CAD Architecture, AccuDraw Provenance, 1995–1996 Magazine Archive, $20B Non-Market Value Documentary (Gemini Neon), Grand Tour Director, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
   "type": "luno-web-app",
   "mainClass": "CadPlan",
   "entrypoint": {
@@ -60,6 +60,9 @@
     "js/CadLlmValuationCaseBrief.js",
     "js/CadLlmValuationHistoryPage.js",
     "js/CadLlmValuationContent.js",
+    "js/CadNonMarket20BData.js",
+    "js/CadNonMarket20BPage.js",
+    "js/CadNonMarket20BContent.js",
     "js/AccuDrawPhilosophyContent.js",
     "js/AccuCadAuditContent.js",
     "js/KeyCommandEngineContent.js",
@@ -118,6 +121,9 @@
     "skeptics-and-story": [
       "CadPlan/luno.json",
       "CadPlan/CadPlan.js",
+      "CadPlan/js/CadNonMarket20BData.js",
+      "CadPlan/js/CadNonMarket20BPage.js",
+      "CadPlan/js/CadNonMarket20BContent.js",
       "CadPlan/js/CadLlmValuationContent.js",
       "CadPlan/js/CadLlmValuationData.js",
       "CadPlan/js/CadLlmValuationShowcase.js",
@@ -164,6 +170,9 @@
       "CadPlan/js/CadOriginsContent.js",
       "CadPlan/js/CadAccuDrawArchiveComponent.js",
       "CadPlan/js/CadAccuDrawArchiveContent.js",
+      "CadPlan/js/CadNonMarket20BData.js",
+      "CadPlan/js/CadNonMarket20BPage.js",
+      "CadPlan/js/CadNonMarket20BContent.js",
       "CadPlan/js/CadLlmValuationData.js",
       "CadPlan/js/CadLlmValuationShowcase.js",
       "CadPlan/js/CadLlmValuationCaseBrief.js",
@@ -186,8 +195,8 @@
     ]
   },
   "visibilitySetDescriptions": {
-    "skeptics-and-story": "Lean bundle: For the Skeptics + Case Brief + Dec 18 Archive + My Story & The Playbook + 1995-1996 Magazine Archive + router",
-    "docs-chapters": "All 16 CadPlan prose chapters + 1995-1996 Historical Archive + For the Skeptics + Dec 18 Archive + router",
+    "skeptics-and-story": "Lean bundle: For the Skeptics + $20B Non-Market Value Documentary + Case Brief + Dec 18 Archive + My Story & The Playbook + 1995-1996 Magazine Archive + router",
+    "docs-chapters": "All 16 CadPlan prose chapters + 1995-1996 Historical Archive + $20B Non-Market Value Documentary + For the Skeptics + Dec 18 Archive + router",
     "3d-embeds": "Modular Lego 3D embed components + Grand Tour Director",
     "lean-architecture": "Core CadPlan architecture, Meta, iTwin parity, Manipulator & Lego/Unified integration plan",
     "cadcraft-bridge": "Rust/Wasm CADCraft integration spec & iTwin SmartLine parity"
