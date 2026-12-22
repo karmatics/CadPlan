@@ -5,11 +5,11 @@ class CadVisionHeroGraphic {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column'
         }
@@ -20,8 +20,8 @@ class CadVisionHeroGraphic {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -31,8 +31,8 @@ class CadVisionHeroGraphic {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🚀'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'The Expandable Dual-Mode CAD Engine: Workflow Morph Simulator'),
-          makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, '3x-4x Velocity')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'The Expandable Dual-Mode CAD Engine: Workflow Morph Simulator'),
+          makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, '3x-4x Velocity')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
           btnCad = makeElement('button', {
@@ -41,7 +41,7 @@ class CadVisionHeroGraphic {
           }, '1980s AutoCAD Mode'),
           btnAccu = makeElement('button', {
             className: 'dr-tab-btn active', id: 'btn-mode-accudraw',
-            style: { color: '#00f2fe' },
+            style: { color: 'var(--dr-accent)' },
             onclick: () => setMode('accudraw')
           }, '⚡ AccuDraw 3D Mode')
         ])
@@ -50,13 +50,13 @@ class CadVisionHeroGraphic {
       wrap.appendChild(header);
 
       const stage = makeElement('div', {
-        style: { padding: '16px', background: '#090d16', display: 'flex', flexDirection: 'column', gap: '12px' }
+        style: { padding: '16px', background: 'var(--dr-surface)', display: 'flex', flexDirection: 'column', gap: '12px' }
       });
 
       const svgW = 740, svgH = 200;
       const svg = makeElement('svg:svg', {
         viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '200px',
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '10px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '10px' }
       });
 
       const drawGroup = makeElement('svg:g');
@@ -65,8 +65,8 @@ class CadVisionHeroGraphic {
 
       const descCard = makeElement('div', {
         style: {
-          background: '#0a0e1a', border: '1px solid #1e293b', borderRadius: '8px',
-          padding: '12px 14px', fontSize: '11.5px', color: '#cbd5e1', lineHeight: '1.55'
+          background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px',
+          padding: '12px 14px', fontSize: '11.5px', color: 'var(--dr-text)', lineHeight: '1.55'
         }
       });
       stage.appendChild(descCard);
@@ -127,7 +127,7 @@ class CadVisionHeroGraphic {
 
           descCard.style.borderColor = '#00f2fe';
           descCard.innerHTML = `
-            <strong style="color:#00f2fe;display:block;margin-bottom:4px;">AccuDraw Smart Mode: The Inventor's Gift Unlocked</strong>
+            <strong style="color:var(--dr-accent);display:block;margin-bottom:4px;">AccuDraw Smart Mode: The Inventor's Gift Unlocked</strong>
             The prompt disappears. The cursor carries the floating coordinate frame directly into 3D model space. Draftspersons navigate planes and lock dimensions with reflex muscle memory, outputting exact AutoCAD DXF polylines with circular bulges that open losslessly in any standard CAD suite.
           `;
         }

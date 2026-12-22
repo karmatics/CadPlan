@@ -12,11 +12,11 @@ class CadAudienceMigrationGraphic {
 
     const wrap = makeElement('div', {
       style: {
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -25,8 +25,8 @@ class CadAudienceMigrationGraphic {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -36,21 +36,21 @@ class CadAudienceMigrationGraphic {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '⚡'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Market Strategy: The Audience Capture & Vibe-Coding Flywheel'),
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Market Strategy: The Audience Capture & Vibe-Coding Flywheel'),
         makeElement('span', { style: { fontSize: '10px', background: '#e11d48', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Strategic Leverage')
       ]),
-      makeElement('span', { style: { fontSize: '11px', color: '#10b981', fontFamily: 'monospace' } }, 'Open-Source Gift from the Inventor')
+      makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'Open-Source Gift from the Inventor')
     ]);
     wrap.appendChild(header);
 
     const stage = makeElement('div', {
-      style: { padding: '16px', background: '#090d16', display: 'flex', flexDirection: 'column', gap: '12px' }
+      style: { padding: '16px', background: 'var(--dr-surface)', display: 'flex', flexDirection: 'column', gap: '12px' }
     });
 
     const svgW = 740, svgH = 210;
     const svg = makeElement('svg:svg', {
       viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '210px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '10px' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '10px' }
     });
 
     // Step 1: Legacy Squeeze
@@ -110,13 +110,13 @@ class CadAudienceMigrationGraphic {
 
     const desc = makeElement('div', {
       style: {
-        background: '#0a0e1a', border: '1px solid #1e293b', borderRadius: '8px',
-        padding: '12px 14px', fontSize: '11.5px', color: '#cbd5e1', lineHeight: '1.55'
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px',
+        padding: '12px 14px', fontSize: '11.5px', color: 'var(--dr-text)', lineHeight: '1.55'
       }
     }, [
-      makeElement('strong', { style: { color: '#38bdf8', display: 'block', marginBottom: '4px' } }, 'Rob Brown: Capturing the Migration Wave with Vibe Coding Velocity'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '4px' } }, 'Rob Brown: Capturing the Migration Wave with Vibe Coding Velocity'),
       'Legacy CAD vendors live in constant fear of losing their customer base. Users are already eager to leave expensive recurring subscriptions. We give them an effortless landing pad by matching the AutoCAD baseline, and then gift them AccuDraw spatial superpowers as an open-source offering from the original inventor. Sure, a vibe-coded version might initially miss an obscure legacy edge case, but it gains an overwhelming amount of speed, openness, and modern capability because ',
-      makeElement('strong', { style: { color: '#a855f7' } }, 'vibe coding guided by a hyper-detailed specification like CadPlan actually works'),
+      makeElement('strong', { style: { color: 'var(--dr-purple)' } }, 'vibe coding guided by a hyper-detailed specification like CadPlan actually works'),
       '.'
     ]);
     stage.appendChild(desc);

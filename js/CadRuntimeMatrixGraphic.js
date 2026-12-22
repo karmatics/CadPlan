@@ -8,11 +8,11 @@ class CadRuntimeMatrixGraphic {
 
     const wrap = makeElement('div', {
       style: {
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -21,8 +21,8 @@ class CadRuntimeMatrixGraphic {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -32,15 +32,15 @@ class CadRuntimeMatrixGraphic {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '⚙️'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Execution Environment Matrix & Pipeline Decoupling'),
-        makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Pure Math vs. Renderers')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Execution Environment Matrix & Pipeline Decoupling'),
+        makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Pure Math vs. Renderers')
       ]),
-      makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Click any tier to inspect data flow & memory boundaries')
+      makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Click any tier to inspect data flow & memory boundaries')
     ]);
     wrap.appendChild(header);
 
     const body = makeElement('div', {
-      style: { padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', background: '#090d16' }
+      style: { padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', background: 'var(--dr-surface)' }
     });
 
     const tiers = [
@@ -48,7 +48,7 @@ class CadRuntimeMatrixGraphic {
         id: 'tier_js_webgl',
         name: 'Tier 1: Browser JavaScript & Three.js WebGL',
         badge: 'Zero-Install Web',
-        color: '#38bdf8',
+        color: 'var(--dr-accent)',
         role: 'Instant user onboarding, WebRTC mobile pairing, and realistic physical materials.',
         memory: 'Garbage-collected V8 heap, Float64Array vectors, Line2 screen-space miter buffers.',
         tradeoffs: 'High visual agility, fast iteration, direct DOM accessibility; dependent on browser runtime.'
@@ -57,7 +57,7 @@ class CadRuntimeMatrixGraphic {
         id: 'tier_rust_wasm',
         name: 'Tier 2: Pure Rust (no_std) compiled to WebAssembly',
         badge: 'compassdraw-core (Wasm)',
-        color: '#10b981',
+        color: 'var(--dr-emerald)',
         role: 'Deterministic constraint solving, Levenberg-Marquardt LM optimization, zero garbage collection.',
         memory: 'Linear Wasm memory heap, contiguous [f64; 3] arrays, zero-copy pointer transfers.',
         tradeoffs: 'Identical mathematical behavior across browser and native targets; requires boundary bindings.'
@@ -66,7 +66,7 @@ class CadRuntimeMatrixGraphic {
         id: 'tier_native_wgpu',
         name: 'Tier 3: Native Desktop Rust & wgpu (CADCraft)',
         badge: 'Native Binaries (macOS/Win/Linux)',
-        color: '#f59e0b',
+        color: 'var(--dr-amber)',
         role: 'Direct GPU pipeline, WGSL shader triangle strip tessellation, native DWG/DXF streaming.',
         memory: 'Rust memory safety, generational EntityStore handles, copy-on-write snapshot stacks.',
         tradeoffs: 'Raw desktop speed, tiny standalone executables; complex custom shaders for PBR materials.'
@@ -75,7 +75,7 @@ class CadRuntimeMatrixGraphic {
         id: 'tier_headless_agent',
         name: 'Tier 4: Headless AST Kernel & MCP Agent Endpoints',
         badge: 'Model Context Protocol (JSON-RPC)',
-        color: '#a855f7',
+        color: 'var(--dr-purple)',
         role: 'Autonomous AI drafting, surgical class method patching, and automated regression testing.',
         memory: 'Acorn JavaScript ASTs, JSON-RPC stdio transports, zero WebGL/DOM rendering allocations.',
         tradeoffs: 'Infinite scalability for background agents; operates strictly via coordinate events.'
@@ -91,7 +91,7 @@ class CadRuntimeMatrixGraphic {
     const detailBox = makeElement('div', {
       id: 'matrix-tier-detail',
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         border: '1.5px solid #38bdf8',
         borderRadius: '8px',
         padding: '14px',
@@ -121,10 +121,10 @@ class CadRuntimeMatrixGraphic {
           }
         }, [
           makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' } }, [
-            makeElement('strong', { style: { fontSize: '12px', color: '#f8fafc' } }, t.name.split(':')[0]),
+            makeElement('strong', { style: { fontSize: '12px', color: 'var(--dr-text-strong)' } }, t.name.split(':')[0]),
             makeElement('span', { style: { fontSize: '9px', background: t.color + '22', color: t.color, border: `1px solid ${t.color}55`, padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, t.badge)
           ]),
-          makeElement('div', { style: { fontSize: '11px', color: '#94a3b8', lineHeight: '1.4' } }, t.role)
+          makeElement('div', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', lineHeight: '1.4' } }, t.role)
         ]);
         cardsContainer.appendChild(card);
       });
@@ -134,11 +134,11 @@ class CadRuntimeMatrixGraphic {
       detailBox.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:${selObj.color};font-size:13px;">${selObj.name}</strong>
-          <span style="font-size:10px;color:#94a3b8;">${selObj.badge}</span>
+          <span style="font-size:10px;color:var(--dr-text-subtle);">${selObj.badge}</span>
         </div>
-        <div style="font-size:11px;color:#cbd5e1;line-height:1.5;"><strong>Core Mission:</strong> ${selObj.role}</div>
-        <div style="font-size:11px;color:#94a3b8;line-height:1.5;"><strong>Memory Model:</strong> ${selObj.memory}</div>
-        <div style="font-size:11px;color:#f59e0b;line-height:1.5;"><strong>Architectural Balance:</strong> ${selObj.tradeoffs}</div>
+        <div style="font-size:11px;color:var(--dr-text);line-height:1.5;"><strong>Core Mission:</strong> ${selObj.role}</div>
+        <div style="font-size:11px;color:var(--dr-text-subtle);line-height:1.5;"><strong>Memory Model:</strong> ${selObj.memory}</div>
+        <div style="font-size:11px;color:var(--dr-amber);line-height:1.5;"><strong>Architectural Balance:</strong> ${selObj.tradeoffs}</div>
       `;
     }
 

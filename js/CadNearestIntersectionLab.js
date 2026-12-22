@@ -16,11 +16,11 @@ class CadNearestIntersectionLab {
       style: {
         width: '100%',
         minHeight: '620px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -30,8 +30,8 @@ class CadNearestIntersectionLab {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -42,8 +42,8 @@ class CadNearestIntersectionLab {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🎯'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Nearest Ray-Arc Intersection Snap ("N" Key)]'),
-        makeElement('span', { id: 'nearest-root-badge', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, '2 Roots Solved')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Nearest Ray-Arc Intersection Snap ("N" Key)]'),
+        makeElement('span', { id: 'nearest-root-badge', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, '2 Roots Solved')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         makeElement('button', {
@@ -72,14 +72,14 @@ class CadNearestIntersectionLab {
         gridTemplateColumns: 'minmax(320px, 1.3fr) minmax(280px, 1fr)',
         flex: 1,
         minHeight: '480px',
-        background: '#21262d',
+        background: 'var(--dr-border)',
         gap: '1px'
       }
     });
 
     const leftStage = makeElement('div', {
       style: {
-        background: '#090d16',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
@@ -91,7 +91,7 @@ class CadNearestIntersectionLab {
     const toolbar = makeElement('div', {
       style: {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8', flexWrap: 'wrap', gap: '8px'
+        fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)', flexWrap: 'wrap', gap: '8px'
       }
     }, [
       makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, [
@@ -105,7 +105,7 @@ class CadNearestIntersectionLab {
             updateSimulation();
           }
         }),
-        angleLabel = makeElement('span', { style: { color: '#00f2fe', width: '32px', fontWeight: 'bold' } }, '30°')
+        angleLabel = makeElement('span', { style: { color: 'var(--dr-accent)', width: '32px', fontWeight: 'bold' } }, '30°')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '4px' } }, [
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setRayAngle(0) }, '0° (X-Axis)'),
@@ -120,7 +120,7 @@ class CadNearestIntersectionLab {
     const svg = makeElement('svg:svg', {
       id: 'nearest-svg-stage',
       viewBox: `0 0 ${W} ${H}`, width: '100%', height: '380px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px', cursor: 'crosshair' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px', cursor: 'crosshair' }
     });
 
     const defs = makeElement('svg:defs', {},
@@ -160,29 +160,29 @@ class CadNearestIntersectionLab {
     // Right Column: Live Quadratic Math Telemetry & Heuristic
     const rightCol = makeElement('div', {
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
         gap: '10px',
         fontFamily: 'monospace',
         fontSize: '11px',
-        color: '#cbd5e1'
+        color: 'var(--dr-text)'
       }
     });
 
     const mathCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1px solid #1e293b', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '6px', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe' } }, 'QUADRATIC RAY-CURVE SOLVER:'),
-      makeElement('div', { style: { color: '#94a3b8', fontSize: '10px' } }, '||Origin + t*u - Center||² = R²'),
-      discrimLabel = makeElement('div', { style: { color: '#f8fafc' } }, 'Discriminant Δ = b² - 4ac: 14,250 > 0 (2 Real Roots)'),
-      root1Label = makeElement('div', { style: { color: '#f59e0b' } }, 'Root 1 (t1): t = 142.3px -> [283.4, 218.8]'),
-      root2Label = makeElement('div', { style: { color: '#f59e0b' } }, 'Root 2 (t2): t = 265.8px -> [390.4, 280.6]'),
-      selectedRootLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold', marginTop: '4px' } }, 'Latching Mini-Jack: Root 1 (Closest to cursor)')
+      makeElement('strong', { style: { color: 'var(--dr-accent)' } }, 'QUADRATIC RAY-CURVE SOLVER:'),
+      makeElement('div', { style: { color: 'var(--dr-text-subtle)', fontSize: '10px' } }, '||Origin + t*u - Center||² = R²'),
+      discrimLabel = makeElement('div', { style: { color: 'var(--dr-text-strong)' } }, 'Discriminant Δ = b² - 4ac: 14,250 > 0 (2 Real Roots)'),
+      root1Label = makeElement('div', { style: { color: 'var(--dr-amber)' } }, 'Root 1 (t1): t = 142.3px -> [283.4, 218.8]'),
+      root2Label = makeElement('div', { style: { color: 'var(--dr-amber)' } }, 'Root 2 (t2): t = 265.8px -> [390.4, 280.6]'),
+      selectedRootLabel = makeElement('div', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold', marginTop: '4px' } }, 'Latching Mini-Jack: Root 1 (Closest to cursor)')
     ]);
     var discrimLabel, root1Label, root2Label, selectedRootLabel;
     rightCol.appendChild(mathCard);
@@ -190,10 +190,10 @@ class CadNearestIntersectionLab {
     const explanationCard = makeElement('div', {
       style: {
         background: 'rgba(0, 242, 254, 0.05)', borderLeft: '3px solid #00f2fe',
-        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: '#cbd5e1', lineHeight: '1.5'
+        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: 'var(--dr-text)', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe', display: 'block', marginBottom: '2px' } }, 'Why This Matters in 3D CAD:'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '2px' } }, 'Why This Matters in 3D CAD:'),
       'In traditional drafting, finding where an angled trajectory hits a curve required drawing construction circles, trimming lines, and picking intersections. With AccuDraw, locking an axis and pressing ',
       makeElement('strong', { style: { color: '#fff' } }, 'N'),
       ' calculates the exact quadratic intersection in model space. The live mouse position acts as an under-constrained heuristic to select the intended root without modal prompt loops.'

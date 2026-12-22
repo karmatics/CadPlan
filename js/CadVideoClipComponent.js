@@ -8,7 +8,7 @@ class CadVideoClipComponent {
     const videoData = (typeof CadVideoRegistry !== 'undefined') ? CadVideoRegistry.get(videoId) : null;
 
     if (!videoData) {
-      container.innerHTML = `<div style="padding:12px;color:#94a3b8;font-style:italic;">Video clip placeholder [${videoId}]</div>`;
+      container.innerHTML = `<div style="padding:12px;color:var(--dr-text-subtle);font-style:italic;">Video clip placeholder [${videoId}]</div>`;
       return;
     }
 

@@ -5,11 +5,11 @@ class CadAnimatedSvgCompassLab {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column'
         }
@@ -18,8 +18,8 @@ class CadAnimatedSvgCompassLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -29,8 +29,8 @@ class CadAnimatedSvgCompassLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🧭'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Procedural Animated SVG AccuDraw Compass'),
-          makeElement('span', { style: { fontSize: '10px', background: '#0284c7', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Authentic AccuDraw Visuals')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Procedural Animated SVG AccuDraw Compass'),
+          makeElement('span', { style: { fontSize: '10px', background: '#0c627a', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Authentic AccuDraw Visuals')
         ])
       ]);
       wrap.appendChild(header);
@@ -38,7 +38,7 @@ class CadAnimatedSvgCompassLab {
       // Toolbar
       const toolbar = makeElement('div', {
         style: {
-          padding: '8px 14px', background: '#0d1117', borderBottom: '1px solid #161e2b',
+          padding: '8px 14px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           flexWrap: 'wrap', gap: '8px', fontSize: '11px', fontFamily: 'monospace'
         }
@@ -49,18 +49,18 @@ class CadAnimatedSvgCompassLab {
         makeElement('button', { className: 'dr-tab-btn active', id: 'btn-svg-squircle', onclick: () => setSquircle(0.5) }, 'Squircle [t=0.5]'),
         makeElement('button', { className: 'dr-tab-btn', onclick: () => setSquircle(1.0) }, 'Circle [t=1]'),
         makeElement('button', {
-          className: 'dr-nav-btn', style: { color: '#ef4444', borderColor: '#ef444466', padding: '2px 6px' },
+          className: 'dr-nav-btn', style: { color: 'var(--dr-danger)', borderColor: 'var(--dr-danger)', padding: '2px 6px' },
           onclick: () => toggleLock('x')
         }, 'Lock X'),
         makeElement('button', {
-          className: 'dr-nav-btn', style: { color: '#10b981', borderColor: '#10b98166', padding: '2px 6px' },
+          className: 'dr-nav-btn', style: { color: 'var(--dr-emerald)', borderColor: 'var(--dr-emerald-border)', padding: '2px 6px' },
           onclick: () => toggleLock('y')
         }, 'Lock Y')
       ]);
 
       const statusBadge = makeElement('span', {
         id: 'svg-compass-status',
-        style: { color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)', padding: '2px 8px', borderRadius: '12px' }
+        style: { color: 'var(--dr-accent)', background: 'rgba(56, 189, 248, 0.1)', padding: '2px 8px', borderRadius: '12px' }
       }, 'Mode: Rectangular (DX/DY)');
 
       toolbar.appendChild(modeButtons);

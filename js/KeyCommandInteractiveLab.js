@@ -5,11 +5,11 @@ class KeyCommandInteractiveLab {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           outline: 'none'
@@ -21,8 +21,8 @@ class KeyCommandInteractiveLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -32,10 +32,10 @@ class KeyCommandInteractiveLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '⌨️'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'KeyCommandEngine: Interactive 3D Dispatch Studio'),
-          makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Live WebGL Connection')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'KeyCommandEngine: Interactive 3D Dispatch Studio'),
+          makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Live WebGL Connection')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Type keys or click pills — 3D viewport responds instantly without Enter')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Type keys or click pills — 3D viewport responds instantly without Enter')
       ]);
       wrap.appendChild(header);
 
@@ -45,7 +45,7 @@ class KeyCommandInteractiveLab {
           display: 'grid',
           gridTemplateColumns: 'minmax(320px, 380px) 1fr',
           gap: '1px',
-          background: '#21262d',
+          background: 'var(--dr-border)',
           minHeight: '440px'
         }
       });
@@ -57,7 +57,7 @@ class KeyCommandInteractiveLab {
           display: 'flex',
           flexDirection: 'column',
           gap: '10px',
-          background: '#090d16',
+          background: 'var(--dr-surface)',
           maxHeight: '480px',
           overflowY: 'auto'
         }
@@ -66,14 +66,14 @@ class KeyCommandInteractiveLab {
       const keySection = (title, keys) => {
         const box = makeElement('div', {
           style: {
-            background: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid #1e293b',
+            background: 'var(--dr-surface-2)',
+            border: '1px solid var(--dr-border)',
             borderRadius: '8px',
             padding: '8px 10px'
           }
         });
         box.appendChild(makeElement('div', {
-          style: { fontSize: '10px', textTransform: 'uppercase', color: '#64748b', fontWeight: 'bold', marginBottom: '6px', letterSpacing: '0.06em' }
+          style: { fontSize: '10px', textTransform: 'uppercase', color: 'var(--dr-muted)', fontWeight: 'bold', marginBottom: '6px', letterSpacing: '0.06em' }
         }, title));
 
         const row = makeElement('div', { style: { display: 'flex', gap: '5px', flexWrap: 'wrap' } });
@@ -82,12 +82,12 @@ class KeyCommandInteractiveLab {
             className: 'dr-nav-btn',
             style: {
               padding: '4px 8px', fontSize: '10.5px', fontFamily: 'monospace', fontWeight: 'bold',
-              background: '#0f172a', borderColor: '#334155', color: '#f8fafc'
+              background: 'var(--dr-surface-2)', borderColor: 'var(--dr-border)', color: 'var(--dr-text-strong)'
             },
             onclick: () => processKey(k.char)
           }, [
-            makeElement('span', { style: { color: '#00f2fe' } }, k.char),
-            makeElement('span', { style: { color: '#94a3b8', fontSize: '9px', marginLeft: '4px' } }, k.label)
+            makeElement('span', { style: { color: 'var(--dr-accent)' } }, k.char),
+            makeElement('span', { style: { color: 'var(--dr-text-subtle)', fontSize: '9px', marginLeft: '4px' } }, k.label)
           ]);
           row.appendChild(btn);
         });
@@ -121,14 +121,14 @@ class KeyCommandInteractiveLab {
       // Dispatch Monitor inside left column
       const monitorCard = makeElement('div', {
         style: {
-          background: '#050811', border: '1px solid #1e293b', borderRadius: '8px', padding: '10px',
+          background: 'var(--dr-code-bg)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '10px',
           display: 'flex', flexDirection: 'column', gap: '6px'
         }
       });
 
       const popupSimulator = makeElement('div', {
         style: {
-          minHeight: '38px', background: 'rgba(15, 23, 42, 0.4)', border: '1px dashed #21262d',
+          minHeight: '38px', background: 'var(--dr-surface-2)', border: '1px dashed var(--dr-border)',
           borderRadius: '6px', padding: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
         }
       });
@@ -138,7 +138,7 @@ class KeyCommandInteractiveLab {
         id: 'kch-log-stream',
         style: {
           minHeight: '80px', maxHeight: '110px', overflowY: 'auto', fontFamily: 'monospace',
-          fontSize: '10.5px', color: '#e2e8f0', lineHeight: '1.4'
+          fontSize: '10.5px', color: 'var(--dr-text)', lineHeight: '1.4'
         }
       });
       monitorCard.appendChild(logBox);
@@ -189,10 +189,10 @@ class KeyCommandInteractiveLab {
         logBox.innerHTML = '';
         logEntries.forEach(item => {
           logBox.appendChild(makeElement('div', { style: { borderBottom: '1px solid rgba(255,255,255,0.04)', padding: '2px 0' } }, [
-            makeElement('span', { style: { color: '#64748b', marginRight: '6px' } }, item.ts),
-            makeElement('span', { style: { color: item.isNum ? '#f59e0b' : '#00f2fe', fontWeight: 'bold' } }, `[${item.key}]`),
-            makeElement('span', { style: { color: '#94a3b8', margin: '0 4px' } }, '➔'),
-            makeElement('span', { style: { color: item.result ? '#10b981' : '#e2e8f0' } }, item.result || item.action)
+            makeElement('span', { style: { color: 'var(--dr-muted)', marginRight: '6px' } }, item.ts),
+            makeElement('span', { style: { color: item.isNum ? 'var(--dr-amber)' : 'var(--dr-accent)', fontWeight: 'bold' } }, `[${item.key}]`),
+            makeElement('span', { style: { color: 'var(--dr-text-subtle)', margin: '0 4px' } }, '➔'),
+            makeElement('span', { style: { color: item.result ? 'var(--dr-emerald)' : 'var(--dr-text)' } }, item.result || item.action)
           ]));
         });
       }

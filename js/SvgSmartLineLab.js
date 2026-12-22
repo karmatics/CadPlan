@@ -10,10 +10,10 @@ class SvgSmartLineLab {
       style: {
         width: '100%',
         minHeight: '660px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        border: '1.5px solid var(--dr-border)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
@@ -27,8 +27,8 @@ class SvgSmartLineLab {
     const toolbar = makeElement('div', {
       style: {
         padding: '8px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -52,7 +52,7 @@ class SvgSmartLineLab {
 
     const btnClose = makeElement('button', {
       className: 'dr-nav-btn', id: 'sml-btn-close-loop',
-      style: { fontSize: '11px', padding: '4px 10px', color: '#00f2fe', borderColor: '#00f2fe66' }
+      style: { fontSize: '11px', padding: '4px 10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' }
     }, '🔒 Close Loop [C]');
 
     modeGroup.appendChild(btnLine);
@@ -72,7 +72,7 @@ class SvgSmartLineLab {
       style: {
         fontSize: '11px',
         fontFamily: 'monospace',
-        color: '#10b981',
+        color: 'var(--dr-emerald)',
         background: 'rgba(16, 185, 129, 0.12)',
         border: '1px solid rgba(16, 185, 129, 0.3)',
         padding: '3px 8px',
@@ -82,12 +82,12 @@ class SvgSmartLineLab {
 
     const btnClear = makeElement('button', {
       className: 'dr-nav-btn',
-      style: { padding: '3px 8px', fontSize: '10px', color: '#ef4444' }
+      style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-danger)' }
     }, '🗑️ Clear');
 
     const btnExportDxf = makeElement('button', {
       className: 'dr-nav-btn',
-      style: { padding: '3px 8px', fontSize: '10px', color: '#10b981', borderColor: '#10b98166' }
+      style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-emerald)', borderColor: 'var(--dr-emerald-border)' }
     }, '📤 DXF Bulges');
 
     rightControls.appendChild(btnShow);
@@ -103,13 +103,13 @@ class SvgSmartLineLab {
     const subBar = makeElement('div', {
       style: {
         padding: '6px 14px',
-        background: '#0d1117',
-        borderBottom: '1px solid #161e2b',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         fontSize: '11px',
-        color: '#94a3b8',
+        color: 'var(--dr-text-subtle)',
         fontFamily: 'monospace',
         flexWrap: 'wrap',
         gap: '8px'
@@ -118,7 +118,7 @@ class SvgSmartLineLab {
 
     let filletValLabel;
     const filletControl = makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-      makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, 'Corner Fillet Radius:'),
+      makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, 'Corner Fillet Radius:'),
       makeElement('input', {
         type: 'range', min: '0', max: '60', value: '25',
         style: { width: '90px', accentColor: '#00f2fe', cursor: 'pointer' },
@@ -128,14 +128,14 @@ class SvgSmartLineLab {
           renderPermanent();
         }
       }),
-      filletValLabel = makeElement('span', { style: { color: '#f8fafc', fontWeight: 'bold' } }, '25px'),
-      makeElement('span', { style: { color: '#64748b', fontSize: '10px' } }, '(Trailing corner live-tunable after placement)')
+      filletValLabel = makeElement('span', { style: { color: 'var(--dr-text-strong)', fontWeight: 'bold' } }, '25px'),
+      makeElement('span', { style: { color: 'var(--dr-muted)', fontSize: '10px' } }, '(Trailing corner live-tunable after placement)')
     ]);
 
     const shortcutHints = makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
       makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setPlane('top') }, 'T: Top'),
       makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setPlane('front') }, 'F: Front'),
-      makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px', color: '#10b981' }, onclick: () => jumpOrigin() }, 'G: Origin')
+      makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px', color: 'var(--dr-emerald)' }, onclick: () => jumpOrigin() }, 'G: Origin')
     ]);
 
     subBar.appendChild(filletControl);
@@ -144,7 +144,7 @@ class SvgSmartLineLab {
 
     // 3. SVG Stage
     const svgArea = makeElement('div', {
-      style: { flex: 1, width: '100%', height: '520px', position: 'relative', background: '#090d16', overflow: 'hidden' }
+      style: { flex: 1, width: '100%', height: '520px', position: 'relative', background: 'var(--dr-surface)', overflow: 'hidden' }
     });
     wrap.appendChild(svgArea);
 

@@ -23,7 +23,7 @@ class CadPlanNotesManager {
           height: '100%',
           minHeight: '460px',
           gap: '8px',
-          color: '#e2e8f0',
+          color: 'var(--dr-text)',
           fontFamily: 'var(--dr-font-sans)'
         }
       });
@@ -34,9 +34,9 @@ class CadPlanNotesManager {
           justifyContent: 'space-between',
           alignItems: 'center',
           padding: '6px 4px',
-          borderBottom: '1px solid #232d3f',
+          borderBottom: '1px solid var(--dr-border)',
           fontSize: '11px',
-          color: '#94a3b8'
+          color: 'var(--dr-text-subtle)'
         }
       }, [
         makeElement('span', {}, '🎙️ Voice Dictation & Working Notes (CadPlan)'),
@@ -69,8 +69,8 @@ class CadPlanNotesManager {
       } else {
         const textarea = makeElement('textarea', {
           style: {
-            width: '100%', flex: '1', background: '#090d16', color: '#e2e8f0',
-            border: '1px solid #232d3f', borderRadius: '6px', padding: '10px',
+            width: '100%', flex: '1', background: 'var(--dr-surface)', color: 'var(--dr-text)',
+            border: '1px solid var(--dr-border)', borderRadius: '6px', padding: '10px',
             fontFamily: 'monospace', fontSize: '13px'
           }
         });
@@ -85,7 +85,7 @@ class CadPlanNotesManager {
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingTop: '8px',
-          borderTop: '1px solid #232d3f',
+          borderTop: '1px solid var(--dr-border)',
           gap: '8px',
           flexWrap: 'wrap'
         }
@@ -105,7 +105,7 @@ class CadPlanNotesManager {
         makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
           makeElement('button', {
             className: 'dr-nav-btn',
-            style: { background: '#271052', color: '#d2a8ff', borderColor: '#8257e5' },
+            style: { background: '#271052', color: 'var(--dr-purple)', borderColor: '#8257e5' },
             onclick: () => {
               const notesText = this.getNotes();
               if (!notesText.trim()) {
@@ -123,7 +123,7 @@ class CadPlanNotesManager {
 
           makeElement('button', {
             className: 'dr-nav-btn',
-            style: { color: '#f59e0b', borderColor: '#f59e0b66' },
+            style: { color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
             onclick: () => {
               CadPlanItemNotes.openPromptBuilderDialog();
             }

@@ -21,11 +21,11 @@ class CadTouchPairingDialog {
         gap: '12px',
         padding: '8px',
         fontFamily: 'monospace',
-        color: '#e2e8f0'
+        color: 'var(--dr-text)'
       }
     }, [
       makeElement('div', {
-        style: { fontSize: '11.5px', color: '#94a3b8', textAlign: 'center', lineHeight: '1.45' }
+        style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)', textAlign: 'center', lineHeight: '1.45' }
       }, 'Scan with your iPhone/Android camera to pair directly via WebRTC data channel (works across Wi-Fi or cellular):'),
 
       // Dynamic High-Contrast QR Code Card
@@ -47,7 +47,7 @@ class CadTouchPairingDialog {
           style: { width: '170px', height: '170px', display: 'block' }
         }),
         makeElement('div', {
-          style: { color: '#090d16', fontWeight: '800', fontSize: '15px', letterSpacing: '2px' }
+          style: { color: 'var(--dr-surface-2)', fontWeight: '800', fontSize: '15px', letterSpacing: '2px' }
         }, `ROOM: ${roomCode}`)
       ]),
 
@@ -55,7 +55,7 @@ class CadTouchPairingDialog {
       makeElement('div', {
         style: {
           fontSize: '11px',
-          background: 'rgba(255,255,255,0.03)',
+          background: 'var(--dr-surface-2)',
           border: '1px solid rgba(255,255,255,0.1)',
           padding: '8px 12px',
           borderRadius: '8px',
@@ -64,9 +64,9 @@ class CadTouchPairingDialog {
           boxSizing: 'border-box'
         }
       }, [
-        makeElement('div', { style: { color: '#38bdf8', fontWeight: 'bold' } }, `Room Code: ${roomCode}`),
+        makeElement('div', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, `Room Code: ${roomCode}`),
         makeElement('div', {
-          style: { color: '#64748b', fontSize: '10px', marginTop: '3px', wordBreak: 'break-all' }
+          style: { color: 'var(--dr-muted)', fontSize: '10px', marginTop: '3px', wordBreak: 'break-all' }
         }, mobileUrl)
       ]),
 
@@ -77,8 +77,8 @@ class CadTouchPairingDialog {
           fontSize: '11px',
           padding: '6px 16px',
           borderRadius: '14px',
-          background: '#161e2b',
-          color: '#f59e0b',
+          background: 'var(--dr-surface-2)',
+          color: 'var(--dr-amber)',
           border: '1px solid #f59e0b',
           fontWeight: 'bold',
           transition: 'all 0.2s ease'

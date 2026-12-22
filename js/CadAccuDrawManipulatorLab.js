@@ -6,11 +6,11 @@ class CadAccuDrawManipulatorLab {
       const wrap = makeElement('div', {
         style: {
           width: '100%',
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           position: 'relative'
@@ -24,8 +24,8 @@ class CadAccuDrawManipulatorLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 14px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -35,13 +35,13 @@ class CadAccuDrawManipulatorLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🕹️'),
-          makeElement('strong', { style: { fontSize: '12.5px', color: '#00f2fe', fontFamily: 'monospace' } }, 'AccuDrawManipulator: 3D Move, Rotate, Resize & 2-Bone IK Lab'),
+          makeElement('strong', { style: { fontSize: '12.5px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'AccuDrawManipulator: 3D Move, Rotate, Resize & 2-Bone IK Lab'),
           activeTargetBadge = makeElement('span', {
-            style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
+            style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: 'var(--dr-emerald)', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
           }, 'Target: Desk Calibration Block')
         ]),
         readoutBadge = makeElement('span', {
-          style: { fontSize: '10.5px', color: '#fbbf24', fontFamily: 'monospace', fontWeight: 'bold' }
+          style: { fontSize: '10.5px', color: 'var(--dr-amber)', fontFamily: 'monospace', fontWeight: 'bold' }
         }, 'Mode: Move [TOP (Horiz)]')
       ]);
       wrap.appendChild(header);
@@ -49,8 +49,8 @@ class CadAccuDrawManipulatorLab {
       const toolbar = makeElement('div', {
         style: {
           padding: '7px 14px',
-          background: '#0d1117',
-          borderBottom: '1px solid #161e2b',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -61,7 +61,7 @@ class CadAccuDrawManipulatorLab {
         }
       }, [
         makeElement('div', { style: { display: 'flex', gap: '5px', alignItems: 'center', flexWrap: 'wrap' } }, [
-          makeElement('span', { style: { color: '#94a3b8' } }, 'Manipulator:'),
+          makeElement('span', { style: { color: 'var(--dr-text-subtle)' } }, 'Manipulator:'),
           ...[
             ['planeFlip', '1 Move (Plane)'],
             ['axisGesture', '2 Axis'],
@@ -78,7 +78,7 @@ class CadAccuDrawManipulatorLab {
           }),
           makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '2px 8px', fontSize: '10px', color: '#34d399', borderColor: '#10b98166' },
+            style: { padding: '2px 8px', fontSize: '10px', color: '#34d399', borderColor: 'var(--dr-emerald-border)' },
             onclick: () => {
               if (!manip) return;
               if (manip.mode === 'planeFlip') {
@@ -92,7 +92,7 @@ class CadAccuDrawManipulatorLab {
           }, '⇄ Flip')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '5px', alignItems: 'center', flexWrap: 'wrap' } }, [
-          makeElement('span', { style: { color: '#94a3b8' } }, 'Object:'),
+          makeElement('span', { style: { color: 'var(--dr-text-subtle)' } }, 'Object:'),
           ...[['block', '📦 Calibration Block'], ['lampIk', '💡 IK Arm Head']].map(([tk, tlbl]) => {
             const b = makeElement('button', {
               className: `dr-tab-btn ${tk === 'block' ? 'active' : ''}`,
@@ -104,12 +104,12 @@ class CadAccuDrawManipulatorLab {
           }),
           trackBtn = makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '2px 8px', fontSize: '10px', color: '#10b981', borderColor: '#10b98166' },
+            style: { padding: '2px 8px', fontSize: '10px', color: 'var(--dr-emerald)', borderColor: 'var(--dr-emerald-border)' },
             onclick: () => toggleTrackBlock()
           }, '🎯 Lamp Track: ON'),
           makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '2px 8px', fontSize: '10px', color: '#f87171' },
+            style: { padding: '2px 8px', fontSize: '10px', color: 'var(--dr-danger)' },
             onclick: () => resetAll()
           }, '↺ Reset')
         ])
@@ -127,11 +127,11 @@ class CadAccuDrawManipulatorLab {
       const footer = makeElement('div', {
         style: {
           padding: '7px 14px',
-          background: '#0a0e1a',
-          borderTop: '1px solid #21262d',
+          background: 'var(--dr-surface)',
+          borderTop: '1px solid var(--dr-border)',
           fontFamily: 'monospace',
           fontSize: '10.5px',
-          color: '#94a3b8',
+          color: 'var(--dr-text-subtle)',
           display: 'flex',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
@@ -139,7 +139,7 @@ class CadAccuDrawManipulatorLab {
         }
       }, [
         makeElement('span', {}, 'Defaults to TOP (Horiz) desk plane • Click disc or Space to flip to FRONT/SIDE • Drag Resize corners or R/G/B stretch handles • Hold Shift to snap'),
-        makeElement('span', { id: 'manip-lab-telemetry', style: { color: '#00f2fe' } }, 'Block Pos: (0.40, 0.00, 0.10) | Scale: (1.00, 1.00, 1.00)')
+        makeElement('span', { id: 'manip-lab-telemetry', style: { color: 'var(--dr-accent)' } }, 'Block Pos: (0.40, 0.00, 0.10) | Scale: (1.00, 1.00, 1.00)')
       ]);
       wrap.appendChild(footer);
       container.appendChild(wrap);

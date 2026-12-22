@@ -9,11 +9,11 @@ class CadErgonomicFreedomGraphic {
 
     const wrap = makeElement('div', {
       style: {
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -22,8 +22,8 @@ class CadErgonomicFreedomGraphic {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -33,21 +33,21 @@ class CadErgonomicFreedomGraphic {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🎛️'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Beyond Monoliths: Composable Human-Interactive Instruments'),
-        makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Ergonomic Freedom')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Beyond Monoliths: Composable Human-Interactive Instruments'),
+        makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Ergonomic Freedom')
       ]),
-      makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Precision is table stakes; freedom is the revolution')
+      makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Precision is table stakes; freedom is the revolution')
     ]);
     wrap.appendChild(header);
 
     const stage = makeElement('div', {
-      style: { padding: '16px', background: '#090d16', display: 'flex', flexDirection: 'column', gap: '12px' }
+      style: { padding: '16px', background: 'var(--dr-surface)', display: 'flex', flexDirection: 'column', gap: '12px' }
     });
 
     const svgW = 740, svgH = 220;
     const svg = makeElement('svg:svg', {
       viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '220px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '10px' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '10px' }
     });
 
     // Left: Monolithic CAD (Bentley / Autodesk)
@@ -98,13 +98,13 @@ class CadErgonomicFreedomGraphic {
 
     const desc = makeElement('div', {
       style: {
-        background: '#0a0e1a', border: '1px solid #1e293b', borderRadius: '8px',
-        padding: '12px 14px', fontSize: '11.5px', color: '#cbd5e1', lineHeight: '1.55'
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px',
+        padding: '12px 14px', fontSize: '11.5px', color: 'var(--dr-text)', lineHeight: '1.55'
       }
     }, [
-      makeElement('strong', { style: { color: '#38bdf8', display: 'block', marginBottom: '4px' } }, 'Rob Brown: Freedom Over Abstract Mathematics'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '4px' } }, 'Rob Brown: Freedom Over Abstract Mathematics'),
       'Precision in CAD is assumed—any serious tool must handle hard numbers, snaps, and exact vectors. But the real breakthrough is not abstract mathematics; it is ',
-      makeElement('strong', { style: { color: '#10b981' } }, 'human-interactive instruments'),
+      makeElement('strong', { style: { color: 'var(--dr-emerald)' } }, 'human-interactive instruments'),
       '. Bentley Systems locked AccuDraw inside a monolithic $10,000 desktop suite for thirty years. Our architecture frees these instruments into composable, tactile tools that you can hook together in whatever way works best for you—on your phone, across browser tabs, or embedded in live documentation.'
     ]);
     stage.appendChild(desc);

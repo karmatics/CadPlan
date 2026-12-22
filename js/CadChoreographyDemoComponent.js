@@ -11,11 +11,11 @@ class CadChoreographyDemoComponent {
       style: {
         width: '100%',
         minHeight: '620px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -25,8 +25,8 @@ class CadChoreographyDemoComponent {
     const toolbar = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -37,8 +37,8 @@ class CadChoreographyDemoComponent {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🎭'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad Autonomous Choreography & Takeover Studio'),
-        makeElement('span', { id: 'choreo-status-badge', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Ghost Drafter Playing')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad Autonomous Choreography & Takeover Studio'),
+        makeElement('span', { id: 'choreo-status-badge', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Ghost Drafter Playing')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         btnPlay = makeElement('button', {
@@ -48,7 +48,7 @@ class CadChoreographyDemoComponent {
         }, '⏸ Pause Tour'),
         scenarioSelect = makeElement('select', {
           style: {
-            background: '#070a13', color: '#00f2fe', border: '1px solid rgba(0, 242, 254, 0.4)',
+            background: 'var(--dr-surface)', color: 'var(--dr-accent)', border: '1px solid rgba(0, 242, 254, 0.4)',
             borderRadius: '4px', padding: '3px 8px', fontSize: '10.5px', fontFamily: 'monospace', outline: 'none'
           },
           onchange: (e) => switchScenario(e.target.value)
@@ -70,13 +70,13 @@ class CadChoreographyDemoComponent {
 
     const footer = makeElement('div', {
       style: {
-        padding: '8px 14px', background: '#0d1117', borderTop: '1px solid #161e2b',
+        padding: '8px 14px', background: 'var(--dr-surface-2)', borderTop: '1px solid var(--dr-border)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8'
+        fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)'
       }
     }, [
       makeElement('span', {}, '💡 Hover or click canvas to take command manually. Tour resumes when idle.'),
-      makeElement('span', { style: { color: '#10b981' } }, '● 60 FPS Native WebGL + AccuDrawLogic')
+      makeElement('span', { style: { color: 'var(--dr-emerald)' } }, '● 60 FPS Native WebGL + AccuDrawLogic')
     ]);
     wrap.appendChild(footer);
 

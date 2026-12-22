@@ -5,11 +5,11 @@ class AccuDrawNumberStreamLab {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           outline: 'none'
@@ -21,8 +21,8 @@ class AccuDrawNumberStreamLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -32,16 +32,16 @@ class AccuDrawNumberStreamLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🔢'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Numerical Command Stream & Musical Synthesizer'),
-          makeElement('span', { style: { fontSize: '10px', background: '#f59e0b', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Musical Instrument Response')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Numerical Command Stream & Musical Synthesizer'),
+          makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-amber)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Musical Instrument Response')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
           btnMute = makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '2px 8px', fontSize: '10px', color: '#38bdf8', borderColor: '#38bdf866' },
+            style: { padding: '2px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
             onclick: () => toggleSynthMute()
           }, '🔊 Synth: ON'),
-          makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Type V + #0-9 (Scale), S + #0-9 (Size), or digits')
+          makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Type V + #0-9 (Scale), S + #0-9 (Size), or digits')
         ])
       ]);
       var btnMute;
@@ -55,7 +55,7 @@ class AccuDrawNumberStreamLab {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: '16px',
-          background: '#090d16'
+          background: 'var(--dr-surface)'
         }
       });
 
@@ -64,8 +64,8 @@ class AccuDrawNumberStreamLab {
 
       const presetsBox = makeElement('div', {
         style: {
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid #1e293b',
+          background: 'var(--dr-surface-2)',
+          border: '1px solid var(--dr-border)',
           borderRadius: '8px',
           padding: '10px 12px',
           display: 'flex',
@@ -73,7 +73,7 @@ class AccuDrawNumberStreamLab {
           gap: '8px'
         }
       }, [
-        makeElement('div', { style: { fontSize: '10px', textTransform: 'uppercase', color: '#64748b', fontWeight: 'bold', letterSpacing: '0.06em' } }, 'Test Modes & Dynamic Bindings'),
+        makeElement('div', { style: { fontSize: '10px', textTransform: 'uppercase', color: 'var(--dr-muted)', fontWeight: 'bold', letterSpacing: '0.06em' } }, 'Test Modes & Dynamic Bindings'),
         makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
           makeElement('button', {
             className: 'dr-tab-btn active',
@@ -97,14 +97,14 @@ class AccuDrawNumberStreamLab {
       // Virtual Number Keypad
       const keypadBox = makeElement('div', {
         style: {
-          background: 'rgba(255, 255, 255, 0.02)',
-          border: '1px solid #1e293b',
+          background: 'var(--dr-surface-2)',
+          border: '1px solid var(--dr-border)',
           borderRadius: '8px',
           padding: '12px'
         }
       });
       keypadBox.appendChild(makeElement('div', {
-        style: { fontSize: '10px', textTransform: 'uppercase', color: '#64748b', fontWeight: 'bold', marginBottom: '8px', letterSpacing: '0.06em' }
+        style: { fontSize: '10px', textTransform: 'uppercase', color: 'var(--dr-muted)', fontWeight: 'bold', marginBottom: '8px', letterSpacing: '0.06em' }
       }, 'Virtual Musical Keypad (or type on keyboard)'));
 
       const padRow1 = makeElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px', marginBottom: '6px' } });
@@ -154,8 +154,8 @@ class AccuDrawNumberStreamLab {
       // Right Column: Live Stream Visualizer & Value Gauge
       const rightCol = makeElement('div', {
         style: {
-          background: '#050811',
-          border: '1px solid #1e293b',
+          background: 'var(--dr-code-bg)',
+          border: '1px solid var(--dr-border)',
           borderRadius: '8px',
           padding: '14px',
           display: 'flex',
@@ -167,7 +167,7 @@ class AccuDrawNumberStreamLab {
       // Value Display Box
       const readoutCard = makeElement('div', {
         style: {
-          background: 'rgba(15, 23, 42, 0.7)',
+          background: 'var(--dr-surface-2)',
           border: '1.5px solid #00f2fe',
           borderRadius: '8px',
           padding: '12px 16px',
@@ -181,8 +181,8 @@ class AccuDrawNumberStreamLab {
       const readoutHeader = makeElement('div', {
         style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' }
       }, [
-        makeElement('span', { id: 'num-stream-label', style: { fontSize: '11px', textTransform: 'uppercase', color: '#00f2fe', fontWeight: 'bold' } }, 'Active Target: Parameter Scale'),
-        makeElement('span', { id: 'num-stream-mode', style: { fontSize: '10px', color: '#10b981', fontFamily: 'monospace' } }, 'Musical Feedback: ON')
+        makeElement('span', { id: 'num-stream-label', style: { fontSize: '11px', textTransform: 'uppercase', color: 'var(--dr-accent)', fontWeight: 'bold' } }, 'Active Target: Parameter Scale'),
+        makeElement('span', { id: 'num-stream-mode', style: { fontSize: '10px', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'Musical Feedback: ON')
       ]);
       readoutCard.appendChild(readoutHeader);
 
@@ -192,7 +192,7 @@ class AccuDrawNumberStreamLab {
           fontSize: '26px',
           fontFamily: 'monospace',
           fontWeight: 'bold',
-          color: '#f8fafc',
+          color: 'var(--dr-text-strong)',
           display: 'flex',
           alignItems: 'center',
           minHeight: '36px'
@@ -221,11 +221,11 @@ class AccuDrawNumberStreamLab {
           overflowY: 'auto',
           fontFamily: 'monospace',
           fontSize: '11px',
-          color: '#e2e8f0',
-          background: '#090d16',
+          color: 'var(--dr-text)',
+          background: 'var(--dr-surface)',
           borderRadius: '6px',
           padding: '8px 10px',
-          border: '1px solid #161e2b',
+          border: '1px solid var(--dr-border)',
           lineHeight: '1.45'
         }
       });
@@ -313,10 +313,10 @@ class AccuDrawNumberStreamLab {
         logContainer.innerHTML = '';
         state.log.forEach(item => {
           logContainer.appendChild(makeElement('div', { style: { borderBottom: '1px solid rgba(255,255,255,0.04)', padding: '2px 0' } }, [
-            makeElement('span', { style: { color: '#64748b', marginRight: '6px' } }, item.ts),
-            makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, `[${item.key}]`),
-            makeElement('span', { style: { color: '#94a3b8', margin: '0 6px' } }, '➔'),
-            makeElement('span', { style: { color: '#10b981' } }, item.result)
+            makeElement('span', { style: { color: 'var(--dr-muted)', marginRight: '6px' } }, item.ts),
+            makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, `[${item.key}]`),
+            makeElement('span', { style: { color: 'var(--dr-text-subtle)', margin: '0 6px' } }, '➔'),
+            makeElement('span', { style: { color: 'var(--dr-emerald)' } }, item.result)
           ]));
         });
       }

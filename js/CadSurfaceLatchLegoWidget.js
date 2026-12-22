@@ -9,11 +9,11 @@ class CadSurfaceLatchLegoWidget {
     const wrap = makeElement('div', {
       style: {
         width: '100%',
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -25,8 +25,8 @@ class CadSurfaceLatchLegoWidget {
     const header = makeElement('div', {
       style: {
         padding: '9px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -36,9 +36,9 @@ class CadSurfaceLatchLegoWidget {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
         makeElement('span', { style: { fontSize: '14px' } }, '📐'),
-        makeElement('strong', { style: { fontSize: '12.5px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Lego Slice: Q-Surface-Normal Snap & Draw'),
+        makeElement('strong', { style: { fontSize: '12.5px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Lego Slice: Q-Surface-Normal Snap & Draw'),
         statusPill = makeElement('span', {
-          style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
+          style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: 'var(--dr-emerald)', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
         }, 'ThreeJSLoader + AccuDraw + Snapping + Draw')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '5px', flexWrap: 'wrap' } }, [
@@ -59,8 +59,8 @@ class CadSurfaceLatchLegoWidget {
     const toolbar = makeElement('div', {
       style: {
         padding: '6px 14px',
-        background: '#0d1117',
-        borderBottom: '1px solid #161e2b',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -71,7 +71,7 @@ class CadSurfaceLatchLegoWidget {
       }
     }, [
       makeElement('div', { style: { display: 'flex', gap: '5px', alignItems: 'center' } }, [
-        makeElement('span', { style: { color: '#94a3b8' } }, 'Draw on Face:'),
+        makeElement('span', { style: { color: 'var(--dr-text-subtle)' } }, 'Draw on Face:'),
         ...['rectangle', 'path', 'circle', 'orbit'].map(t => {
           const b = makeElement('button', {
             className: `dr-tab-btn ${t === 'rectangle' ? 'active' : ''}`,
@@ -82,7 +82,7 @@ class CadSurfaceLatchLegoWidget {
           return b;
         })
       ]),
-      makeElement('span', { style: { color: '#64748b' } }, 'Hover 45° slope + [Q] or click preset:')
+      makeElement('span', { style: { color: 'var(--dr-muted)' } }, 'Hover 45° slope + [Q] or click preset:')
     ]);
     wrap.appendChild(toolbar);
 
@@ -97,11 +97,11 @@ class CadSurfaceLatchLegoWidget {
     const footer = makeElement('div', {
       style: {
         padding: '6px 14px',
-        background: '#0a0e1a',
-        borderTop: '1px solid #21262d',
+        background: 'var(--dr-surface)',
+        borderTop: '1px solid var(--dr-border)',
         fontFamily: 'monospace',
         fontSize: '10.5px',
-        color: '#94a3b8',
+        color: 'var(--dr-text-subtle)',
         display: 'flex',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
@@ -112,7 +112,7 @@ class CadSurfaceLatchLegoWidget {
       makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 7px', fontSize: '10px' }, onclick: () => latchManual([0.7071, 0.7071, 0], '45° Chamfer') }, '45° Chamfer'),
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 7px', fontSize: '10px' }, onclick: () => latchManual([0, 0.5, 0.866], '60° Ramp') }, '60° Ramp'),
-        makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 7px', fontSize: '10px', color: '#ff7b72' }, onclick: () => slice?.clearElements() }, 'Clear Drawn')
+        makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 7px', fontSize: '10px', color: 'var(--dr-danger)' }, onclick: () => slice?.clearElements() }, 'Clear Drawn')
       ])
     ]);
     wrap.appendChild(footer);

@@ -10,11 +10,11 @@ class CadOriginsGraphicComponent {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 12px 32px rgba(0,0,0,0.6)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column'
         }
@@ -22,13 +22,13 @@ class CadOriginsGraphicComponent {
 
       const header = makeElement('div', {
         style: {
-          padding: '10px 16px', background: 'rgba(15, 23, 42, 0.95)', borderBottom: '1px solid #21262d',
+          padding: '10px 16px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'
         }
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🏛️'),
-          makeElement('strong', { style: { fontSize: '12px', color: '#00f2fe', fontFamily: 'monospace' } }, '1995 Milestone: US Patent #5,754,182 & MicroStation 3D Cube')
+          makeElement('strong', { style: { fontSize: '12px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, '1995 Milestone: US Patent #5,754,182 & MicroStation 3D Cube')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
           btn2D = makeElement('button', {
@@ -46,14 +46,14 @@ class CadOriginsGraphicComponent {
       const stage = makeElement('div', {
         id: 'origins-stage-container',
         style: {
-          display: 'grid', gridTemplateColumns: 'minmax(280px, 360px) 1fr', gap: '1px', background: '#21262d'
+          display: 'grid', gridTemplateColumns: 'minmax(280px, 360px) 1fr', gap: '1px', background: 'var(--dr-border)'
         }
       });
 
       // Left SVG: 1995 3D Design Cube & Floating Compass
       const svgBox = makeElement('div', {
         id: 'origins-svg-box',
-        style: { background: '#090d16', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
       });
 
       const svg = makeElement('svg:svg', {
@@ -95,12 +95,12 @@ class CadOriginsGraphicComponent {
 
       // Right Box: Historical Synthesis
       const descBox = makeElement('div', {
-        style: { background: '#0a0e1a', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px', color: '#cbd5e1', lineHeight: '1.55' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px', color: 'var(--dr-text)', lineHeight: '1.55' }
       }, [
-        makeElement('div', { style: { color: '#f8fafc', fontWeight: 'bold', fontSize: '13px' } }, 'The Ergonomic Revolution in 3D Modeling'),
+        makeElement('div', { style: { color: 'var(--dr-text-strong)', fontWeight: 'bold', fontSize: '13px' } }, 'The Ergonomic Revolution in 3D Modeling'),
         makeElement('p', { style: { margin: '0' } }, 'Before AccuDraw, 3D computer drafting was an agonizing exercise in typing blind coordinates (DX=, DL=, active depth commands) or constructing temporary scratch geometry. AccuDraw brought the coordinate system directly to the cursor tip, evaluating mouse motion and indexing axes automatically.'),
         makeElement('div', {
-          style: { background: 'rgba(56, 189, 248, 0.08)', borderLeft: '3px solid #38bdf8', padding: '8px 10px', borderRadius: '4px', fontSize: '11px', color: '#94a3b8' }
+          style: { background: 'rgba(56, 189, 248, 0.08)', borderLeft: '3px solid #38bdf8', padding: '8px 10px', borderRadius: '4px', fontSize: '11px', color: 'var(--dr-text-subtle)' }
         }, '• Patent Awarded: US #5,754,182 (Sole Inventor: Robert J. Brown)\n• Bentley corporate first patent\n• Public Domain: Statutory 20-year exclusivity term expired May 2018.')
       ]);
       stage.appendChild(descBox);

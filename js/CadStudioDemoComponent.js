@@ -8,11 +8,11 @@ class CadStudioDemoComponent {
             width: '100%',
             minHeight: '720px',
             position: 'relative',
-            background: '#090d16',
+            background: 'var(--dr-surface)',
             borderRadius: '12px',
-            border: '1.5px solid #21262d',
+            border: '1.5px solid var(--dr-border)',
             overflow: 'hidden',
-            boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+            boxShadow: 'var(--dr-shadow-md)',
             display: 'flex',
             flexDirection: 'column'
           }
@@ -23,7 +23,7 @@ class CadStudioDemoComponent {
           style: {
             minHeight: '46px',
             background: 'rgba(15, 20, 28, 0.96)',
-            borderBottom: '1px solid #21262d',
+            borderBottom: '1px solid var(--dr-border)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -84,7 +84,7 @@ class CadStudioDemoComponent {
           target: '_blank',
           style: {
             background: '#1e293b',
-            color: '#38bdf8',
+            color: 'var(--dr-accent)',
             border: '1px solid #38bdf866',
             borderRadius: '6px',
             padding: '5px 10px',
@@ -109,7 +109,7 @@ class CadStudioDemoComponent {
             width: '100%',
             minHeight: '674px',
             position: 'relative',
-            background: '#090d16'
+            background: 'var(--dr-surface)'
           }
         });
         wrap.appendChild(stage);
@@ -204,7 +204,7 @@ class CadStudioDemoComponent {
             position: 'relative',
             display: 'flex',
             flexDirection: 'column',
-            background: '#0d1117',
+            background: 'var(--dr-surface-2)',
             transition: 'all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)'
           }
         });
@@ -244,21 +244,21 @@ class CadStudioDemoComponent {
         const statusHeader = makeElement('div', {
           style: {
             padding: '8px 14px',
-            background: '#161b22',
-            borderBottom: '1px solid #30363d',
+            background: 'var(--dr-surface-2)',
+            borderBottom: '1px solid var(--dr-border)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             fontSize: '11px',
             fontFamily: 'monospace',
-            color: '#8b949e',
+            color: 'var(--dr-text-subtle)',
             flexWrap: 'wrap',
             gap: '8px'
           }
         }, [
           makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-            makeElement('strong', { style: { color: '#00f2fe' } }, '📐 accuCad [Production Studio] • Multi-Shader Viewport'),
-            makeElement('span', { id: 'accucad-inst2-focus', style: { color: '#10b981' } }, '● In-Process Canvas')
+            makeElement('strong', { style: { color: 'var(--dr-accent)' } }, '📐 accuCad [Production Studio] • Multi-Shader Viewport'),
+            makeElement('span', { id: 'accucad-inst2-focus', style: { color: 'var(--dr-emerald)' } }, '● In-Process Canvas')
           ]),
           makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
             makeElement('button', {
@@ -268,17 +268,17 @@ class CadStudioDemoComponent {
             }, '✨ Studio PBR'),
             makeElement('button', {
               className: 'dr-nav-btn',
-              style: { padding: '3px 8px', fontSize: '10px', color: '#ff007f', borderColor: '#ff007f66' },
+              style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-danger)', borderColor: '#ff007f66' },
               onclick: () => setAesthetic('cyber')
             }, '⚡ Cyber Bloom'),
             makeElement('button', {
               className: 'dr-nav-btn',
-              style: { padding: '3px 8px', fontSize: '10px', color: '#38bdf8', borderColor: '#38bdf866' },
+              style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
               onclick: () => setAesthetic('blueprint')
             }, '📐 Blueprint'),
             btnExpand = makeElement('button', {
               className: 'dr-nav-btn',
-              style: { padding: '3px 8px', fontSize: '10px', color: '#38bdf8', borderColor: '#38bdf866' },
+              style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
               onclick: toggleExpand
             }, '⛶ Fullscreen')
           ])
@@ -292,7 +292,7 @@ class CadStudioDemoComponent {
             width: '100%',
             minHeight: '520px',
             position: 'relative',
-            border: '1.5px solid #21262d',
+            border: '1.5px solid var(--dr-border)',
             transition: 'border-color 0.2s, box-shadow 0.2s'
           }
         });
@@ -300,8 +300,8 @@ class CadStudioDemoComponent {
 
         const codeRunner = makeElement('div', {
           style: {
-            background: '#0a0e1a',
-            borderTop: '1.5px solid #232d3f',
+            background: 'var(--dr-surface)',
+            borderTop: '1.5px solid var(--dr-border)',
             padding: '10px 14px',
             display: 'flex',
             flexDirection: 'column',
@@ -322,11 +322,11 @@ class CadStudioDemoComponent {
               makeElement('span', { className: 'cp-terminal-dot yellow' }),
               makeElement('span', { className: 'cp-terminal-dot green' })
             ]),
-            makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '⚡ In-Situ CAD Code Runner:'),
+            makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, '⚡ In-Situ CAD Code Runner:'),
             presetSelect = makeElement('select', {
               style: {
-                background: '#070a13',
-                color: '#00f2fe',
+                background: 'var(--dr-surface)',
+                color: 'var(--dr-accent)',
                 border: '1px solid rgba(0, 242, 254, 0.4)',
                 borderRadius: '4px',
                 padding: '3px 8px',
@@ -379,9 +379,9 @@ class CadStudioDemoComponent {
           style: {
             width: '100%',
             minHeight: '110px',
-            background: '#050811',
-            color: '#7ee787',
-            border: '1px solid #1e293b',
+            background: 'var(--dr-code-bg)',
+            color: 'var(--dr-code-text)',
+            border: '1px solid var(--dr-border)',
             borderRadius: '6px',
             padding: '8px',
             fontFamily: 'var(--dr-font-mono, monospace)',
@@ -396,7 +396,7 @@ class CadStudioDemoComponent {
         codeRunner.appendChild(codeEditor);
 
         const codeFeedback = makeElement('div', {
-          style: { color: '#94a3b8', fontSize: '10.5px', fontStyle: 'italic' }
+          style: { color: 'var(--dr-text-subtle)', fontSize: '10.5px', fontStyle: 'italic' }
         }, 'Ready to execute script in active instance.');
         codeRunner.appendChild(codeFeedback);
 
@@ -451,20 +451,20 @@ class CadStudioDemoComponent {
         const wrap = makeElement('div', {
           style: {
             width: '100%', height: '100%', minHeight: '640px', position: 'relative',
-            display: 'flex', flexDirection: 'column', background: '#090d16'
+            display: 'flex', flexDirection: 'column', background: 'var(--dr-surface)'
           }
         });
 
         const hud = makeElement('div', {
           style: {
-            padding: '8px 14px', background: 'rgba(15, 23, 42, 0.95)', borderBottom: '1px solid #21262d',
+            padding: '8px 14px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px',
             fontSize: '11px', fontFamily: 'monospace', zIndex: 10
           }
         }, [
           makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-            makeElement('strong', { style: { color: '#10b981' } }, '✍️ accuCad [Sub-View: On-Curve Splines & Motion Parallax]'),
-            makeElement('span', { style: { color: '#00f2fe' } }, '● Active Tool: DrawCurveCommand (G1 Relaxation)')
+            makeElement('strong', { style: { color: 'var(--dr-emerald)' } }, '✍️ accuCad [Sub-View: On-Curve Splines & Motion Parallax]'),
+            makeElement('span', { style: { color: 'var(--dr-accent)' } }, '● Active Tool: DrawCurveCommand (G1 Relaxation)')
           ]),
           makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
             makeElement('button', {
@@ -696,16 +696,16 @@ class CadStudioDemoComponent {
 
         const hud = makeElement('div', {
           style: {
-            padding: '8px 14px', background: '#0a0e1a', borderBottom: '1px solid #1e293b',
+            padding: '8px 14px', background: 'var(--dr-surface)', borderBottom: '1px solid var(--dr-border)',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-            fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace'
+            fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace'
           }
         }, [
           makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-            makeElement('strong', { style: { color: '#00f2fe' } }, '🎯 Focused Snapping & Kinematics Bench:'),
+            makeElement('strong', { style: { color: 'var(--dr-accent)' } }, '🎯 Focused Snapping & Kinematics Bench:'),
             makeElement('span', {}, 'Hover wireframes • 50ms Chord / Ctrl Snaps • [G] Origin • Pull away for Mini-Jack')
           ]),
-          makeElement('span', { style: { color: '#10b981', fontWeight: 'bold' } }, '● Screen-Space Thick Pick (14px)')
+          makeElement('span', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold' } }, '● Screen-Space Thick Pick (14px)')
         ]);
         gymWrap.appendChild(hud);
 
@@ -725,16 +725,16 @@ class CadStudioDemoComponent {
 
       const hud = makeElement('div', {
         style: {
-          padding: '8px 14px', background: '#0c1220', borderBottom: '1px solid #1e293b',
+          padding: '8px 14px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace'
+          fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace'
         }
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-          makeElement('strong', { style: { color: '#38bdf8' } }, '🧭 3D Compass Gymnastics & Plane Rotation:'),
+          makeElement('strong', { style: { color: 'var(--dr-accent)' } }, '🧭 3D Compass Gymnastics & Plane Rotation:'),
           makeElement('span', {}, 'Single-stroke planes [T/F/S/V] • Surface Alignment [Q] • Orbit without scene clutter')
         ]),
-        makeElement('span', { style: { color: '#f59e0b', fontWeight: 'bold' } }, '● ThreeAxes Direction Cosines')
+        makeElement('span', { style: { color: 'var(--dr-amber)', fontWeight: 'bold' } }, '● ThreeAxes Direction Cosines')
       ]);
       compWrap.appendChild(hud);
 
@@ -755,16 +755,16 @@ class CadStudioDemoComponent {
 
       const hud = makeElement('div', {
         style: {
-          padding: '8px 14px', background: '#0c1220', borderBottom: '1px solid #1e293b',
+          padding: '8px 14px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace'
+          fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace'
         }
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-          makeElement('strong', { style: { color: '#10b981' } }, '🌐 Pure SVG AccuDraw Studio:'),
+          makeElement('strong', { style: { color: 'var(--dr-emerald)' } }, '🌐 Pure SVG AccuDraw Studio:'),
           makeElement('span', {}, 'Resolution-independent vector drafting • Zero WebGL overhead • Real DXF bulge exports')
         ]),
-        makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '● Superellipse Squircle Math')
+        makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, '● Superellipse Squircle Math')
       ]);
       svgWrap.appendChild(hud);
 

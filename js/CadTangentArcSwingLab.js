@@ -16,11 +16,11 @@ class CadTangentArcSwingLab {
       style: {
         width: '100%',
         minHeight: '620px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -32,8 +32,8 @@ class CadTangentArcSwingLab {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -44,8 +44,8 @@ class CadTangentArcSwingLab {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '⌒'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Closest-Point Tangent Arc Swing & Bulge Math]'),
-        makeElement('span', { id: 'arc-swing-badge', style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Bulge: +0.4142')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Closest-Point Tangent Arc Swing & Bulge Math]'),
+        makeElement('span', { id: 'arc-swing-badge', style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Bulge: +0.4142')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
         makeElement('button', {
@@ -73,7 +73,7 @@ class CadTangentArcSwingLab {
         gridTemplateColumns: 'minmax(320px, 1.35fr) minmax(280px, 1fr)',
         flex: 1,
         minHeight: '480px',
-        background: '#21262d',
+        background: 'var(--dr-border)',
         gap: '1px'
       }
     });
@@ -81,7 +81,7 @@ class CadTangentArcSwingLab {
     // Left Column: 2D Interactive SVG Stage
     const leftStage = makeElement('div', {
       style: {
-        background: '#090d16',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
@@ -94,7 +94,7 @@ class CadTangentArcSwingLab {
     const svg = makeElement('svg:svg', {
       id: 'tangent-arc-svg-stage',
       viewBox: `0 0 ${W} ${H}`, width: '100%', height: '400px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px', cursor: 'crosshair' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px', cursor: 'crosshair' }
     });
 
     const defs = makeElement('svg:defs', {},
@@ -129,28 +129,28 @@ class CadTangentArcSwingLab {
     // Right Column: Live Math & Tangency Telemetry
     const rightCol = makeElement('div', {
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
         fontFamily: 'monospace',
         fontSize: '11px',
-        color: '#cbd5e1'
+        color: 'var(--dr-text)'
       }
     });
 
     const telemetryCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1px solid #1e293b', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '6px', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe' } }, 'TANGENT ARC MATHEMATICS:'),
-      sweepAngleLabel = makeElement('div', { style: { color: '#f8fafc' } }, 'Included Sweep (θ): 90.0° (Quarter Circle)'),
-      arcRadiusLabel = makeElement('div', { style: { color: '#38bdf8' } }, 'Arc Radius (R): 120.0px'),
-      bulgeFactorLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold' } }, 'DXF Bulge tan(θ/4): +0.4142'),
-      exitTangentLabel = makeElement('div', { style: { color: '#f59e0b' } }, 'Exit Tangent Vector: [0.00, -1.00]')
+      makeElement('strong', { style: { color: 'var(--dr-accent)' } }, 'TANGENT ARC MATHEMATICS:'),
+      sweepAngleLabel = makeElement('div', { style: { color: 'var(--dr-text-strong)' } }, 'Included Sweep (θ): 90.0° (Quarter Circle)'),
+      arcRadiusLabel = makeElement('div', { style: { color: 'var(--dr-accent)' } }, 'Arc Radius (R): 120.0px'),
+      bulgeFactorLabel = makeElement('div', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold' } }, 'DXF Bulge tan(θ/4): +0.4142'),
+      exitTangentLabel = makeElement('div', { style: { color: 'var(--dr-amber)' } }, 'Exit Tangent Vector: [0.00, -1.00]')
     ]);
     var sweepAngleLabel, arcRadiusLabel, bulgeFactorLabel, exitTangentLabel;
     rightCol.appendChild(telemetryCard);
@@ -159,10 +159,10 @@ class CadTangentArcSwingLab {
     const principleCard = makeElement('div', {
       style: {
         background: 'rgba(0, 242, 254, 0.05)', borderLeft: '3px solid #00f2fe',
-        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: '#cbd5e1', lineHeight: '1.5'
+        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: 'var(--dr-text)', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe', display: 'block', marginBottom: '2px' } }, 'Closest-Point Sweep Principle:'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '2px' } }, 'Closest-Point Sweep Principle:'),
       'The arc orientation is determined by finding the candidate circle where the cursor is as close as possible to the circumference. Crossing the tangent line flips curvature from convex to concave with ',
       makeElement('strong', { style: { color: '#fff' } }, 'zero deadband jitter'),
       '. When committed, the compass auto-orients to the exit tangent, enabling continuous tangency into the next stroke.'

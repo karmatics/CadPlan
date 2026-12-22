@@ -5,11 +5,11 @@ class CadCoordinateConverterLab {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column'
         }
@@ -18,8 +18,8 @@ class CadCoordinateConverterLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -29,10 +29,10 @@ class CadCoordinateConverterLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🔄'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Universal Coordinate & Arc Tangency Converter (Live Math Sandbox)'),
-          makeElement('span', { style: { fontSize: '10px', background: '#0284c7', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, '3D Vector ↔ SVG ↔ DXF Bulge')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Universal Coordinate & Arc Tangency Converter (Live Math Sandbox)'),
+          makeElement('span', { style: { fontSize: '10px', background: '#0c627a', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, '3D Vector ↔ SVG ↔ DXF Bulge')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#10b981', fontFamily: 'monospace' } }, 'Edit parameters or code live to test geometric translations')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'Edit parameters or code live to test geometric translations')
       ]);
       wrap.appendChild(header);
 
@@ -41,17 +41,17 @@ class CadCoordinateConverterLab {
           display: 'grid',
           gridTemplateColumns: 'minmax(320px, 1fr) minmax(340px, 1.15fr)',
           gap: '1px',
-          background: '#21262d'
+          background: 'var(--dr-border)'
         }
       });
 
       // Left Box: Interactive Visual Stage
       const visualBox = makeElement('div', {
-        style: { background: '#090d16', padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px' }
       });
 
       const controlsRow = makeElement('div', {
-        style: { display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace' }
+        style: { display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap', fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace' }
       }, [
         makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px' } }, [
           'Radius: ',
@@ -83,7 +83,7 @@ class CadCoordinateConverterLab {
       const svgW = 380, svgH = 300;
       const svg = makeElement('svg:svg', {
         viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '300px',
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
       });
 
       const svgDefs = makeElement('svg:defs', {},
@@ -105,7 +105,7 @@ class CadCoordinateConverterLab {
 
       // Right Box: Live Code Editor & Language Switcher
       const codeBox = makeElement('div', {
-        style: { background: '#0a0e1a', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }
       });
 
       const tabsRow = makeElement('div', {
@@ -127,7 +127,7 @@ class CadCoordinateConverterLab {
 
       const copyBtn = makeElement('button', {
         className: 'dr-nav-btn',
-        style: { padding: '2px 8px', fontSize: '10px', color: '#00f2fe', borderColor: '#00f2fe66' },
+        style: { padding: '2px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
         onclick: () => {
           const text = codeEditor ? codeEditor.getText() : codeFallbackTextarea.value;
           navigator.clipboard.writeText(text).then(() => {
@@ -143,7 +143,7 @@ class CadCoordinateConverterLab {
         id: 'conv-editor-mount',
         style: {
           flex: 1, minHeight: '260px',
-          background: '#070a13', border: '1px solid #1e293b', borderRadius: '6px',
+          background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '6px',
           overflow: 'hidden', position: 'relative'
         }
       });
@@ -154,7 +154,7 @@ class CadCoordinateConverterLab {
         style: {
           padding: '6px 10px', background: 'rgba(56, 189, 248, 0.08)',
           border: '1px solid rgba(56, 189, 248, 0.2)', borderRadius: '6px',
-          fontSize: '11px', fontFamily: 'monospace', color: '#38bdf8', display: 'flex',
+          fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-accent)', display: 'flex',
           justifyContent: 'space-between', alignItems: 'center'
         }
       });
@@ -331,7 +331,7 @@ class CadCoordinateConverterLab {
       } else {
         codeFallbackTextarea = makeElement('textarea', {
           style: {
-            width: '100%', height: '100%', background: '#070a13', color: '#7ee787',
+            width: '100%', height: '100%', background: 'var(--dr-surface)', color: 'var(--dr-code-text)',
             border: 'none', padding: '10px', fontFamily: 'monospace', fontSize: '11px',
             outline: 'none', resize: 'none'
           }

@@ -5,11 +5,11 @@ class CadEcosystemGraphicComponent {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           outline: 'none'
@@ -21,8 +21,8 @@ class CadEcosystemGraphicComponent {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -32,10 +32,10 @@ class CadEcosystemGraphicComponent {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🧩'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'Federated Multi-App Architecture: In-Process Sub-Views (Zero Iframes)'),
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Federated Multi-App Architecture: In-Process Sub-Views (Zero Iframes)'),
           makeElement('span', { style: { fontSize: '10px', background: '#8257e5', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Native Execution')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#10b981', fontFamily: 'monospace' } }, 'The Document is the Living Orchestrator')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'The Document is the Living Orchestrator')
       ]);
       wrap.appendChild(header);
 
@@ -43,8 +43,8 @@ class CadEcosystemGraphicComponent {
       const subAppTabs = makeElement('div', {
         style: {
           padding: '8px 14px',
-          background: '#0d1117',
-          borderBottom: '1px solid #161e2b',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -71,7 +71,7 @@ class CadEcosystemGraphicComponent {
 
       const rightBadge = makeElement('span', {
         id: 'eco-view-badge',
-        style: { color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)', padding: '2px 8px', borderRadius: '12px' }
+        style: { color: 'var(--dr-accent)', background: 'rgba(56, 189, 248, 0.1)', padding: '2px 8px', borderRadius: '12px' }
       }, 'Viewing: Ecosystem Topology Map');
 
       subAppTabs.appendChild(tabButtonsGroup);
@@ -86,7 +86,7 @@ class CadEcosystemGraphicComponent {
           width: '100%',
           minHeight: '460px',
           position: 'relative',
-          background: '#090d16',
+          background: 'var(--dr-surface)',
           overflow: 'hidden'
         }
       });
@@ -160,7 +160,7 @@ class CadEcosystemGraphicComponent {
 
       async function renderInProcessAccuCad(target) {
         const mountEl = makeElement('div', {
-          style: { width: '100%', height: '460px', position: 'relative', background: '#0d1117' }
+          style: { width: '100%', height: '460px', position: 'relative', background: 'var(--dr-surface-2)' }
         });
         target.appendChild(mountEl);
 
@@ -196,16 +196,16 @@ class CadEcosystemGraphicComponent {
         const card = makeElement('div', {
           style: {
             padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center',
-            justifyContent: 'center', gap: '14px', color: '#e2e8f0', fontFamily: 'monospace', height: '100%', boxSizing: 'border-box'
+            justifyContent: 'center', gap: '14px', color: 'var(--dr-text)', fontFamily: 'monospace', height: '100%', boxSizing: 'border-box'
           }
         }, [
-          makeElement('strong', { style: { color: '#f59e0b', fontSize: '13px' } }, '📱 Live TouchController P2P Pairing'),
+          makeElement('strong', { style: { color: 'var(--dr-amber)', fontSize: '13px' } }, '📱 Live TouchController P2P Pairing'),
           makeElement('div', { style: { background: '#fff', padding: '10px', borderRadius: '10px', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' } }, [
             makeElement('img', { src: qrApiUrl, style: { width: '160px', height: '160px', display: 'block' } })
           ]),
-          makeElement('div', { style: { fontSize: '11px', color: '#94a3b8', textAlign: 'center', lineHeight: '1.5' } }, [
+          makeElement('div', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', textAlign: 'center', lineHeight: '1.5' } }, [
             'Scan with your phone camera on the same Wi-Fi to test the mobile trackpad surface live.<br>',
-            makeElement('a', { href: touchUrl, target: '_blank', style: { color: '#38bdf8', textDecoration: 'none', fontWeight: 'bold' } }, 'Or open mobile simulator in new tab ↗')
+            makeElement('a', { href: touchUrl, target: '_blank', style: { color: 'var(--dr-accent)', textDecoration: 'none', fontWeight: 'bold' } }, 'Or open mobile simulator in new tab ↗')
           ])
         ]);
 

@@ -20,11 +20,11 @@ class CadIsolatedCompass3DComponent {
 
             const wrap = makeElement('div', {
               style: {
-                background: '#070a13',
-                border: '1.5px solid #21262d',
+                background: 'var(--dr-surface)',
+                border: '1.5px solid var(--dr-border)',
                 borderRadius: '12px',
                 overflow: 'hidden',
-                boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+                boxShadow: 'var(--dr-shadow-md)',
                 display: 'flex',
                 flexDirection: 'column',
                 position: 'relative',
@@ -66,8 +66,8 @@ class CadIsolatedCompass3DComponent {
             const header = makeElement('div', {
               style: {
                 padding: '10px 16px',
-                background: 'rgba(15, 23, 42, 0.95)',
-                borderBottom: '1.5px solid #21262d',
+                background: 'var(--dr-surface-2)',
+                borderBottom: '1.5px solid var(--dr-border)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -78,8 +78,8 @@ class CadIsolatedCompass3DComponent {
             }, [
               makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
                 makeElement('span', { style: { fontSize: '15px' } }, '🧭'),
-                makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad 3D Compass Studio'),
-                makeElement('span', { id: 'compass-show-status', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Interactive 3D Viewport')
+                makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad 3D Compass Studio'),
+                makeElement('span', { id: 'compass-show-status', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Interactive 3D Viewport')
               ]),
               makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
                 btnShow = makeElement('button', {
@@ -89,7 +89,7 @@ class CadIsolatedCompass3DComponent {
                 }, '▶ Animate Compass'),
                 btnExpand = makeElement('button', {
                   className: 'dr-nav-btn',
-                  style: { padding: '4px 8px', fontSize: '10px', color: '#38bdf8', borderColor: '#38bdf866' },
+                  style: { padding: '4px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
                   onclick: toggleExpand
                 }, '⛶ Fullscreen')
               ])
@@ -104,23 +104,23 @@ class CadIsolatedCompass3DComponent {
 
             const skinBar = makeElement('div', {
               style: {
-                padding: '8px 14px', background: '#090d16', borderTop: '1px solid #1e293b',
+                padding: '8px 14px', background: 'var(--dr-surface)', borderTop: '1px solid var(--dr-border)',
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 flexWrap: 'wrap', gap: '8px', fontSize: '11px', fontFamily: 'monospace', zIndex: 10
               }
             }, [
               makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
-                makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, 'Decorators:'),
+                makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, 'Decorators:'),
                 makeElement('button', { className: 'dr-tab-btn active', id: 'btn-skin-default', onclick: () => setSkin('default') }, 'Lean Core'),
-                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-steampunk', style: { color: '#d4af37' }, onclick: () => setSkin('steampunk') }, '⚙️ Steampunk Flywheels'),
-                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-artnouveau', style: { color: '#86efac' }, onclick: () => setSkin('artnouveau') }, '🌿 Art Nouveau'),
-                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-cyberpunk', style: { color: '#ff007f' }, onclick: () => setSkin('cyberpunk') }, '⚡ Cyber Bloom')
+                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-steampunk', style: { color: 'var(--dr-amber)' }, onclick: () => setSkin('steampunk') }, '⚙️ Steampunk Flywheels'),
+                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-artnouveau', style: { color: 'var(--dr-emerald)' }, onclick: () => setSkin('artnouveau') }, '🌿 Art Nouveau'),
+                makeElement('button', { className: 'dr-tab-btn', id: 'btn-skin-cyberpunk', style: { color: 'var(--dr-danger)' }, onclick: () => setSkin('cyberpunk') }, '⚡ Cyber Bloom')
               ]),
               makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
                 makeElement('button', {
                   className: 'dr-nav-btn',
                   id: 'btn-toggle-sound',
-                  style: { padding: '3px 8px', fontSize: '10px', color: soundEnabled ? '#38bdf8' : '#64748b' },
+                  style: { padding: '3px 8px', fontSize: '10px', color: soundEnabled ? 'var(--dr-accent)' : 'var(--dr-muted)' },
                   onclick: () => toggleSound()
                 }, soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF')
               ])
@@ -129,25 +129,25 @@ class CadIsolatedCompass3DComponent {
 
             const quickToolbar = makeElement('div', {
               style: {
-                padding: '8px 14px', background: '#0d1117', borderTop: '1px solid #161e2b',
+                padding: '8px 14px', background: 'var(--dr-surface-2)', borderTop: '1px solid var(--dr-border)',
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 flexWrap: 'wrap', gap: '10px', fontSize: '11px', fontFamily: 'monospace', zIndex: 10
               }
             }, [
               makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
-                makeElement('span', { style: { color: '#94a3b8', fontWeight: 'bold' } }, 'Plane:'),
+                makeElement('span', { style: { color: 'var(--dr-text-subtle)', fontWeight: 'bold' } }, 'Plane:'),
                 makeElement('button', { className: 'dr-nav-btn primary', onclick: () => { pauseShow(); app?.baseController?.setDrawingPlane('top'); onAction('top'); } }, '[T] Top'),
                 makeElement('button', { className: 'dr-nav-btn', onclick: () => { pauseShow(); app?.baseController?.setDrawingPlane('front'); onAction('front'); } }, '[F] Front'),
                 makeElement('button', { className: 'dr-nav-btn', onclick: () => { pauseShow(); app?.baseController?.setDrawingPlane('side'); onAction('side'); } }, '[S] Side'),
                 makeElement('button', { className: 'dr-nav-btn', onclick: () => { pauseShow(); app?.baseController?.setDrawingPlane('view'); onAction('view'); } }, '[V] View'),
                 makeElement('button', {
                   className: 'dr-nav-btn', id: 'btn-compass-space-toggle',
-                  style: { color: '#f59e0b', borderColor: '#f59e0b66', fontWeight: 'bold' },
+                  style: { color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)', fontWeight: 'bold' },
                   onclick: () => toggleSpaceMorph()
                 }, '[Space] Morph Mode')
               ]),
               makeElement('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } }, [
-                makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: '#00f2fe' } }, [
+                makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--dr-accent)' } }, [
                   'Squircle (t): ',
                   morphSlider = makeElement('input', {
                     type: 'range', min: '0', max: '1', step: '0.02', value: '0.5',
@@ -166,7 +166,7 @@ class CadIsolatedCompass3DComponent {
                 makeElement('button', {
                   className: 'dr-nav-btn',
                   id: 'btn-toggle-telemetry-drawer',
-                  style: { padding: '2px 8px', fontSize: '10px', color: '#10b981', borderColor: '#10b98166' },
+                  style: { padding: '2px 8px', fontSize: '10px', color: 'var(--dr-emerald)', borderColor: 'var(--dr-emerald-border)' },
                   onclick: () => toggleTelemetryDrawer()
                 }, '📐 3D Cosines ▾')
               ])
@@ -176,15 +176,15 @@ class CadIsolatedCompass3DComponent {
             const telemetryDrawer = makeElement('div', {
               id: 'compass-telemetry-drawer',
               style: {
-                background: '#090d16', borderTop: '1px solid #232d3f', padding: '12px 16px',
+                background: 'var(--dr-surface)', borderTop: '1px solid var(--dr-border)', padding: '12px 16px',
                 display: 'none', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px',
                 fontFamily: 'monospace', fontSize: '11px', lineHeight: '1.5'
               }
             }, [
-              makeElement('div', { id: 'tel-basis-x', style: { background: '#050811', border: '1px solid #ef444455', padding: '8px', borderRadius: '6px', color: '#ef4444' } }, 'X Axis (Red): [1.00, 0.00, 0.00]'),
-              makeElement('div', { id: 'tel-basis-y', style: { background: '#050811', border: '1px solid #10b98155', padding: '8px', borderRadius: '6px', color: '#10b981' } }, 'Y Axis (Green): [0.00, 0.00, -1.00]'),
+              makeElement('div', { id: 'tel-basis-x', style: { background: '#050811', border: '1px solid #ef444455', padding: '8px', borderRadius: '6px', color: 'var(--dr-danger)' } }, 'X Axis (Red): [1.00, 0.00, 0.00]'),
+              makeElement('div', { id: 'tel-basis-y', style: { background: '#050811', border: '1px solid #10b98155', padding: '8px', borderRadius: '6px', color: 'var(--dr-emerald)' } }, 'Y Axis (Green): [0.00, 0.00, -1.00]'),
               makeElement('div', { id: 'tel-basis-z', style: { background: '#050811', border: '1px solid #0080ff55', padding: '8px', borderRadius: '6px', color: '#0080ff', fontWeight: 'bold' } }, 'Z Axis (Rich Blue): [0.00, 1.00, 0.00]'),
-              makeElement('div', { id: 'tel-origin', style: { background: '#050811', border: '1px solid #38bdf855', padding: '8px', borderRadius: '6px', color: '#f8fafc' } }, 'Origin: [0.00, 0.00, 0.00]')
+              makeElement('div', { id: 'tel-origin', style: { background: '#050811', border: '1px solid #38bdf855', padding: '8px', borderRadius: '6px', color: 'var(--dr-text-strong)' } }, 'Origin: [0.00, 0.00, 0.00]')
             ]);
             wrap.appendChild(telemetryDrawer);
             container.appendChild(wrap);

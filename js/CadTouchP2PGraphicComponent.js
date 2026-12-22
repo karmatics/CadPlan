@@ -5,11 +5,11 @@ class CadTouchP2PGraphicComponent {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           userSelect: 'none'
@@ -19,8 +19,8 @@ class CadTouchP2PGraphicComponent {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -30,8 +30,8 @@ class CadTouchP2PGraphicComponent {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '📱'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Two-Handed CAD & TouchController Live Studio'),
-          makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Kinetic Inertia')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Two-Handed CAD & TouchController Live Studio'),
+          makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Kinetic Inertia')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
           btnSim = makeElement('button', {
@@ -52,16 +52,16 @@ class CadTouchP2PGraphicComponent {
           display: 'grid',
           gridTemplateColumns: 'minmax(320px, 360px) 1fr',
           minHeight: '380px',
-          background: '#090d16',
-          borderBottom: '1px solid #21262d'
+          background: 'var(--dr-surface)',
+          borderBottom: '1px solid var(--dr-border)'
         }
       });
 
       const phoneShell = makeElement('div', {
         style: {
           padding: '16px',
-          background: '#0c1220',
-          borderRight: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderRight: '1px solid var(--dr-border)',
           display: 'flex',
           flexDirection: 'column',
           gap: '10px'
@@ -69,10 +69,10 @@ class CadTouchP2PGraphicComponent {
       });
 
       phoneShell.appendChild(makeElement('div', {
-        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace' }
+        style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace' }
       }, [
-        makeElement('strong', { style: { color: '#00f2fe' } }, 'TOUCH CONTROLLER (LEFT HAND)'),
-        makeElement('span', { style: { color: '#10b981', fontSize: '10px' } }, '● P2P Active')
+        makeElement('strong', { style: { color: 'var(--dr-accent)' } }, 'TOUCH CONTROLLER (LEFT HAND)'),
+        makeElement('span', { style: { color: 'var(--dr-emerald)', fontSize: '10px' } }, '● P2P Active')
       ]));
 
       const trackpadsBox = makeElement('div', {
@@ -82,7 +82,7 @@ class CadTouchP2PGraphicComponent {
       const leftPad = makeElement('div', {
         id: 'sim-left-trackpad',
         style: {
-          background: '#161e2b',
+          background: 'var(--dr-surface-2)',
           border: '1.5px solid rgba(56, 189, 248, 0.4)',
           borderRadius: '10px',
           padding: '10px',
@@ -94,15 +94,15 @@ class CadTouchP2PGraphicComponent {
           position: 'relative'
         }
       }, [
-        makeElement('div', { style: { fontSize: '10px', fontWeight: 'bold', color: '#38bdf8', fontFamily: 'monospace' } }, 'LEFT TRACKPAD\n[Navigation]'),
-        makeElement('div', { style: { fontSize: '9px', color: '#64748b', textAlign: 'center', lineHeight: '1.4' } }, 'Drag/Flick: Orbit\nWheel: Zoom\nDouble-tap: Mode'),
-        makeElement('div', { id: 'sim-left-status', style: { fontSize: '9px', color: '#10b981', fontFamily: 'monospace', textAlign: 'center' } }, 'Orbit: active')
+        makeElement('div', { style: { fontSize: '10px', fontWeight: 'bold', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'LEFT TRACKPAD\n[Navigation]'),
+        makeElement('div', { style: { fontSize: '9px', color: 'var(--dr-muted)', textAlign: 'center', lineHeight: '1.4' } }, 'Drag/Flick: Orbit\nWheel: Zoom\nDouble-tap: Mode'),
+        makeElement('div', { id: 'sim-left-status', style: { fontSize: '9px', color: 'var(--dr-emerald)', fontFamily: 'monospace', textAlign: 'center' } }, 'Orbit: active')
       ]);
 
       const rightPad = makeElement('div', {
         id: 'sim-right-trackpad',
         style: {
-          background: '#161e2b',
+          background: 'var(--dr-surface-2)',
           border: '1.5px solid rgba(16, 185, 129, 0.4)',
           borderRadius: '10px',
           padding: '10px',
@@ -114,9 +114,9 @@ class CadTouchP2PGraphicComponent {
           position: 'relative'
         }
       }, [
-        makeElement('div', { style: { fontSize: '10px', fontWeight: 'bold', color: '#10b981', fontFamily: 'monospace' } }, 'RIGHT TRACKPAD\n[Sliders & Tools]'),
-        makeElement('div', { style: { fontSize: '9px', color: '#64748b', textAlign: 'center', lineHeight: '1.4' } }, '↕ Vertical: Pick Slider\n↔ Horiz: Scrub Value'),
-        makeElement('div', { id: 'sim-right-status', style: { fontSize: '9px', color: '#f59e0b', fontFamily: 'monospace', textAlign: 'center' } }, 'Target: Fillet R')
+        makeElement('div', { style: { fontSize: '10px', fontWeight: 'bold', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'RIGHT TRACKPAD\n[Sliders & Tools]'),
+        makeElement('div', { style: { fontSize: '9px', color: 'var(--dr-muted)', textAlign: 'center', lineHeight: '1.4' } }, '↕ Vertical: Pick Slider\n↔ Horiz: Scrub Value'),
+        makeElement('div', { id: 'sim-right-status', style: { fontSize: '9px', color: 'var(--dr-amber)', fontFamily: 'monospace', textAlign: 'center' } }, 'Target: Fillet R')
       ]);
 
       trackpadsBox.appendChild(leftPad);
@@ -133,7 +133,7 @@ class CadTouchP2PGraphicComponent {
       const svg = makeElement('svg:svg', {
         id: 'touch-sim-svg',
         viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '300px',
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
       });
 
       const gridPat = makeElement('svg:pattern', { id: 'sim-grid-pat', width: '20', height: '20', patternUnits: 'userSpaceOnUse' },
@@ -158,24 +158,24 @@ class CadTouchP2PGraphicComponent {
 
       const slidersDeck = makeElement('div', {
         style: {
-          padding: '10px 16px', background: '#0a0e1a', display: 'flex',
+          padding: '10px 16px', background: 'var(--dr-surface)', display: 'flex',
           justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px',
           fontSize: '11px', fontFamily: 'monospace'
         }
       });
 
       const slider1 = makeElement('div', { id: 'sim-slider-row-0', style: { padding: '4px 8px', borderRadius: '4px', border: '1px solid #00f2fe' } }, [
-        makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, '1. Corner Fillet R: '),
+        makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, '1. Corner Fillet R: '),
         makeElement('span', { id: 'sim-val-fillet' }, '25px')
       ]);
 
-      const slider2 = makeElement('div', { id: 'sim-slider-row-1', style: { padding: '4px 8px', borderRadius: '4px', border: '1px solid #334155' } }, [
-        makeElement('span', { style: { color: '#10b981', fontWeight: 'bold' } }, '2. Line Width: '),
+      const slider2 = makeElement('div', { id: 'sim-slider-row-1', style: { padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--dr-border)' } }, [
+        makeElement('span', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold' } }, '2. Line Width: '),
         makeElement('span', { id: 'sim-val-depth' }, '4px')
       ]);
 
-      const slider3 = makeElement('div', { id: 'sim-slider-row-2', style: { padding: '4px 8px', borderRadius: '4px', border: '1px solid #334155' } }, [
-        makeElement('span', { style: { color: '#f59e0b', fontWeight: 'bold' } }, '3. AccuDraw Z: '),
+      const slider3 = makeElement('div', { id: 'sim-slider-row-2', style: { padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--dr-border)' } }, [
+        makeElement('span', { style: { color: 'var(--dr-amber)', fontWeight: 'bold' } }, '3. AccuDraw Z: '),
         makeElement('span', { id: 'sim-val-z' }, '0mm')
       ]);
 

@@ -7,11 +7,11 @@ class CadSteampunkCompassComponent {
         style: {
           width: '100%',
           minHeight: '440px',
-          background: '#070a13',
+          background: 'var(--dr-surface)',
           borderRadius: '12px',
           border: '1.5px solid #d4af3744',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           position: 'relative'
@@ -21,7 +21,7 @@ class CadSteampunkCompassComponent {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(20, 16, 8, 0.95)',
+          background: 'var(--dr-surface-2)',
           borderBottom: '1px solid #d4af3744',
           display: 'flex',
           justifyContent: 'space-between',
@@ -32,10 +32,10 @@ class CadSteampunkCompassComponent {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '⚙️'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#d4af37', fontFamily: 'monospace' } }, 'accuCad Steampunk Flywheel Decorator (Pluggable HUD)'),
-          makeElement('span', { style: { fontSize: '10px', background: 'rgba(212, 175, 55, 0.15)', color: '#d4af37', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Kinetic Momentum')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-amber)', fontFamily: 'monospace' } }, 'accuCad Steampunk Flywheel Decorator (Pluggable HUD)'),
+          makeElement('span', { style: { fontSize: '10px', background: 'rgba(212, 175, 55, 0.15)', color: 'var(--dr-amber)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Kinetic Momentum')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Orbit camera to impart rotational torque to the gears')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Orbit camera to impart rotational torque to the gears')
       ]);
       wrap.appendChild(header);
 
@@ -119,11 +119,11 @@ class CadArtNouveauCompassComponent {
         style: {
           width: '100%',
           minHeight: '440px',
-          background: '#070a13',
+          background: 'var(--dr-surface)',
           borderRadius: '12px',
           border: '1.5px solid #10b98144',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           position: 'relative'
@@ -133,7 +133,7 @@ class CadArtNouveauCompassComponent {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(8, 20, 14, 0.95)',
+          background: 'var(--dr-surface-2)',
           borderBottom: '1px solid #10b98144',
           display: 'flex',
           justifyContent: 'space-between',
@@ -144,10 +144,10 @@ class CadArtNouveauCompassComponent {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🌿'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#86efac', fontFamily: 'monospace' } }, 'accuCad Art Nouveau Botanical Decorator'),
-          makeElement('span', { style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Curved Organic Tendrils')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-emerald)', fontFamily: 'monospace' } }, 'accuCad Art Nouveau Botanical Decorator'),
+          makeElement('span', { style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.15)', color: 'var(--dr-emerald)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Curved Organic Tendrils')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontStyle: 'italic' } }, 'Golden vines & jade nodes demonstrating aesthetic decoupling')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic' } }, 'Golden vines & jade nodes demonstrating aesthetic decoupling')
       ]);
       wrap.appendChild(header);
 

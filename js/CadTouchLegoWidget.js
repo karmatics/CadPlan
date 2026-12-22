@@ -10,11 +10,11 @@ class CadTouchLegoWidget {
     const wrap = makeElement('div', {
       style: {
         width: '100%',
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -25,8 +25,8 @@ class CadTouchLegoWidget {
     const header = makeElement('div', {
       style: {
         padding: '9px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -36,9 +36,9 @@ class CadTouchLegoWidget {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
         makeElement('span', { style: { fontSize: '14px' } }, '📱'),
-        makeElement('strong', { style: { fontSize: '12.5px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Lego Slice: On-Demand P2P TouchController'),
+        makeElement('strong', { style: { fontSize: '12.5px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Lego Slice: On-Demand P2P TouchController'),
         statusPill = makeElement('span', {
-          style: { fontSize: '10px', background: 'rgba(56, 189, 248, 0.14)', color: '#38bdf8', border: '1px solid #38bdf844', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
+          style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', border: '1px solid #38bdf844', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
         }, 'Touch Slice: Not Loaded')
       ]),
       btnLoadTouch = makeElement('button', {
@@ -54,15 +54,15 @@ class CadTouchLegoWidget {
         display: 'grid',
         gridTemplateColumns: '210px 1fr',
         minHeight: '300px',
-        background: '#0d1117',
+        background: 'var(--dr-surface-2)',
         gap: '1px'
       }
     });
 
     const phoneTray = makeElement('div', {
       style: {
-        background: '#0f141e',
-        borderRight: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderRight: '1px solid var(--dr-border)',
         padding: '10px',
         display: 'flex',
         flexDirection: 'column',
@@ -71,11 +71,11 @@ class CadTouchLegoWidget {
         gap: '8px',
         fontFamily: 'monospace',
         fontSize: '10.5px',
-        color: '#94a3b8',
+        color: 'var(--dr-text-subtle)',
         textAlign: 'center'
       }
     }, [
-      makeElement('div', { style: { color: '#f8fafc', fontWeight: 'bold' } }, 'Zero Preloaded WebRTC'),
+      makeElement('div', { style: { color: 'var(--dr-text-strong)', fontWeight: 'bold' } }, 'Zero Preloaded WebRTC'),
       makeElement('div', {}, 'PeerJS & QRCode stay unloaded until you click "Snap In TouchController".')
     ]);
 

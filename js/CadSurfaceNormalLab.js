@@ -16,11 +16,11 @@ class CadSurfaceNormalLab {
       style: {
         width: '100%',
         minHeight: '620px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -30,8 +30,8 @@ class CadSurfaceNormalLab {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -42,8 +42,8 @@ class CadSurfaceNormalLab {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '⚡'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Surface Normal Alignment ("Q" Key) & Reset Reversion]'),
-        makeElement('span', { id: 'surface-lab-status-badge', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Top Baseline Plane')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad [Sub-View: Surface Normal Alignment ("Q" Key) & Reset Reversion]'),
+        makeElement('span', { id: 'surface-lab-status-badge', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Top Baseline Plane')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         makeElement('button', {
@@ -54,7 +54,7 @@ class CadSurfaceNormalLab {
         }, '[Q] Latch Surface Normal'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#f59e0b', borderColor: '#f59e0b66' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
           onclick: () => triggerResetReversion()
         }, 'Esc / Reset Reversion')
       ])
@@ -67,7 +67,7 @@ class CadSurfaceNormalLab {
         gridTemplateColumns: 'minmax(320px, 1.35fr) minmax(280px, 1fr)',
         flex: 1,
         minHeight: '480px',
-        background: '#21262d',
+        background: 'var(--dr-border)',
         gap: '1px'
       }
     });
@@ -81,26 +81,26 @@ class CadSurfaceNormalLab {
     // Right Column: Surface Normal Telemetry & Quick Chamfers
     const rightCol = makeElement('div', {
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
         fontFamily: 'monospace',
         fontSize: '11px',
-        color: '#cbd5e1'
+        color: 'var(--dr-text)'
       }
     });
 
     const telemetryCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1px solid #1e293b', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '8px', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe' } }, 'SURFACE NORMAL & GRAM-SCHMIDT MATRIX:'),
-      hitFaceLabel = makeElement('div', { style: { color: '#38bdf8' } }, 'Candidate Surface: Hover 3D chamfers'),
-      normalVectorLabel = makeElement('div', { style: { color: '#10b981' } }, 'Normal Vector (Z_c): [0.00, 1.00, 0.00]'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)' } }, 'SURFACE NORMAL & GRAM-SCHMIDT MATRIX:'),
+      hitFaceLabel = makeElement('div', { style: { color: 'var(--dr-accent)' } }, 'Candidate Surface: Hover 3D chamfers'),
+      normalVectorLabel = makeElement('div', { style: { color: 'var(--dr-emerald)' } }, 'Normal Vector (Z_c): [0.00, 1.00, 0.00]'),
       basisXLabel = makeElement('div', {}, 'Tangent Vector (X_c): [1.00, 0.00, 0.00]'),
       basisYLabel = makeElement('div', {}, 'Bitangent Vector (Y_c): [0.00, 0.00, -1.00]')
     ]);
@@ -110,11 +110,11 @@ class CadSurfaceNormalLab {
     // Quick Chamfer Buttons
     const presetsCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1px solid #1e293b', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '8px'
       }
     }, [
-      makeElement('strong', { style: { color: '#f59e0b' } }, 'QUICK TEST PLANES:'),
+      makeElement('strong', { style: { color: 'var(--dr-amber)' } }, 'QUICK TEST PLANES:'),
       makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
         makeElement('button', {
           className: 'dr-nav-btn',
@@ -139,10 +139,10 @@ class CadSurfaceNormalLab {
     const noteCard = makeElement('div', {
       style: {
         background: 'rgba(0, 242, 254, 0.05)', borderLeft: '3px solid #00f2fe',
-        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: '#cbd5e1', lineHeight: '1.5'
+        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: 'var(--dr-text)', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe', display: 'block', marginBottom: '2px' } }, 'Rob Brown\'s Reset Reversion Invariant:'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '2px' } }, 'Rob Brown\'s Reset Reversion Invariant:'),
       'In legacy CAD, rotating a plane was destructive: if you cancelled the tool, your coordinate system remained stranded at an awkward skew. In AccuDraw, ',
       makeElement('strong', { style: { color: '#fff' } }, 'Reset (Right-Click / Esc) instantly unwinds context rotation'),
       ', restoring the baseline plane you were working on.'

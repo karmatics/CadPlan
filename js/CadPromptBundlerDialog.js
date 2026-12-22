@@ -8,7 +8,7 @@ class CadPromptBundlerDialog {
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
-              color: '#c9d1d9',
+              color: 'var(--dr-text)',
               fontFamily: 'system-ui, -apple-system, monospace',
               fontSize: '12px'
             }
@@ -16,13 +16,13 @@ class CadPromptBundlerDialog {
 
           // Preset Selector
           const presetRow = makeElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px' } }, [
-            makeElement('label', { style: { fontWeight: 'bold', color: '#00f2fe' } }, '🎯 Context Granularity & Starter Prompt Preset:'),
+            makeElement('label', { style: { fontWeight: 'bold', color: 'var(--dr-accent)' } }, '🎯 Context Granularity & Starter Prompt Preset:'),
             makeElement('select', {
               id: 'cp-bundle-preset',
               style: {
-                background: '#0d1117',
-                color: '#f0f6fc',
-                border: '1px solid #30363d',
+                background: 'var(--dr-surface-2)',
+                color: 'var(--dr-text-strong)',
+                border: '1px solid var(--dr-border)',
                 padding: '6px 8px',
                 borderRadius: '6px',
                 fontFamily: 'monospace'
@@ -47,10 +47,10 @@ class CadPromptBundlerDialog {
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '8px',
-              background: '#070a13',
+              background: 'var(--dr-surface)',
               padding: '10px',
               borderRadius: '6px',
-              border: '1px solid #21262d',
+              border: '1px solid var(--dr-border)',
               maxHeight: '380px',
               overflowY: 'auto'
             }
@@ -101,7 +101,7 @@ class CadPromptBundlerDialog {
               style: {
                 cursor: 'pointer',
                 fontSize: '11px',
-                color: opt.id === 'opt_embed_source' ? '#e3b341' : (opt.id === 'opt_interview' || opt.id === 'opt_meta' ? '#00f2fe' : (opt.id.startsWith('opt_cadcraft_') || opt.id.startsWith('opt_itwin_') ? '#7ee787' : '#c9d1d9'))
+                color: opt.id === 'opt_embed_source' ? '#e3b341' : (opt.id === 'opt_interview' || opt.id === 'opt_meta' ? 'var(--dr-accent)' : (opt.id.startsWith('opt_cadcraft_') || opt.id.startsWith('opt_itwin_') ? '#7ee787' : 'var(--dr-text)'))
               }
             }, opt.label);
 
@@ -112,7 +112,7 @@ class CadPromptBundlerDialog {
 
           const statsBox = makeElement('div', {
             id: 'cp-bundle-stats',
-            style: { fontSize: '11px', color: '#8b949e', fontStyle: 'italic', textAlign: 'right' }
+            style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic', textAlign: 'right' }
           }, 'Estimated payload: ~95,000 tokens • Complete System Context');
           content.appendChild(statsBox);
 
@@ -121,7 +121,7 @@ class CadPromptBundlerDialog {
           }, [
             makeElement('button', {
               className: 'dr-nav-btn',
-              style: { padding: '6px 12px', background: '#271052', color: '#d2a8ff', borderColor: '#8257e5' },
+              style: { padding: '6px 12px', background: '#271052', color: 'var(--dr-purple)', borderColor: '#8257e5' },
               onclick: () => {
                 const text = CadPromptBundlerDialog._generateMarkdownBundle();
                 if (typeof OutboxQueue !== 'undefined' && OutboxQueue.addBundle) {

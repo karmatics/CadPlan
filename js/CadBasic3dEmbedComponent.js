@@ -53,11 +53,11 @@ class CadBasic3dEmbedComponent {
     const wrap = makeElement('div', {
       style: {
         width: '100%',
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -69,8 +69,8 @@ class CadBasic3dEmbedComponent {
     const header = makeElement('div', {
       style: {
         padding: '10px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -80,12 +80,12 @@ class CadBasic3dEmbedComponent {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🧱'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Basic3D Lego Embed (Composable CAD)'),
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Basic3D Lego Embed (Composable CAD)'),
         sliceStatusBadge = makeElement('span', {
           style: {
             fontSize: '10px',
-            background: 'rgba(56, 189, 248, 0.14)',
-            color: '#38bdf8',
+            background: 'var(--dr-accent-soft)',
+            color: 'var(--dr-accent)',
             border: '1px solid rgba(56, 189, 248, 0.35)',
             padding: '2px 8px',
             borderRadius: '12px',
@@ -98,8 +98,8 @@ class CadBasic3dEmbedComponent {
         style: {
           fontSize: '10px',
           background: 'rgba(100, 116, 139, 0.15)',
-          color: '#94a3b8',
-          border: '1px solid #334155',
+          color: 'var(--dr-text-subtle)',
+          border: '1px solid var(--dr-border)',
           padding: '2px 8px',
           borderRadius: '12px',
           fontFamily: 'monospace'
@@ -113,15 +113,15 @@ class CadBasic3dEmbedComponent {
         display: 'grid',
         gridTemplateColumns: '245px 1fr',
         minHeight: '460px',
-        background: '#0d1117',
+        background: 'var(--dr-surface-2)',
         gap: '1px'
       }
     });
 
     const uiTray = makeElement('div', {
       style: {
-        background: '#0f141e',
-        borderRight: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderRight: '1px solid var(--dr-border)',
         overflowY: 'auto',
         maxHeight: '520px'
       }
@@ -132,7 +132,7 @@ class CadBasic3dEmbedComponent {
         position: 'relative',
         minHeight: '460px',
         width: '100%',
-        background: '#161b22'
+        background: 'var(--dr-surface-2)'
       }
     });
 
@@ -143,11 +143,11 @@ class CadBasic3dEmbedComponent {
     const footer = makeElement('div', {
       style: {
         padding: '7px 14px',
-        background: '#0a0e1a',
-        borderTop: '1px solid #21262d',
+        background: 'var(--dr-surface)',
+        borderTop: '1px solid var(--dr-border)',
         fontSize: '11px',
         fontFamily: 'monospace',
-        color: '#94a3b8',
+        color: 'var(--dr-text-subtle)',
         display: 'flex',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
@@ -155,7 +155,7 @@ class CadBasic3dEmbedComponent {
       }
     }, [
       makeElement('span', {}, 'Click "Load AccuDraw" or "Load CAD Tools" on the left to snap capabilities onto Basic3D.'),
-      makeElement('span', { style: { color: '#10b981' } }, 'Click outside to return keyboard & wheel scroll to document')
+      makeElement('span', { style: { color: 'var(--dr-emerald)' } }, 'Click outside to return keyboard & wheel scroll to document')
     ]);
     wrap.appendChild(footer);
 

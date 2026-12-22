@@ -11,11 +11,11 @@ class CadDynamicDimensionHudLab {
       style: {
         width: '100%',
         minHeight: '580px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -25,8 +25,8 @@ class CadDynamicDimensionHudLab {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -37,8 +37,8 @@ class CadDynamicDimensionHudLab {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '📐'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'accuCad Dynamic Dimension HUD & Distance Memory Lab'),
-        makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Real-Time Vector Inset')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad Dynamic Dimension HUD & Distance Memory Lab'),
+        makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Real-Time Vector Inset')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         makeElement('button', {
@@ -76,22 +76,22 @@ class CadDynamicDimensionHudLab {
         position: 'absolute',
         bottom: '12px',
         left: '12px',
-        background: 'rgba(15, 23, 42, 0.94)',
+        background: 'var(--dr-surface-2)',
         border: '1px solid rgba(56, 189, 248, 0.35)',
         borderRadius: '8px',
         padding: '8px 12px',
         fontFamily: 'monospace',
         fontSize: '11px',
-        color: '#f8fafc',
+        color: 'var(--dr-text-strong)',
         zIndex: 100,
         pointerEvents: 'none',
         lineHeight: '1.45',
         boxShadow: '0 4px 16px rgba(0,0,0,0.6)'
       }
     }, [
-      makeElement('div', { style: { color: '#38bdf8', fontWeight: 'bold', marginBottom: '2px' } }, 'RELATIVE VECTOR DELTA:'),
+      makeElement('div', { style: { color: 'var(--dr-accent)', fontWeight: 'bold', marginBottom: '2px' } }, 'RELATIVE VECTOR DELTA:'),
       dimensionReadout = makeElement('div', {}, 'DX: +0.0000 | DY: +0.0000 | DZ: +0.0000'),
-      polarReadout = makeElement('div', { style: { color: '#f59e0b', fontSize: '10px' } }, 'Dist: 0.0000 | Angle: 0.00°')
+      polarReadout = makeElement('div', { style: { color: 'var(--dr-amber)', fontSize: '10px' } }, 'Dist: 0.0000 | Angle: 0.00°')
     ]);
     var dimensionReadout, polarReadout;
     wrap.appendChild(overlay);

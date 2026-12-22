@@ -5,11 +5,11 @@ class Cad2Dto3DRoundTripGraphic {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           outline: 'none'
@@ -21,8 +21,8 @@ class Cad2Dto3DRoundTripGraphic {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -32,10 +32,10 @@ class Cad2Dto3DRoundTripGraphic {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🔄'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Interactive 2D ↔ 3D Round-Trip Engine: AutoCAD OCS to AccuDraw WCS'),
-          makeElement('span', { style: { fontSize: '10px', background: '#10b981', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Verified Invertibility')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Interactive 2D ↔ 3D Round-Trip Engine: AutoCAD OCS to AccuDraw WCS'),
+          makeElement('span', { style: { fontSize: '10px', background: 'var(--dr-emerald)', color: '#000', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Verified Invertibility')
         ]),
-        makeElement('span', { id: 'rt-invert-badge', style: { fontSize: '11px', color: '#10b981', fontFamily: 'monospace', fontWeight: 'bold' } }, '✓ Machine Epsilon: Δ = 0.000000 mm')
+        makeElement('span', { id: 'rt-invert-badge', style: { fontSize: '11px', color: 'var(--dr-emerald)', fontFamily: 'monospace', fontWeight: 'bold' } }, '✓ Machine Epsilon: Δ = 0.000000 mm')
       ]);
       wrap.appendChild(header);
 
@@ -43,8 +43,8 @@ class Cad2Dto3DRoundTripGraphic {
       const controlsBar = makeElement('div', {
         style: {
           padding: '8px 14px',
-          background: '#0d1117',
-          borderBottom: '1px solid #161e2b',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -56,14 +56,14 @@ class Cad2Dto3DRoundTripGraphic {
       });
 
       const presetGroup = makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
-        makeElement('span', { style: { color: '#94a3b8', fontWeight: 'bold' } }, 'Presets:'),
+        makeElement('span', { style: { color: 'var(--dr-text-subtle)', fontWeight: 'bold' } }, 'Presets:'),
         makeElement('button', { className: 'dr-tab-btn active', id: 'rt-btn-tab', onclick: () => loadPreset('tab') }, 'Angled Tab'),
         makeElement('button', { className: 'dr-tab-btn', id: 'rt-btn-rafter', onclick: () => loadPreset('rafter') }, 'Roof Rafter'),
         makeElement('button', { className: 'dr-tab-btn', id: 'rt-btn-cam', onclick: () => loadPreset('cam') }, 'Keyway Cam')
       ]);
 
       const planeButtons = makeElement('div', { style: { display: 'flex', gap: '4px', alignItems: 'center' } }, [
-        makeElement('span', { style: { color: '#38bdf8', fontWeight: 'bold' } }, 'Normal:'),
+        makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, 'Normal:'),
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setNormal(0, 1, 0) }, 'Top'),
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setNormal(0, 0, 1) }, 'Front'),
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setNormal(1, 0, 0) }, 'Side'),
@@ -80,7 +80,7 @@ class Cad2Dto3DRoundTripGraphic {
           display: 'grid',
           gridTemplateColumns: 'minmax(300px, 1fr) minmax(340px, 1.2fr)',
           gap: '1px',
-          background: '#21262d'
+          background: 'var(--dr-border)'
         }
       });
 
@@ -89,31 +89,31 @@ class Cad2Dto3DRoundTripGraphic {
 
       // Left Pane: 2D Planar OCS View
       const leftPane = makeElement('div', {
-        style: { background: '#090d16', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }
+        style: { background: 'var(--dr-surface)', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }
       });
       leftPane.appendChild(makeElement('div', {
         style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', fontFamily: 'monospace' }
       }, [
-        makeElement('strong', { style: { color: '#38bdf8' } }, '1. 2D Planar OCS Entity Space (u, v)'),
-        makeElement('span', { style: { color: '#64748b' } }, 'AutoCAD LWPOLYLINE')
+        makeElement('strong', { style: { color: 'var(--dr-accent)' } }, '1. 2D Planar OCS Entity Space (u, v)'),
+        makeElement('span', { style: { color: 'var(--dr-muted)' } }, 'AutoCAD LWPOLYLINE')
       ]));
 
       const svgLeft = makeElement('svg:svg', {
         viewBox: `0 0 ${W_HALF} ${H_CANVAS}`, width: '100%', height: `${H_CANVAS}px`,
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
       });
       leftPane.appendChild(svgLeft);
       stageGrid.appendChild(leftPane);
 
       // Right Pane: 3D World Space (WCS) View
       const rightPane = makeElement('div', {
-        style: { background: '#090d16', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }
+        style: { background: 'var(--dr-surface)', padding: '12px', display: 'flex', flexDirection: 'column', gap: '6px' }
       });
 
       rightPane.appendChild(makeElement('div', {
         style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', fontFamily: 'monospace' }
       }, [
-        makeElement('strong', { style: { color: '#10b981' } }, '2. 3D World Space (WCS) + AccuDraw Compass'),
+        makeElement('strong', { style: { color: 'var(--dr-emerald)' } }, '2. 3D World Space (WCS) + AccuDraw Compass'),
         makeElement('div', { style: { display: 'flex', gap: '4px' } }, [
           btnIsoMode = makeElement('button', {
             className: 'dr-tab-btn active', id: 'btn-rt-iso',
@@ -131,7 +131,7 @@ class Cad2Dto3DRoundTripGraphic {
       const svgRight = makeElement('svg:svg', {
         id: 'rt-svg-right-pane',
         viewBox: `0 0 ${W_HALF} ${H_CANVAS}`, width: '100%', height: `${H_CANVAS}px`,
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
       });
       rightPane.appendChild(svgRight);
 
@@ -149,8 +149,8 @@ class Cad2Dto3DRoundTripGraphic {
       const telemetryBox = makeElement('div', {
         style: {
           padding: '12px 16px',
-          background: '#0a0e1a',
-          borderTop: '1px solid #21262d',
+          background: 'var(--dr-surface)',
+          borderTop: '1px solid var(--dr-border)',
           display: 'grid',
           gridTemplateColumns: '1.2fr 1fr',
           gap: '14px',
@@ -162,14 +162,14 @@ class Cad2Dto3DRoundTripGraphic {
 
       const mathReadout = makeElement('div', {
         id: 'rt-math-readout',
-        style: { background: '#070a13', border: '1px solid #1e293b', borderRadius: '6px', padding: '10px', color: '#cbd5e1' }
+        style: { background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '6px', padding: '10px', color: 'var(--dr-text)' }
       });
 
       const dxfReadout = makeElement('pre', {
         id: 'rt-dxf-readout',
         style: {
-          background: '#070a13', border: '1px solid #1e293b', borderRadius: '6px', padding: '10px',
-          color: '#7ee787', fontSize: '10.5px', margin: 0, maxHeight: '110px', overflowY: 'auto', whiteSpace: 'pre'
+          background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '6px', padding: '10px',
+          color: 'var(--dr-code-text)', fontSize: '10.5px', margin: 0, maxHeight: '110px', overflowY: 'auto', whiteSpace: 'pre'
         }
       });
 
@@ -403,11 +403,11 @@ class Cad2Dto3DRoundTripGraphic {
         }
 
         mathReadout.innerHTML = `
-          <div style="color:#00f2fe; font-weight:bold; margin-bottom:4px;">📐 OCS Arbitrary Axis Matrix [cadcraft-geom::mat::Mat4]:</div>
+          <div style="color:var(--dr-accent); font-weight:bold; margin-bottom:4px;">📐 OCS Arbitrary Axis Matrix [cadcraft-geom::mat::Mat4]:</div>
           <div>Ax: [${ocs.ax.map(n => n.toFixed(3)).join(', ')}]</div>
           <div>Ay: [${ocs.ay.map(n => n.toFixed(3)).join(', ')}]</div>
           <div>N:  [${ocs.n.map(n => n.toFixed(3)).join(', ')}] (Elevation: ${state.elevation.toFixed(1)})</div>
-          <div style="color:#10b981; font-weight:bold; margin-top:6px;">WCS Vertex 0: [${wcsPoints[0].map(n => n.toFixed(2)).join(', ')}]</div>
+          <div style="color:var(--dr-emerald); font-weight:bold; margin-top:6px;">WCS Vertex 0: [${wcsPoints[0].map(n => n.toFixed(2)).join(', ')}]</div>
         `;
 
         let dxfText = `0\nLWPOLYLINE\n8\nACCUDRAW_3D\n90\n${state.vertices.length}\n70\n1\n`;

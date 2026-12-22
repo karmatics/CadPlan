@@ -13,14 +13,14 @@ class CadModelStudioComponent {
         style: {
           width: '100%',
           minHeight: '620px',
-          background: '#070a13',
+          background: 'var(--dr-surface)',
           borderRadius: '12px',
-          border: '1.5px solid #21262d',
+          border: '1.5px solid var(--dr-border)',
           overflow: 'hidden',
           position: 'relative',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           transition: 'all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)'
         }
       });
@@ -60,22 +60,22 @@ class CadModelStudioComponent {
       const topBar = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           fontSize: '11px',
           fontFamily: 'monospace',
-          color: '#8b949e',
+          color: 'var(--dr-text-subtle)',
           flexWrap: 'wrap',
           gap: '8px',
           zIndex: 10
         }
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
-          makeElement('strong', { style: { color: '#00f2fe' } }, '📦 accuCad [Model Studio & PBR Assembly]'),
-          makeElement('span', { style: { color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '2px 6px', borderRadius: '4px' } }, '● PBR Clearcoats')
+          makeElement('strong', { style: { color: 'var(--dr-accent)' } }, '📦 accuCad [Model Studio & PBR Assembly]'),
+          makeElement('span', { style: { color: 'var(--dr-emerald)', background: 'rgba(16, 185, 129, 0.1)', padding: '2px 6px', borderRadius: '4px' } }, '● PBR Clearcoats')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
           makeElement('button', {
@@ -95,12 +95,12 @@ class CadModelStudioComponent {
           }, '🗿 Clay'),
           makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '3px 8px', fontSize: '10px', color: '#c084fc', borderColor: '#c084fc66' },
+            style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-purple)', borderColor: 'var(--dr-purple-border)' },
             onclick: () => triggerFaceAlign()
           }, '[Q] Align Normal'),
           btnExpand = makeElement('button', {
             className: 'dr-nav-btn',
-            style: { padding: '3px 8px', fontSize: '10px', color: '#38bdf8', borderColor: '#38bdf866' },
+            style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' },
             onclick: toggleExpand
           }, '⛶ Fullscreen')
         ])
@@ -110,13 +110,13 @@ class CadModelStudioComponent {
       // Live PBR Slider Bar
       const pbrBar = makeElement('div', {
         style: {
-          padding: '6px 14px', background: '#090d16', borderBottom: '1px solid #1e293b',
+          padding: '6px 14px', background: 'var(--dr-surface)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8', flexWrap: 'wrap', gap: '10px'
+          fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)', flexWrap: 'wrap', gap: '10px'
         }
       }, [
         makeElement('div', { style: { display: 'flex', gap: '12px', alignItems: 'center' } }, [
-          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: '#00f2fe' } }, [
+          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--dr-accent)' } }, [
             'Clearcoat: ',
             makeElement('input', {
               type: 'range', min: '0', max: '1', step: '0.05', value: '0.8',
@@ -124,7 +124,7 @@ class CadModelStudioComponent {
               oninput: (e) => applyPbrValue('clearcoat', parseFloat(e.target.value))
             })
           ]),
-          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: '#10b981' } }, [
+          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--dr-emerald)' } }, [
             'Roughness: ',
             makeElement('input', {
               type: 'range', min: '0.05', max: '1', step: '0.05', value: '0.15',
@@ -132,7 +132,7 @@ class CadModelStudioComponent {
               oninput: (e) => applyPbrValue('roughness', parseFloat(e.target.value))
             })
           ]),
-          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b' } }, [
+          makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--dr-amber)' } }, [
             'Metalness: ',
             makeElement('input', {
               type: 'range', min: '0', max: '1', step: '0.05', value: '0.1',
@@ -141,7 +141,7 @@ class CadModelStudioComponent {
             })
           ])
         ]),
-        makeElement('span', { style: { color: '#64748b' } }, 'Hover surface + press [Q] to latch plane')
+        makeElement('span', { style: { color: 'var(--dr-muted)' } }, 'Hover surface + press [Q] to latch plane')
       ]);
       wrap.appendChild(pbrBar);
 
@@ -152,20 +152,20 @@ class CadModelStudioComponent {
           width: '100%',
           minHeight: '440px',
           position: 'relative',
-          background: '#050811'
+          background: 'var(--dr-code-bg)'
         }
       });
       wrap.appendChild(appMount);
 
       const bottomBar = makeElement('div', {
         style: {
-          padding: '8px 14px', background: '#0d1117', borderTop: '1px solid #161e2b',
+          padding: '8px 14px', background: 'var(--dr-surface-2)', borderTop: '1px solid var(--dr-border)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8'
+          fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)'
         }
       }, [
         makeElement('span', { id: 'model-studio-face-label' }, 'Hover or click any 3D face, then press [Q] to align compass.'),
-        makeElement('span', { id: 'model-studio-normal-label', style: { color: '#00f2fe' } }, 'Plane Normal: [0.00, 1.00, 0.00] (Top)')
+        makeElement('span', { id: 'model-studio-normal-label', style: { color: 'var(--dr-accent)' } }, 'Plane Normal: [0.00, 1.00, 0.00] (Top)')
       ]);
       wrap.appendChild(bottomBar);
 

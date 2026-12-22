@@ -126,93 +126,56 @@ class SquircleCompassSvg {
   }
 
   static renderInteractiveWidget(container) {
-    container.innerHTML = '';
+      container.innerHTML = '';
 
-    const wrap = makeElement('div', {
-      style: {
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '14px',
-        padding: '16px',
-        background: 'rgba(15, 23, 42, 0.75)',
-        border: '1.5px solid #21262d',
-        borderRadius: '12px',
-        boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
-      }
-    });
-
-    const displayTarget = makeElement('div', {
-      style: { width: '190px', height: '190px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
-    });
-    wrap.appendChild(displayTarget);
-
-    let state = {
-      squircle: 0.45,
-      activeAxis: null,
-      showMiniJack: true
-    };
-
-    function update() {
-      displayTarget.innerHTML = '';
-      const svgEl = SquircleCompassSvg.renderElement({
-        size: 175,
-        squircle: state.squircle,
-        activeAxis: state.activeAxis,
-        showMiniJack: state.showMiniJack,
-        miniJackOffset: [50, -35]
+      const wrap = makeElement('div', {
+        style: {
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '14px',
+          padding: '16px',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
+          borderRadius: '12px',
+          boxShadow: 'var(--dr-shadow-sm)'
+        }
       });
-      displayTarget.appendChild(svgEl);
+
+      const displayTarget = makeElement('div', {
+        style: { width: '190px', height: '190px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
+      });
+      wrap.appendChild(displayTarget);
+
+      let state = { squircle: 0.45, activeAxis: null, showMiniJack: true };
+
+      function update() {
+        displayTarget.innerHTML = '';
+        const svgEl = SquircleCompassSvg.renderElement({
+          size: 175,
+          squircle: state.squircle,
+          activeAxis: state.activeAxis,
+          showMiniJack: state.showMiniJack,
+          miniJackOffset: [50, -35]
+        });
+        displayTarget.appendChild(svgEl);
+      }
+
+      const controls = makeElement('div', {
+        style: { display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }
+      }, [
+        makeElement('button', { className: 'dr-nav-btn', onclick: () => { state.squircle = 0.0; state.activeAxis = null; update(); } }, 'Square [t=0.0]'),
+        makeElement('button', { className: 'dr-nav-btn', onclick: () => { state.squircle = 0.5; state.activeAxis = null; update(); } }, 'Squircle [t=0.5]'),
+        makeElement('button', { className: 'dr-nav-btn', onclick: () => { state.squircle = 1.0; state.activeAxis = null; update(); } }, 'Circle [t=1.0]'),
+        makeElement('button', { className: 'dr-nav-btn', style: { color: 'var(--dr-danger)', borderColor: 'var(--dr-danger)' }, onclick: () => { state.activeAxis = state.activeAxis === 'x' ? null : 'x'; update(); } }, 'Lock X'),
+        makeElement('button', { className: 'dr-nav-btn', style: { color: 'var(--dr-emerald)', borderColor: 'var(--dr-emerald-border)' }, onclick: () => { state.activeAxis = state.activeAxis === 'y' ? null : 'y'; update(); } }, 'Lock Y'),
+        makeElement('button', { className: 'dr-nav-btn', style: { color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)' }, onclick: () => { state.showMiniJack = !state.showMiniJack; update(); } }, 'Toggle Mini-Jack')
+      ]);
+
+      wrap.appendChild(controls);
+      container.appendChild(wrap);
+      update();
     }
-
-    const controls = makeElement('div', {
-      style: { display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center' }
-    });
-
-    const btnSquare = makeElement('button', {
-      className: 'dr-nav-btn',
-      onclick: () => { state.squircle = 0.0; state.activeAxis = null; update(); }
-    }, 'Square [t=0.0]');
-
-    const btnSquircle = makeElement('button', {
-      className: 'dr-nav-btn',
-      onclick: () => { state.squircle = 0.5; state.activeAxis = null; update(); }
-    }, 'Squircle [t=0.5]');
-
-    const btnCircle = makeElement('button', {
-      className: 'dr-nav-btn',
-      onclick: () => { state.squircle = 1.0; state.activeAxis = null; update(); }
-    }, 'Circle [t=1.0]');
-
-    const btnLockX = makeElement('button', {
-      className: 'dr-nav-btn',
-      style: { color: '#ef4444', borderColor: '#ef444466' },
-      onclick: () => { state.activeAxis = state.activeAxis === 'x' ? null : 'x'; update(); }
-    }, 'Lock X');
-
-    const btnLockY = makeElement('button', {
-      className: 'dr-nav-btn',
-      style: { color: '#10b981', borderColor: '#10b98166' },
-      onclick: () => { state.activeAxis = state.activeAxis === 'y' ? null : 'y'; update(); }
-    }, 'Lock Y');
-
-    const btnJack = makeElement('button', {
-      className: 'dr-nav-btn',
-      style: { color: '#38bdf8', borderColor: '#38bdf866' },
-      onclick: () => { state.showMiniJack = !state.showMiniJack; update(); }
-    }, 'Toggle Mini-Jack');
-
-    controls.appendChild(btnSquare);
-    controls.appendChild(btnSquircle);
-    controls.appendChild(btnCircle);
-    controls.appendChild(btnLockX);
-    controls.appendChild(btnLockY);
-    controls.appendChild(btnJack);
-
-    wrap.appendChild(controls);
-    container.appendChild(wrap);
-    update();
-  }
 }
 
 globalThis.SquircleCompassSvg = SquircleCompassSvg;

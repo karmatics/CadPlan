@@ -7,10 +7,10 @@ class CurveDrawerLabComponent {
         style: {
           width: '100%',
           minHeight: '620px',
-          background: '#070a13',
+          background: 'var(--dr-surface)',
           borderRadius: '12px',
-          border: '1.5px solid #21262d',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          border: '1.5px solid var(--dr-border)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',
@@ -23,8 +23,8 @@ class CurveDrawerLabComponent {
       const toolbar = makeElement('div', {
         style: {
           padding: '8px 14px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -51,14 +51,14 @@ class CurveDrawerLabComponent {
       var btnPoints, btnTether, btn3D;
       const statusEl = makeElement('span', {
         id: 'curve-lab-status',
-        style: { fontSize: '11px', fontFamily: 'monospace', color: '#10b981', background: 'rgba(16, 185, 129, 0.1)', padding: '3px 8px', borderRadius: '12px' }
+        style: { fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-emerald)', background: 'rgba(16, 185, 129, 0.1)', padding: '3px 8px', borderRadius: '12px' }
       }, 'Mode: On-Curve Points • Click on-curve to relax G1 tangents');
 
       const rightControls = makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         statusEl,
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#ef4444' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-danger)' },
           onclick: () => resetLab()
         }, '🗑️ Clear')
       ]);
@@ -67,12 +67,12 @@ class CurveDrawerLabComponent {
       toolbar.appendChild(rightControls);
       wrap.appendChild(toolbar);
 
-      const hintEl = makeElement('span', { id: 'tether-hint', style: { color: '#a855f7', display: 'none', fontSize: '10.5px' } }, 'Hold [Ctrl] to extend string • Release to pull • Hold [Shift] to backtrack/undo');
+      const hintEl = makeElement('span', { id: 'tether-hint', style: { color: 'var(--dr-purple)', display: 'none', fontSize: '10.5px' } }, 'Hold [Ctrl] to extend string • Release to pull • Hold [Shift] to backtrack/undo');
 
       const subBar = makeElement('div', {
         id: 'curve-lab-subbar',
         style: {
-          padding: '6px 14px', background: '#0d1117', borderBottom: '1px solid #161e2b',
+          padding: '6px 14px', background: 'var(--dr-surface-2)', borderBottom: '1px solid var(--dr-border)',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px'
         }
       });
@@ -106,7 +106,7 @@ class CurveDrawerLabComponent {
         viewBox: `0 0 ${W} ${H}`,
         width: '100%',
         height: '460px',
-        style: { display: 'block', background: '#090d16', cursor: 'crosshair' }
+        style: { display: 'block', background: 'var(--dr-surface)', cursor: 'crosshair' }
       });
 
       const gridPattern = makeElement('svg:pattern', {

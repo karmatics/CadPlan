@@ -11,11 +11,11 @@ class CadAgentTelemetryLab {
 
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+          boxShadow: 'var(--dr-shadow-md)',
           display: 'flex',
           flexDirection: 'column'
         }
@@ -24,8 +24,8 @@ class CadAgentTelemetryLab {
       const header = makeElement('div', {
         style: {
           padding: '10px 16px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -35,8 +35,8 @@ class CadAgentTelemetryLab {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '15px' } }, '🤖'),
-          makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Autonomous AI Drafting & MCP Event Stream Simulator'),
-          makeElement('span', { style: { fontSize: '10px', background: '#a855f7', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Zero Trigonometric Hallucinations')
+          makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Autonomous AI Drafting & MCP Event Stream Simulator'),
+          makeElement('span', { style: { fontSize: '10px', background: '#6d28d9', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' } }, 'Zero Trigonometric Hallucinations')
         ]),
         makeElement('div', { style: { display: 'flex', gap: '6px' } }, [
           btnModeSvg = makeElement('button', {
@@ -56,16 +56,16 @@ class CadAgentTelemetryLab {
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: '1px',
-          background: '#21262d'
+          background: 'var(--dr-border)'
         }
       });
 
       const leftCol = makeElement('div', {
-        style: { background: '#090d16', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }
       });
 
       leftCol.appendChild(makeElement('div', {
-        style: { fontSize: '11px', color: '#94a3b8', lineHeight: '1.4' }
+        style: { fontSize: '11px', color: 'var(--dr-text-subtle)', lineHeight: '1.4' }
       }, 'Select an architectural directive. The simulator drives AccuDraw relative hints, executing gap-free drafting deterministically:'));
 
       const buttonsRow = makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
@@ -79,7 +79,7 @@ class CadAgentTelemetryLab {
         }, '▶ Draft Tangent Arc Plate'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { color: '#ef4444' },
+          style: { color: 'var(--dr-danger)' },
           onclick: () => resetSim()
         }, '🗑️ Reset')
       ]);
@@ -89,7 +89,7 @@ class CadAgentTelemetryLab {
       const svg = makeElement('svg:svg', {
         id: 'mcp-svg-stage',
         viewBox: `0 0 ${svgW} ${svgH}`, width: '100%', height: '260px',
-        style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+        style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
       });
 
       const svgDefs = makeElement('svg:defs', {},
@@ -117,19 +117,19 @@ class CadAgentTelemetryLab {
 
       // Right Column: Live MCP JSON-RPC Stream
       const rightCol = makeElement('div', {
-        style: { background: '#0a0e1a', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }
+        style: { background: 'var(--dr-surface)', padding: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }
       });
 
       rightCol.appendChild(makeElement('div', {
-        style: { fontSize: '11px', textTransform: 'uppercase', color: '#a855f7', fontWeight: 'bold', letterSpacing: '0.06em' }
+        style: { fontSize: '11px', textTransform: 'uppercase', color: 'var(--dr-purple)', fontWeight: 'bold', letterSpacing: '0.06em' }
       }, 'Live MCP JSON-RPC Telemetry Pipe'));
 
       const logBox = makeElement('div', {
         id: 'agent-mcp-log',
         style: {
           flex: 1, minHeight: '300px', maxHeight: '330px', overflowY: 'auto',
-          background: '#070a13', border: '1px solid #1e293b', borderRadius: '6px',
-          padding: '10px', fontFamily: 'monospace', fontSize: '10.5px', color: '#e2e8f0',
+          background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '6px',
+          padding: '10px', fontFamily: 'monospace', fontSize: '10.5px', color: 'var(--dr-text)',
           lineHeight: '1.45'
         }
       });
@@ -143,17 +143,17 @@ class CadAgentTelemetryLab {
         if (simTimer) clearTimeout(simTimer);
         drawLayer.innerHTML = '';
         compassLayer.innerHTML = '';
-        logBox.innerHTML = '<div style="color:#64748b;font-style:italic;">Awaiting agent directive execution...</div>';
+        logBox.innerHTML = '<div style="color:var(--dr-muted);font-style:italic;">Awaiting agent directive execution...</div>';
       }
 
       function addMcpLog(type, method, payload, result) {
         const entry = makeElement('div', {
           style: { borderBottom: '1px solid rgba(255,255,255,0.05)', padding: '4px 0' }
         }, [
-          makeElement('span', { style: { color: type === 'call' ? '#38bdf8' : '#10b981', fontWeight: 'bold' } }, `[${type.toUpperCase()}] `),
-          makeElement('span', { style: { color: '#f8fafc', fontWeight: 'bold' } }, method),
-          makeElement('div', { style: { color: '#94a3b8', fontSize: '10px' } }, JSON.stringify(payload)),
-          result ? makeElement('div', { style: { color: '#10b981', fontSize: '10px' } }, `↳ result: ${JSON.stringify(result)}`) : null
+          makeElement('span', { style: { color: type === 'call' ? 'var(--dr-accent)' : 'var(--dr-emerald)', fontWeight: 'bold' } }, `[${type.toUpperCase()}] `),
+          makeElement('span', { style: { color: 'var(--dr-text-strong)', fontWeight: 'bold' } }, method),
+          makeElement('div', { style: { color: 'var(--dr-text-subtle)', fontSize: '10px' } }, JSON.stringify(payload)),
+          result ? makeElement('div', { style: { color: 'var(--dr-emerald)', fontSize: '10px' } }, `↳ result: ${JSON.stringify(result)}`) : null
         ]);
         logBox.appendChild(entry);
         logBox.scrollTop = logBox.scrollHeight;

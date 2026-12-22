@@ -17,11 +17,11 @@ class CadSmartKeyinLab {
       style: {
         width: '100%',
         minHeight: '620px',
-        background: '#070a13',
+        background: 'var(--dr-surface)',
         borderRadius: '12px',
-        border: '1.5px solid #21262d',
+        border: '1.5px solid var(--dr-border)',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -33,8 +33,8 @@ class CadSmartKeyinLab {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -45,8 +45,8 @@ class CadSmartKeyinLab {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🔀'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#00f2fe', fontFamily: 'monospace' } }, 'accuCad [Sub-View: SmartKeyin Sign Inference & Smart Backspace]'),
-        makeElement('span', { id: 'smartkeyin-badge', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Quadrant 1 (+,+)')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'accuCad [Sub-View: SmartKeyin Sign Inference & Smart Backspace]'),
+        makeElement('span', { id: 'smartkeyin-badge', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, 'Quadrant 1 (+,+)')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         makeElement('button', {
@@ -56,17 +56,17 @@ class CadSmartKeyinLab {
         }, '⌫ Smart Backspace'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#f59e0b', borderColor: '#f59e0b66' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
           onclick: () => cycleHistory(1)
         }, '▲ Prev Value'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#f59e0b', borderColor: '#f59e0b66' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
           onclick: () => cycleHistory(-1)
         }, '▼ Next Value'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#ef4444' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-danger)' },
           onclick: () => resetStream()
         }, 'Reset [Esc]')
       ])
@@ -79,7 +79,7 @@ class CadSmartKeyinLab {
         gridTemplateColumns: 'minmax(320px, 1.3fr) minmax(280px, 1fr)',
         flex: 1,
         minHeight: '480px',
-        background: '#21262d',
+        background: 'var(--dr-border)',
         gap: '1px'
       }
     });
@@ -87,7 +87,7 @@ class CadSmartKeyinLab {
     // Left Column: Interactive 2D Vector Compass Stage
     const leftStage = makeElement('div', {
       style: {
-        background: '#090d16',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
@@ -99,11 +99,11 @@ class CadSmartKeyinLab {
     const toolbar = makeElement('div', {
       style: {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8', flexWrap: 'wrap', gap: '8px'
+        fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)', flexWrap: 'wrap', gap: '8px'
       }
     }, [
       makeElement('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } }, [
-        makeElement('span', { style: { color: '#00f2fe', fontWeight: 'bold' } }, 'Active Axis:'),
+        makeElement('span', { style: { color: 'var(--dr-accent)', fontWeight: 'bold' } }, 'Active Axis:'),
         btnAxisX = makeElement('button', {
           className: 'dr-tab-btn active', id: 'btn-axis-x',
           style: { padding: '2px 8px', fontSize: '10px' },
@@ -115,7 +115,7 @@ class CadSmartKeyinLab {
           onclick: () => setAxis('Y')
         }, 'Y Axis [Green]')
       ]),
-      makeElement('span', { style: { color: '#64748b' } }, 'Move cursor across quadrants & type numbers')
+      makeElement('span', { style: { color: 'var(--dr-muted)' } }, 'Move cursor across quadrants & type numbers')
     ]);
     var btnAxisX, btnAxisY;
     leftStage.appendChild(toolbar);
@@ -124,7 +124,7 @@ class CadSmartKeyinLab {
     const svg = makeElement('svg:svg', {
       id: 'smartkeyin-svg-stage',
       viewBox: `0 0 ${W} ${H}`, width: '100%', height: '380px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px', cursor: 'crosshair' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px', cursor: 'crosshair' }
     });
 
     const defs = makeElement('svg:defs', {},
@@ -159,32 +159,32 @@ class CadSmartKeyinLab {
     // Right Column: Live Typing Stream, Inferred Vector & Memory Stack
     const rightCol = makeElement('div', {
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
         fontFamily: 'monospace',
         fontSize: '11px',
-        color: '#cbd5e1'
+        color: 'var(--dr-text)'
       }
     });
 
     // Inferred Vector Display Card
     const readoutCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1.5px solid #00f2fe', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1.5px solid #00f2fe', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '6px', lineHeight: '1.5',
         boxShadow: '0 0 16px rgba(0, 242, 254, 0.15)'
       }
     }, [
       makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [
-        makeElement('strong', { style: { color: '#00f2fe' } }, 'SMARTKEYIN INFERENCE ENGINE:'),
-        typingStatusLabel = makeElement('span', { style: { color: '#10b981', fontWeight: 'bold' } }, '● Dynamic Tracking')
+        makeElement('strong', { style: { color: 'var(--dr-accent)' } }, 'SMARTKEYIN INFERENCE ENGINE:'),
+        typingStatusLabel = makeElement('span', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold' } }, '● Dynamic Tracking')
       ]),
-      typedInputLabel = makeElement('div', { style: { fontSize: '18px', fontWeight: 'bold', color: '#f8fafc', minHeight: '28px', display: 'flex', alignItems: 'center' } }),
-      inferredResultLabel = makeElement('div', { style: { color: '#10b981', fontWeight: 'bold' } }, 'Inferred Vector Delta: DX = +145.20mm'),
-      signReasonLabel = makeElement('div', { style: { color: '#94a3b8', fontSize: '10px' } }, 'Physical cursor is displaced in positive direction (No sign required)')
+      typedInputLabel = makeElement('div', { style: { fontSize: '18px', fontWeight: 'bold', color: 'var(--dr-text-strong)', minHeight: '28px', display: 'flex', alignItems: 'center' } }),
+      inferredResultLabel = makeElement('div', { style: { color: 'var(--dr-emerald)', fontWeight: 'bold' } }, 'Inferred Vector Delta: DX = +145.20mm'),
+      signReasonLabel = makeElement('div', { style: { color: 'var(--dr-text-subtle)', fontSize: '10px' } }, 'Physical cursor is displaced in positive direction (No sign required)')
     ]);
     var typingStatusLabel, typedInputLabel, inferredResultLabel, signReasonLabel;
     rightCol.appendChild(readoutCard);
@@ -192,13 +192,13 @@ class CadSmartKeyinLab {
     // Value History Stack Card
     const historyCard = makeElement('div', {
       style: {
-        background: '#070a13', border: '1px solid #1e293b', borderRadius: '8px', padding: '12px',
+        background: 'var(--dr-surface)', border: '1px solid var(--dr-border)', borderRadius: '8px', padding: '12px',
         display: 'flex', flexDirection: 'column', gap: '6px'
       }
     }, [
       makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }, [
-        makeElement('strong', { style: { color: '#f59e0b' } }, 'VALUE MEMORY RING BUFFER (UP/DOWN):'),
-        makeElement('span', { id: 'history-count-badge', style: { color: '#64748b', fontSize: '10px' } }, '4 items')
+        makeElement('strong', { style: { color: 'var(--dr-amber)' } }, 'VALUE MEMORY RING BUFFER (UP/DOWN):'),
+        makeElement('span', { id: 'history-count-badge', style: { color: 'var(--dr-muted)', fontSize: '10px' } }, '4 items')
       ]),
       historyListEl = makeElement('div', {
         style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '4px' }
@@ -211,14 +211,14 @@ class CadSmartKeyinLab {
     const noteCard = makeElement('div', {
       style: {
         background: 'rgba(0, 242, 254, 0.05)', borderLeft: '3px solid #00f2fe',
-        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: '#cbd5e1', lineHeight: '1.5'
+        padding: '10px 12px', borderRadius: '4px', fontSize: '10.5px', color: 'var(--dr-text)', lineHeight: '1.5'
       }
     }, [
-      makeElement('strong', { style: { color: '#00f2fe', display: 'block', marginBottom: '2px' } }, 'Why Drafters Never Type Minus Signs:'),
+      makeElement('strong', { style: { color: 'var(--dr-accent)', display: 'block', marginBottom: '2px' } }, 'Why Drafters Never Type Minus Signs:'),
       'When drafting on paper or computer, you pull your pencil or mouse in the direction of the wall or bracket. In AccuDraw, ',
       makeElement('strong', { style: { color: '#fff' } }, 'the sign is inferred from physical motion'),
       '. Typing "25" while pulling left results in -25.000. Pressing ',
-      makeElement('strong', { style: { color: '#10b981' } }, 'Backspace'),
+      makeElement('strong', { style: { color: 'var(--dr-emerald)' } }, 'Backspace'),
       ' without typing immediately captures the live coordinate, trims the last decimal digit, and initiates an in-situ numerical edit!'
     ]);
     rightCol.appendChild(noteCard);
@@ -254,7 +254,7 @@ class CadSmartKeyinLab {
           style: {
             padding: '2px 8px', fontSize: '10px',
             background: isSelected ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-            color: isSelected ? '#f59e0b' : '#94a3b8',
+            color: isSelected ? 'var(--dr-amber)' : 'var(--dr-text-subtle)',
             borderColor: isSelected ? '#f59e0b' : '#1e293b'
           },
           onclick: () => {
@@ -420,12 +420,12 @@ class CadSmartKeyinLab {
       // Update Typing Readout UI
       typedInputLabel.innerHTML = '';
       if (state.isTyping) {
-        typedInputLabel.appendChild(makeElement('span', { style: { color: '#00f2fe' } }, `Typed: "${state.typedBuffer}"`));
+        typedInputLabel.appendChild(makeElement('span', { style: { color: 'var(--dr-accent)' } }, `Typed: "${state.typedBuffer}"`));
         typedInputLabel.appendChild(makeElement('span', { className: 'accudrawCaret' }, '\u200b'));
         typingStatusLabel.textContent = '🔒 NUMERIC ENTRY LOCKED';
         typingStatusLabel.style.color = '#f59e0b';
       } else {
-        typedInputLabel.appendChild(makeElement('span', { style: { color: '#94a3b8' } }, `Live Dynamic: ${magnitude.toFixed(2)}`));
+        typedInputLabel.appendChild(makeElement('span', { style: { color: 'var(--dr-text-subtle)' } }, `Live Dynamic: ${magnitude.toFixed(2)}`));
         typingStatusLabel.textContent = '● Dynamic Mouse Tracking';
         typingStatusLabel.style.color = '#10b981';
       }

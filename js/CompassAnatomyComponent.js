@@ -5,11 +5,11 @@ class CompassAnatomyComponent {
 
     const wrap = makeElement('div', {
       style: {
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.65)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative'
@@ -19,8 +19,8 @@ class CompassAnatomyComponent {
     const header = makeElement('div', {
       style: {
         padding: '10px 16px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -30,8 +30,8 @@ class CompassAnatomyComponent {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
         makeElement('span', { style: { fontSize: '15px' } }, '🧭'),
-        makeElement('strong', { style: { fontSize: '13px', color: '#38bdf8', fontFamily: 'monospace' } }, 'The Squircle Compass: Deconstructed Geometric Anatomy'),
-        makeElement('span', { id: 'deconstruct-status-badge', style: { fontSize: '10px', background: 'rgba(0, 242, 254, 0.15)', color: '#00f2fe', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, '8-Arc Superellipse')
+        makeElement('strong', { style: { fontSize: '13px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'The Squircle Compass: Deconstructed Geometric Anatomy'),
+        makeElement('span', { id: 'deconstruct-status-badge', style: { fontSize: '10px', background: 'var(--dr-accent-soft)', color: 'var(--dr-accent)', padding: '2px 8px', borderRadius: '12px', fontWeight: 'bold' } }, '8-Arc Superellipse')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
         btnMorph = makeElement('button', {
@@ -42,7 +42,7 @@ class CompassAnatomyComponent {
         makeElement('button', {
           className: 'dr-nav-btn',
           id: 'btn-toggle-vectors',
-          style: { padding: '4px 8px', fontSize: '10px', color: '#f59e0b', borderColor: '#f59e0b66' },
+          style: { padding: '4px 8px', fontSize: '10px', color: 'var(--dr-amber)', borderColor: 'var(--dr-amber-border)' },
           onclick: () => toggleVectors()
         }, '📐 Hide Vectors')
       ])
@@ -55,14 +55,14 @@ class CompassAnatomyComponent {
         display: 'grid',
         gridTemplateColumns: 'minmax(320px, 1.25fr) minmax(280px, 1fr)',
         gap: '1px',
-        background: '#21262d'
+        background: 'var(--dr-border)'
       }
     });
 
     // Left Stage: Deconstructed Vector Geometry Viewport
     const stageLeft = makeElement('div', {
       style: {
-        background: '#090d16',
+        background: 'var(--dr-surface)',
         padding: '16px',
         display: 'flex',
         flexDirection: 'column',
@@ -74,7 +74,7 @@ class CompassAnatomyComponent {
     const controlsRow = makeElement('div', {
       style: {
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-        fontSize: '11px', fontFamily: 'monospace', color: '#94a3b8', flexWrap: 'wrap', gap: '8px'
+        fontSize: '11px', fontFamily: 'monospace', color: 'var(--dr-text-subtle)', flexWrap: 'wrap', gap: '8px'
       }
     }, [
       makeElement('label', { style: { display: 'flex', alignItems: 'center', gap: '6px' } }, [
@@ -89,7 +89,7 @@ class CompassAnatomyComponent {
             updateDeconstructedView();
           }
         }),
-        lblT = makeElement('span', { style: { color: '#00f2fe', width: '32px', fontWeight: 'bold' } }, '0.50')
+        lblT = makeElement('span', { style: { color: 'var(--dr-accent)', width: '32px', fontWeight: 'bold' } }, '0.50')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '4px' } }, [
         makeElement('button', { className: 'dr-nav-btn', style: { padding: '2px 6px', fontSize: '10px' }, onclick: () => setT(0.0) }, 'Square'),
@@ -103,7 +103,7 @@ class CompassAnatomyComponent {
     const W = 420, H = 340;
     const svg = makeElement('svg:svg', {
       viewBox: `0 0 ${W} ${H}`, width: '100%', height: '340px',
-      style: { display: 'block', background: '#050811', border: '1px solid #1e293b', borderRadius: '8px' }
+      style: { display: 'block', background: '#050811', border: '1px solid var(--dr-border)', borderRadius: '8px' }
     });
 
     const defs = makeElement('svg:defs', {},
@@ -136,7 +136,7 @@ class CompassAnatomyComponent {
     // Right Column: Anatomical Part Cards with Active Highlight
     const cardsRight = makeElement('div', {
       style: {
-        background: '#0a0e1a',
+        background: 'var(--dr-surface)',
         padding: '14px',
         display: 'flex',
         flexDirection: 'column',
@@ -151,7 +151,7 @@ class CompassAnatomyComponent {
         id: 'squircle_frame',
         title: '1. The 8-Arc Morphing Boundary',
         kicker: 'Rob Brown SquircleArc Engine',
-        color: '#00f2fe',
+        color: 'var(--dr-accent)',
         equation: '4 Edge Arcs + 4 Corner Arcs',
         desc: 'Formed by 8 circular arcs. The 4 edge centers sit along primary axes, while 4 corner fillet centers ride along 45° diagonals, ensuring seamless G1 tangency at every junction dot.'
       },
@@ -159,7 +159,7 @@ class CompassAnatomyComponent {
         id: 'corner_centers',
         title: '2. Corner Fillet Centers (Amber Vectors)',
         kicker: 'Corner Setback Centerpoints',
-        color: '#f59e0b',
+        color: 'var(--dr-amber)',
         equation: 'C_corner(t) = intersection(R_prev, R_next)',
         desc: 'Centers of the 4 corner fillets. At t=0, they sit at the square corners; as t approaches 1.0 (circle), they slide inward until coinciding at the origin (0,0).'
       },
@@ -167,7 +167,7 @@ class CompassAnatomyComponent {
         id: 'edge_centers',
         title: '3. Primary Edge Centers (Cyan Vectors)',
         kicker: 'Orthogonal Axis Radials',
-        color: '#38bdf8',
+        color: 'var(--dr-accent)',
         equation: 'C_edge(t) = (0, ±(R - r_edge))',
         desc: 'Centers of the 4 flat edge arcs. When t=0, their radius is infinite (straight line); as t increases, they curve outward into circular arcs.'
       },
@@ -175,7 +175,7 @@ class CompassAnatomyComponent {
         id: 'tangency_junctions',
         title: '4. G1 Tangency Junction Dots (Green)',
         kicker: 'Continuous Derivative Points',
-        color: '#10b981',
+        color: 'var(--dr-emerald)',
         equation: '||P_junction - C_edge|| = ||P_junction - C_corner||',
         desc: 'The exact mathematical points where corner fillets meet edge arcs. At these 8 dots, tangents match with zero curvature discontinuity.'
       }
@@ -188,7 +188,7 @@ class CompassAnatomyComponent {
         className: 'compass-part-card',
         id: `part-card-${part.id}`,
         style: {
-          background: part.id === selectedPartId ? 'rgba(0, 242, 254, 0.12)' : 'rgba(255, 255, 255, 0.02)',
+          background: part.id === selectedPartId ? 'var(--dr-accent-soft)' : 'rgba(255, 255, 255, 0.02)',
           border: part.id === selectedPartId ? `1.5px solid ${part.color}` : '1px solid #1e293b',
           borderRadius: '8px',
           padding: '10px 12px',
@@ -210,10 +210,10 @@ class CompassAnatomyComponent {
       }, [
         makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2px' } }, [
           makeElement('span', { style: { fontSize: '10px', textTransform: 'uppercase', color: part.color, fontWeight: 'bold' } }, part.kicker),
-          makeElement('span', { style: { fontSize: '9.5px', fontFamily: 'monospace', color: '#64748b' } }, part.equation)
+          makeElement('span', { style: { fontSize: '9.5px', fontFamily: 'monospace', color: 'var(--dr-muted)' } }, part.equation)
         ]),
-        makeElement('div', { style: { fontSize: '12px', fontWeight: 'bold', color: '#f8fafc', marginBottom: '3px' } }, part.title),
-        makeElement('div', { style: { fontSize: '11px', color: '#94a3b8', lineHeight: '1.45' } }, part.desc)
+        makeElement('div', { style: { fontSize: '12px', fontWeight: 'bold', color: 'var(--dr-text-strong)', marginBottom: '3px' } }, part.title),
+        makeElement('div', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', lineHeight: '1.45' } }, part.desc)
       ]);
       cardsRight.appendChild(card);
     });

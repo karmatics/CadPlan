@@ -9,11 +9,11 @@ class CadCustomCommandLegoWidget {
     const wrap = makeElement('div', {
       style: {
         width: '100%',
-        background: '#070a13',
-        border: '1.5px solid #21262d',
+        background: 'var(--dr-surface)',
+        border: '1.5px solid var(--dr-border)',
         borderRadius: '12px',
         overflow: 'hidden',
-        boxShadow: '0 14px 36px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--dr-shadow-md)',
         display: 'flex',
         flexDirection: 'column'
       }
@@ -25,8 +25,8 @@ class CadCustomCommandLegoWidget {
     const header = makeElement('div', {
       style: {
         padding: '9px 14px',
-        background: 'rgba(15, 23, 42, 0.95)',
-        borderBottom: '1px solid #21262d',
+        background: 'var(--dr-surface-2)',
+        borderBottom: '1px solid var(--dr-border)',
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -36,13 +36,13 @@ class CadCustomCommandLegoWidget {
     }, [
       makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } }, [
         makeElement('span', { style: { fontSize: '14px' } }, '📍'),
-        makeElement('strong', { style: { fontSize: '12.5px', color: '#00f2fe', fontFamily: 'monospace' } }, 'Lego Slice: 1 Custom Command ("Pin")'),
+        makeElement('strong', { style: { fontSize: '12.5px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, 'Lego Slice: 1 Custom Command ("Pin")'),
         statusPill = makeElement('span', {
-          style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: '#10b981', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
+          style: { fontSize: '10px', background: 'rgba(16, 185, 129, 0.14)', color: 'var(--dr-emerald)', border: '1px solid #10b98144', padding: '2px 7px', borderRadius: '10px', fontFamily: 'monospace' }
         }, '0 Built-In Tools Loaded')
       ]),
       makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center' } }, [
-        countPill = makeElement('span', { style: { fontSize: '10.5px', color: '#f59e0b', fontFamily: 'monospace' } }, 'Pins: 0'),
+        countPill = makeElement('span', { style: { fontSize: '10.5px', color: 'var(--dr-amber)', fontFamily: 'monospace' } }, 'Pins: 0'),
         makeElement('button', {
           className: 'dr-nav-btn',
           style: { padding: '3px 8px', fontSize: '10px' },
@@ -55,7 +55,7 @@ class CadCustomCommandLegoWidget {
         }, 'F: Front'),
         makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#ff7b72' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-danger)' },
           onclick: () => clearPins()
         }, 'Clear Pins')
       ])
@@ -70,11 +70,11 @@ class CadCustomCommandLegoWidget {
     const footer = makeElement('div', {
       style: {
         padding: '6px 14px',
-        background: '#0a0e1a',
-        borderTop: '1px solid #21262d',
+        background: 'var(--dr-surface)',
+        borderTop: '1px solid var(--dr-border)',
         fontFamily: 'monospace',
         fontSize: '10.5px',
-        color: '#94a3b8',
+        color: 'var(--dr-text-subtle)',
         display: 'flex',
         justifyContent: 'space-between',
         flexWrap: 'wrap',
@@ -82,7 +82,7 @@ class CadCustomCommandLegoWidget {
       }
     }, [
       makeElement('span', {}, 'Click to drop a constrained 3D Pin • Drag to Orbit • L+R chord snaps to cube/sphere'),
-      makeElement('span', { style: { color: '#38bdf8' } }, 'Powered by CadModules.embed()')
+      makeElement('span', { style: { color: 'var(--dr-accent)' } }, 'Powered by CadModules.embed()')
     ]);
     wrap.appendChild(footer);
 

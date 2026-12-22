@@ -8,7 +8,7 @@ class CadCodeViewerComponent {
       container.innerHTML = '';
       const wrap = makeElement('div', {
         style: {
-          background: '#070a13',
+          background: 'var(--dr-surface)',
           border: '1.5px solid rgba(0, 242, 254, 0.3)',
           borderRadius: '10px',
           overflow: 'hidden',
@@ -21,8 +21,8 @@ class CadCodeViewerComponent {
       const header = makeElement('div', {
         style: {
           padding: '10px 14px',
-          background: '#0d1117',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -34,8 +34,8 @@ class CadCodeViewerComponent {
       const snippetSelect = makeElement('select', {
         id: 'code-viewer-snippet-select',
         style: {
-          background: '#070a13',
-          color: '#00f2fe',
+          background: 'var(--dr-surface)',
+          color: 'var(--dr-accent)',
           border: '1px solid rgba(0, 242, 254, 0.4)',
           borderRadius: '6px',
           padding: '4px 10px',
@@ -64,7 +64,7 @@ class CadCodeViewerComponent {
             borderRadius: '4px',
             background: 'rgba(245, 158, 11, 0.2)',
             border: '1px solid rgba(245, 158, 11, 0.4)',
-            color: '#f59e0b',
+            color: 'var(--dr-amber)',
             fontFamily: 'monospace',
             fontSize: '10px',
             fontWeight: 'bold'
@@ -96,11 +96,11 @@ class CadCodeViewerComponent {
       const pathBar = makeElement('div', {
         style: {
           padding: '6px 14px',
-          background: '#090d16',
-          borderBottom: '1px solid #161e2b',
+          background: 'var(--dr-surface)',
+          borderBottom: '1px solid var(--dr-border)',
           fontFamily: 'monospace',
           fontSize: '11px',
-          color: '#f8fafc',
+          color: 'var(--dr-text-strong)',
           fontWeight: 'bold',
           display: 'flex',
           justifyContent: 'space-between',
@@ -108,7 +108,7 @@ class CadCodeViewerComponent {
         }
       }, [
         makeElement('span', {}, `📁 ${active.filePath}`),
-        makeElement('span', { style: { color: '#64748b', fontSize: '10px', fontWeight: 'normal' } }, `${active.code.split('\n').length} lines`)
+        makeElement('span', { style: { color: 'var(--dr-muted)', fontSize: '10px', fontWeight: 'normal' } }, `${active.code.split('\n').length} lines`)
       ]);
       wrap.appendChild(pathBar);
 
@@ -116,9 +116,9 @@ class CadCodeViewerComponent {
         style: {
           padding: '8px 14px',
           fontSize: '11.5px',
-          color: '#cbd5e1',
-          background: 'rgba(15, 23, 42, 0.45)',
-          borderBottom: '1px solid #161e2b',
+          color: 'var(--dr-text)',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           lineHeight: '1.45'
         }
       }, active.explanation);
@@ -148,9 +148,9 @@ class CadCodeViewerComponent {
             fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
             fontSize: '11.5px',
             lineHeight: '1.5',
-            color: '#7ee787',
+            color: 'var(--dr-code-text)',
             overflowX: 'auto',
-            background: '#070a13'
+            background: 'var(--dr-surface)'
           }
         }, active.code);
         editorMount.appendChild(codeWrap);

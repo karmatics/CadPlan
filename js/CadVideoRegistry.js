@@ -57,8 +57,8 @@ class CadVideoRegistry {
       container.innerHTML = '';
       const wrap = makeElement('div', {
         style: {
-          background: '#090d16',
-          border: '1.5px solid #21262d',
+          background: 'var(--dr-surface)',
+          border: '1.5px solid var(--dr-border)',
           borderRadius: '12px',
           overflow: 'hidden',
           boxShadow: '0 8px 24px rgba(0,0,0,0.5)',
@@ -70,8 +70,8 @@ class CadVideoRegistry {
       const header = makeElement('div', {
         style: {
           padding: '10px 14px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid #21262d',
+          background: 'var(--dr-surface-2)',
+          borderBottom: '1px solid var(--dr-border)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center'
@@ -79,10 +79,10 @@ class CadVideoRegistry {
       }, [
         makeElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } }, [
           makeElement('span', { style: { fontSize: '14px' } }, '📹'),
-          makeElement('strong', { style: { fontSize: '12px', color: '#38bdf8', fontFamily: 'monospace' } }, videoData.title),
-          makeElement('span', { id: `loop-indicator-${videoData.id}`, style: { fontSize: '10px', color: '#64748b', fontFamily: 'monospace' } }, '')
+          makeElement('strong', { style: { fontSize: '12px', color: 'var(--dr-accent)', fontFamily: 'monospace' } }, videoData.title),
+          makeElement('span', { id: `loop-indicator-${videoData.id}`, style: { fontSize: '10px', color: 'var(--dr-muted)', fontFamily: 'monospace' } }, '')
         ]),
-        makeElement('span', { style: { fontSize: '11px', color: '#94a3b8', fontFamily: 'monospace' } }, videoData.duration || '')
+        makeElement('span', { style: { fontSize: '11px', color: 'var(--dr-text-subtle)', fontFamily: 'monospace' } }, videoData.duration || '')
       ]);
       wrap.appendChild(header);
 
@@ -156,15 +156,15 @@ class CadVideoRegistry {
         const bookmarksRow = makeElement('div', {
           style: {
             padding: '8px 12px',
-            background: '#0d1117',
-            borderTop: '1px solid #21262d',
+            background: 'var(--dr-surface-2)',
+            borderTop: '1px solid var(--dr-border)',
             display: 'flex',
             gap: '6px',
             flexWrap: 'wrap',
             alignItems: 'center'
           }
         }, [
-          makeElement('span', { style: { fontSize: '10px', color: '#94a3b8', fontWeight: 'bold', textTransform: 'uppercase', marginRight: '4px' } }, 'Clips & Loops:')
+          makeElement('span', { style: { fontSize: '10px', color: 'var(--dr-text-subtle)', fontWeight: 'bold', textTransform: 'uppercase', marginRight: '4px' } }, 'Clips & Loops:')
         ]);
 
         videoData.bookmarks.forEach(bm => {
@@ -181,7 +181,7 @@ class CadVideoRegistry {
 
         const btnFull = makeElement('button', {
           className: 'dr-nav-btn',
-          style: { padding: '3px 8px', fontSize: '10px', color: '#38bdf8' },
+          style: { padding: '3px 8px', fontSize: '10px', color: 'var(--dr-accent)' },
           onclick: () => {
             stopLoop();
             if (activePlayer && typeof activePlayer.seekTo === 'function') {
@@ -197,7 +197,7 @@ class CadVideoRegistry {
 
       if (videoData.description) {
         wrap.appendChild(makeElement('div', {
-          style: { padding: '8px 14px', fontSize: '11px', color: '#94a3b8', fontStyle: 'italic', background: '#090d16' }
+          style: { padding: '8px 14px', fontSize: '11px', color: 'var(--dr-text-subtle)', fontStyle: 'italic', background: 'var(--dr-surface)' }
         }, videoData.description));
       }
 
