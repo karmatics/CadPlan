@@ -1,6 +1,6 @@
 {
   "name": "CadPlan",
-  "version": "1.9.40",
+  "version": "1.9.41",
   "description": "CAD Architecture, AccuDraw Provenance, 1995–1996 Magazine Archive, $20B Non-Market Value Documentary (Gemini Neon), Grand Tour Director, Authentic accuCad Integration, AccuDrawManipulator Smart Rigging, DrawingApp Dynamic Spline & Kinetic Parallax Dossier",
   "type": "luno-web-app",
   "mainClass": "CadPlan",
@@ -53,6 +53,7 @@
     "js/CadCodeViewerComponent.js",
     "js/CadPlanMetaContent.js",
     "js/CadOriginsContent.js",
+    "js/CadMagazineProofingTool.js",
     "js/CadAccuDrawArchiveComponent.js",
     "js/CadAccuDrawArchiveContent.js",
     "js/CadLlmValuationData.js",
@@ -131,6 +132,7 @@
       "CadPlan/js/CadLlmValuationHistoryPage.js",
       "CadPlan/js/CadOriginsContent.js",
       "CadPlan/js/CadOriginsGraphicComponent.js",
+      "CadPlan/js/CadMagazineProofingTool.js",
       "CadPlan/js/CadAccuDrawArchiveContent.js",
       "CadPlan/js/CadAccuDrawArchiveComponent.js"
     ],
@@ -168,6 +170,7 @@
       "CadPlan/CadPlan.js",
       "CadPlan/js/CadPlanMetaContent.js",
       "CadPlan/js/CadOriginsContent.js",
+      "CadPlan/js/CadMagazineProofingTool.js",
       "CadPlan/js/CadAccuDrawArchiveComponent.js",
       "CadPlan/js/CadAccuDrawArchiveContent.js",
       "CadPlan/js/CadNonMarket20BData.js",

@@ -24,50 +24,90 @@ class CadAccuDrawArchiveComponent {
   }
 
   static getArticles() {
-    return [
-      {
-        id: 'accudraw_page1',
-        shortLabel: 'Feb 1995 • p.36',
-        title: 'A PowerDraft Highlight: AccuDraw (Part 1 of 2)',
-        author: 'Rob Brown',
-        pub: 'MicroStation Manager, February 1995 (Page 36)',
-        blurb: 'Rob Brown introduces AccuDraw in his own words—explaining why keyboard coordinate entry and freehand mouse drawing fought each other, and how the floating compass brings them together.'
-      },
-      {
-        id: 'accudraw_page2',
-        shortLabel: 'Feb 1995 • p.37',
-        title: 'A PowerDraft Highlight: AccuDraw (Part 2 of 2)',
-        author: 'Rob Brown',
-        pub: 'MicroStation Manager, February 1995 (Page 37)',
-        blurb: 'Covers dynamic axis rotation, Smart Lock, single-letter shortcuts without Enter, and keeping the drafter\'s eyes on the drawing window instead of dialog boxes.'
-      },
-      {
-        id: 'accudraw3d_page1',
-        shortLabel: 'Dec 1996 • p.54',
-        title: 'AccuDraw: The 3D Thinking Tool (Part 1 of 3)',
-        author: 'Scott Williams',
-        pub: 'MicroStation Manager, December 1996 (Page 54)',
-        blurb: 'Independent CAD coordinator Scott Williams walks through AccuDraw\'s context sensitivity and automatic rectangular/polar switching.'
-      },
-      {
-        id: 'accudraw3d_page2',
-        shortLabel: 'Dec 1996 • p.55',
-        title: 'AccuDraw: The Third Dimension (Part 2 of 3)',
-        author: 'Scott Williams',
-        pub: 'MicroStation Manager, December 1996 (Page 55)',
-        blurb: 'Demonstrates 3D drafting on the MicroStation design cube using T (Top), F (Front), S (Side), V (View), O (Move Origin), and Unit Roundoff.'
-      },
-      {
-        id: 'accudraw3d_page3',
-        shortLabel: 'Dec 1996 • p.56 ("AccuDreamer")',
-        title: 'AccuDreamer: Profile of Rob Brown (Part 3 of 3)',
-        author: 'Scott Williams',
-        pub: 'MicroStation Manager, December 1996 (Page 56)',
-        blurb: 'Includes the blue sidebar profile "AccuDreamer" on industrial designer Rob Brown—teaching himself MDL programming to build AccuDraw—and concludes: "AccuDraw represents a new drafting philosophy."'
-      }
-    ];
-  }
-
+      return [
+        {
+          id: 'accudraw_page1',
+          shortLabel: 'Feb 1995 • p.36',
+          title: 'A PowerDraft Highlight: AccuDraw (Part 1 of 3)',
+          author: 'Rob Brown',
+          pub: 'MicroStation Manager, February 1995 (Page 36)',
+          photoFile: 'mmarticlepage1.jpg',
+          exhibits: [
+            { label: 'Fig. 1 Chamfer', src: 'images/figure1_accudraw_chamfer.jpg' },
+            { label: 'Fig. 2 Three Uses', src: 'images/figure2_accudraw_three_uses.jpg' }
+          ],
+          blurb: 'Rob Brown introduces AccuDraw in his own words—explaining why keyboard coordinate entry and freehand mouse drawing fought each other, and how the floating compass brings them together.'
+        },
+        {
+          id: 'accudraw_page2',
+          shortLabel: 'Feb 1995 • p.37',
+          title: 'A PowerDraft Highlight: AccuDraw (Part 2 of 3)',
+          author: 'Rob Brown',
+          pub: 'MicroStation Manager, February 1995 (Page 37)',
+          photoFile: 'mmarticlepage2.jpg',
+          altPhotoFiles: ['mmarticlepage_2.jpg', 'articleByMePage2.jpg'],
+          exhibits: [
+            { label: 'Fig. 3 Block Rotation', src: 'images/figure3_accudraw_block.jpg' },
+            { label: 'Fig. 4 Shortcuts', src: 'images/figure4_accudraw_shortcuts.jpg' }
+          ],
+          blurb: 'Covers dynamic axis rotation, Smart Lock, single-letter shortcuts without Enter, and keeping the drafter\'s eyes on the drawing window instead of dialog boxes.'
+        },
+        {
+          id: 'accudraw_page3',
+          shortLabel: 'Feb 1995 • p.38',
+          title: 'A PowerDraft Highlight: AccuDraw (Part 3 of 3)',
+          author: 'Rob Brown',
+          pub: 'MicroStation Manager, February 1995 (Page 38)',
+          photoFile: 'articleByMePage2.jpg',
+          altPhotoFiles: ['mmarticlepage_2.jpg', 'mmarticlepage2.jpg'],
+          exhibits: [
+            { label: 'Fig. 5A Front Plane', src: 'images/figure5a_front_plane.jpg' },
+            { label: 'Fig. 5B Polar Arc', src: 'images/figure5b_polar_arc.jpg' }
+          ],
+          blurb: 'Covers single-stroke 3D plane shortcuts (T, F, S, V), tentative-snap projection, Nearest-snap dual constraints, context sensitivity hints API, and Rob Brown\'s original 1995 author bio.'
+        },
+        {
+          id: 'accudraw3d_page1',
+          shortLabel: 'Dec 1996 • p.54',
+          title: 'AccuDraw: The 3D Thinking Tool (Part 1 of 3)',
+          author: 'Scott Williams',
+          pub: 'MicroStation Manager, December 1996 (Page 54)',
+          photoFile: 'accudraw3d1.jpg',
+          exhibits: [
+            { label: '3D Title Graphic', src: 'images/title_3d_graphic.png' },
+            { label: 'Fig. 1 Settings', src: 'images/figure1_accudraw_settings.jpg' }
+          ],
+          blurb: 'Independent CAD coordinator Scott Williams walks through AccuDraw\'s context sensitivity and automatic rectangular/polar switching.'
+        },
+        {
+          id: 'accudraw3d_page2',
+          shortLabel: 'Dec 1996 • p.55',
+          title: 'AccuDraw: The Third Dimension (Part 2 of 3)',
+          author: 'Scott Williams',
+          pub: 'MicroStation Manager, December 1996 (Page 55)',
+          photoFile: 'accudraw3d2.jpg',
+          exhibits: [
+            { label: 'Fig. 2 Settings', src: 'images/figure2_accudraw_settings.jpg' },
+            { label: 'Fig. 3 3D Cube', src: 'images/figure3_3d_cube.jpg' }
+          ],
+          blurb: 'Demonstrates 3D drafting on the MicroStation design cube using T (Top), F (Front), S (Side), V (View), O (Move Origin), and Unit Roundoff.'
+        },
+        {
+          id: 'accudraw3d_page3',
+          shortLabel: 'Dec 1996 • p.56 ("AccuDreamer")',
+          title: 'AccuDreamer: Profile of Rob Brown (Part 3 of 3)',
+          author: 'Scott Williams',
+          pub: 'MicroStation Manager, December 1996 (Page 56)',
+          photoFile: 'accudreamer.png',
+          altPhotoFiles: ['accudraw3d3.jpg'],
+          exhibits: [
+            { label: 'Fig. 4 Shortcuts Box', src: 'images/figure4_shortcuts_box.jpg' },
+            { label: 'Fig. 5 New Shortcut', src: 'images/figure5_new_shortcut.jpg' }
+          ],
+          blurb: 'Includes the blue sidebar profile "AccuDreamer" on industrial designer Rob Brown—teaching himself MDL programming to build AccuDraw—and concludes: "AccuDraw represents a new drafting philosophy."'
+        }
+      ];
+    }
   static getAcclaimQuotes() {
     return [
       {
@@ -150,190 +190,201 @@ class CadAccuDrawArchiveComponent {
     }
 
   static render(container) {
-      container.innerHTML = '';
+        container.innerHTML = '';
 
-      let activeTab = 'articles';
-      let activeArticleIdx = 0;
-      const articles = CadAccuDrawArchiveComponent.getArticles();
+        let activeTab = 'articles';
+        let activeArticleIdx = 0;
+        const articles = CadAccuDrawArchiveComponent.getArticles();
 
-      const wrap = makeElement('div', {
-        style: {
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
-          fontFamily: 'var(--dr-font-sans, system-ui, sans-serif)',
-          color: 'var(--dr-text)'
-        }
-      });
+        const wrap = makeElement('div', {
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '16px',
+            fontFamily: 'var(--dr-font-sans, system-ui, sans-serif)',
+            color: 'var(--dr-text)'
+          }
+        });
 
-      const tabBtns = new Map();
-      const topTabs = makeElement('div', {
-        style: {
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '8px',
-          padding: '10px 14px',
-          background: 'var(--dr-surface)',
-          border: '1px solid var(--dr-border)',
-          borderRadius: '10px',
-          boxShadow: 'var(--dr-shadow-sm)'
-        }
-      }, [
-        makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
-          ...[
-            { id: 'articles', label: '1995–1996 Magazine Articles (5 Pages)' },
-            { id: 'acclaim', label: 'CAD Press & Community Praise' },
-            { id: 'timeline', label: 'Inventions & Timeline (1986–2026)' }
-          ].map(t => {
-            const b = makeElement('button', {
-              className: `dr-tab-btn ${t.id === activeTab ? 'active' : ''}`,
-              onclick: () => { activeTab = t.id; renderBody(); }
-            }, t.label);
-            tabBtns.set(t.id, b);
-            return b;
-          })
-        ]),
-        makeElement('a', {
-          href: CadAccuDrawArchiveComponent.resolveAccuDrawUrl('index.html'),
-          target: '_blank',
-          rel: 'noopener noreferrer',
-          className: 'dr-nav-btn',
-          style: { padding: '4px 10px', fontSize: '11px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)', textDecoration: 'none' }
-        }, 'Open Standalone Archive App ↗')
-      ]);
-      wrap.appendChild(topTabs);
+        const tabBtns = new Map();
+        const topTabs = makeElement('div', {
+          style: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '8px',
+            padding: '10px 14px',
+            background: 'var(--dr-surface)',
+            border: '1px solid var(--dr-border)',
+            borderRadius: '10px',
+            boxShadow: 'var(--dr-shadow-sm)'
+          }
+        }, [
+          makeElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+            ...[
+              { id: 'articles', label: `1995–1996 Magazine Articles (${articles.length} Pages)` },
+              { id: 'acclaim', label: 'CAD Press & Community Praise' },
+              { id: 'timeline', label: 'Inventions & Timeline (1986–2026)' }
+            ].map(t => {
+              const b = makeElement('button', {
+                className: `dr-tab-btn ${t.id === activeTab ? 'active' : ''}`,
+                onclick: () => { activeTab = t.id; renderBody(); }
+              }, t.label);
+              tabBtns.set(t.id, b);
+              return b;
+            })
+          ]),
+          makeElement('a', {
+            href: CadAccuDrawArchiveComponent.resolveAccuDrawUrl('index.html'),
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            className: 'dr-nav-btn',
+            style: { padding: '4px 10px', fontSize: '11px', color: 'var(--dr-accent)', borderColor: 'var(--dr-accent-border)', textDecoration: 'none' }
+          }, 'Open Standalone Archive App ↗')
+        ]);
+        wrap.appendChild(topTabs);
 
-      const bodyHost = makeElement('div', {
-        style: { display: 'flex', flexDirection: 'column', gap: '14px' }
-      });
-      wrap.appendChild(bodyHost);
+        const bodyHost = makeElement('div', {
+          style: { display: 'flex', flexDirection: 'column', gap: '14px' }
+        });
+        wrap.appendChild(bodyHost);
 
-      const renderBody = () => {
-        tabBtns.forEach((b, id) => b.classList.toggle('active', id === activeTab));
-        bodyHost.innerHTML = '';
+        const renderBody = () => {
+          tabBtns.forEach((b, id) => b.classList.toggle('active', id === activeTab));
+          bodyHost.innerHTML = '';
 
-        if (activeTab === 'articles') {
-          const cur = articles[activeArticleIdx];
-          const pageUrl = CadAccuDrawArchiveComponent.resolveAccuDrawUrl(`${cur.id}.html`);
+          if (activeTab === 'articles') {
+            const cur = articles[activeArticleIdx];
+            const pageUrl = CadAccuDrawArchiveComponent.resolveAccuDrawUrl(`${cur.id}.html`);
 
-          const picker = makeElement('div', {
-            style: {
-              display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '10px',
-              background: 'var(--dr-surface-2)', border: '1px solid var(--dr-border)', borderRadius: '8px'
-            }
-          }, articles.map((art, idx) => makeElement('button', {
-            className: `dr-tab-btn ${idx === activeArticleIdx ? 'active' : ''}`,
-            style: { fontSize: '11px', padding: '4px 10px' },
-            onclick: () => { activeArticleIdx = idx; renderBody(); }
-          }, art.shortLabel)));
-          bodyHost.appendChild(picker);
+            const picker = makeElement('div', {
+              style: {
+                display: 'flex', gap: '6px', flexWrap: 'wrap', padding: '10px',
+                background: 'var(--dr-surface-2)', border: '1px solid var(--dr-border)', borderRadius: '8px'
+              }
+            }, articles.map((art, idx) => makeElement('button', {
+              className: `dr-tab-btn ${idx === activeArticleIdx ? 'active' : ''}`,
+              style: { fontSize: '11px', padding: '4px 10px' },
+              onclick: () => { activeArticleIdx = idx; renderBody(); }
+            }, art.shortLabel)));
+            bodyHost.appendChild(picker);
 
-          const viewerCard = makeElement('div', {
-            style: {
-              background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
-              borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px',
-              boxShadow: 'var(--dr-shadow-sm)'
-            }
-          });
-
-          viewerCard.appendChild(makeElement('div', {
-            style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid var(--dr-border)', paddingBottom: '10px' }
-          }, [
-            makeElement('div', {}, [
-              makeElement('strong', { style: { fontSize: '15px', color: 'var(--dr-text-strong)', display: 'block' } }, cur.title),
-              makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `By ${cur.author} • ${cur.pub}`)
-            ]),
-            makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
-              makeElement('button', {
-                className: 'dr-nav-btn',
-                disabled: activeArticleIdx === 0,
-                style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === 0 ? '0.4' : '1' },
-                onclick: () => { if (activeArticleIdx > 0) { activeArticleIdx--; renderBody(); } }
-              }, '◀ Prev Page'),
-              makeElement('button', {
-                className: 'dr-nav-btn',
-                disabled: activeArticleIdx === articles.length - 1,
-                style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === articles.length - 1 ? '0.4' : '1' },
-                onclick: () => { if (activeArticleIdx < articles.length - 1) { activeArticleIdx++; renderBody(); } }
-              }, 'Next Page ▶'),
-              makeElement('a', {
-                href: pageUrl, target: '_blank', rel: 'noopener noreferrer',
-                className: 'dr-nav-btn primary',
-                style: { padding: '4px 10px', fontSize: '11px', textDecoration: 'none' }
-              }, 'Full Tab ↗')
-            ])
-          ]));
-
-          viewerCard.appendChild(makeElement('p', {
-            style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text-subtle)', lineHeight: '1.5' }
-          }, cur.blurb));
-
-          const frameWrap = makeElement('div', {
-            style: {
-              width: '100%', borderRadius: '8px', overflow: 'hidden',
-              background: '#f5f2ed', border: '1px solid var(--dr-border-strong)',
-              boxShadow: 'var(--dr-shadow-sm)'
-            }
-          }, makeElement('iframe', {
-            src: pageUrl, title: cur.title,
-            style: { width: '100%', height: '840px', border: 'none', display: 'block' }
-          }));
-          viewerCard.appendChild(frameWrap);
-          bodyHost.appendChild(viewerCard);
-        } else if (activeTab === 'acclaim') {
-          const quotes = CadAccuDrawArchiveComponent.getAcclaimQuotes();
-          quotes.forEach(q => {
-            bodyHost.appendChild(makeElement('div', {
+            const viewerCard = makeElement('div', {
               style: {
                 background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
-                borderLeft: '4px solid var(--dr-accent)', borderRadius: '10px',
-                padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
+                borderRadius: '10px', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px',
                 boxShadow: 'var(--dr-shadow-sm)'
               }
+            });
+
+            viewerCard.appendChild(makeElement('div', {
+              style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', borderBottom: '1px solid var(--dr-border)', paddingBottom: '10px' }
             }, [
-              makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
-                makeElement('div', {}, [
-                  makeElement('strong', { style: { fontSize: '14px', color: 'var(--dr-text-strong)', display: 'block' } }, q.title),
-                  makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `${q.source} (${q.year})`)
+              makeElement('div', {}, [
+                makeElement('strong', { style: { fontSize: '15px', color: 'var(--dr-text-strong)', display: 'block' } }, cur.title),
+                makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `By ${cur.author} • ${cur.pub}`)
+              ]),
+              makeElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' } }, [
+                makeElement('button', {
+                  className: 'dr-nav-btn',
+                  disabled: activeArticleIdx === 0,
+                  style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === 0 ? '0.4' : '1' },
+                  onclick: () => { if (activeArticleIdx > 0) { activeArticleIdx--; renderBody(); } }
+                }, '◀ Prev Page'),
+                makeElement('button', {
+                  className: 'dr-nav-btn',
+                  disabled: activeArticleIdx === articles.length - 1,
+                  style: { padding: '4px 10px', fontSize: '11px', opacity: activeArticleIdx === articles.length - 1 ? '0.4' : '1' },
+                  onclick: () => { if (activeArticleIdx < articles.length - 1) { activeArticleIdx++; renderBody(); } }
+                }, 'Next Page ▶'),
+                makeElement('a', {
+                  href: pageUrl, target: '_blank', rel: 'noopener noreferrer',
+                  className: 'dr-nav-btn primary',
+                  style: { padding: '4px 10px', fontSize: '11px', textDecoration: 'none' }
+                }, 'Full Tab ↗')
+              ])
+            ]));
+
+            viewerCard.appendChild(makeElement('p', {
+              style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text-subtle)', lineHeight: '1.5' }
+            }, cur.blurb));
+
+            const viewerMount = makeElement('div', { style: { width: '100%' } });
+            viewerCard.appendChild(viewerMount);
+
+            if (typeof CadMagazineProofingTool !== 'undefined') {
+              CadMagazineProofingTool.render(viewerMount, {
+                article: cur,
+                pageUrl,
+                resolveUrl: (rel) => CadAccuDrawArchiveComponent.resolveAccuDrawUrl(rel)
+              });
+            } else {
+              viewerMount.appendChild(makeElement('div', {
+                style: {
+                  width: '100%', borderRadius: '8px', overflow: 'hidden',
+                  background: '#f5f2ed', border: '1px solid var(--dr-border-strong)',
+                  boxShadow: 'var(--dr-shadow-sm)'
+                }
+              }, makeElement('iframe', {
+                src: pageUrl, title: cur.title,
+                style: { width: '100%', height: '840px', border: 'none', display: 'block' }
+              })));
+            }
+
+            bodyHost.appendChild(viewerCard);
+          } else if (activeTab === 'acclaim') {
+            const quotes = CadAccuDrawArchiveComponent.getAcclaimQuotes();
+            quotes.forEach(q => {
+              bodyHost.appendChild(makeElement('div', {
+                style: {
+                  background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
+                  borderLeft: '4px solid var(--dr-accent)', borderRadius: '10px',
+                  padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
+                  boxShadow: 'var(--dr-shadow-sm)'
+                }
+              }, [
+                makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
+                  makeElement('div', {}, [
+                    makeElement('strong', { style: { fontSize: '14px', color: 'var(--dr-text-strong)', display: 'block' } }, q.title),
+                    makeElement('span', { style: { fontSize: '11.5px', color: 'var(--dr-text-subtle)' } }, `${q.source} (${q.year})`)
+                  ]),
+                  makeElement('span', {
+                    style: { fontSize: '10.5px', fontFamily: 'monospace', color: 'var(--dr-accent)', background: 'var(--dr-accent-soft)', border: '1px solid var(--dr-accent-border)', padding: '2px 8px', borderRadius: '10px', fontWeight: '700' }
+                  }, q.tag)
                 ]),
-                makeElement('span', {
-                  style: { fontSize: '10.5px', fontFamily: 'monospace', color: 'var(--dr-accent)', background: 'var(--dr-accent-soft)', border: '1px solid var(--dr-accent-border)', padding: '2px 8px', borderRadius: '10px', fontWeight: '700' }
-                }, q.tag)
-              ]),
-              makeElement('blockquote', {
-                style: { margin: 0, padding: '10px 14px', background: 'var(--dr-surface-2)', borderRadius: '6px', fontStyle: 'italic', fontSize: '13px', color: 'var(--dr-text)', lineHeight: '1.6' }
-              }, `"${q.quote}"`)
-            ]));
-          });
-        } else {
-          const items = CadAccuDrawArchiveComponent.getTimelineItems();
-          items.forEach(item => {
-            bodyHost.appendChild(makeElement('div', {
-              style: {
-                background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
-                borderLeft: '4px solid var(--dr-emerald)', borderRadius: '10px',
-                padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
-                boxShadow: 'var(--dr-shadow-sm)'
-              }
-            }, [
-              makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
-                makeElement('strong', { style: { fontSize: '14.5px', color: 'var(--dr-text-strong)' } }, item.name),
-                makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', fontWeight: '700', color: 'var(--dr-emerald)' } }, item.year)
-              ]),
-              makeElement('p', { style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text)', lineHeight: '1.55' } }, item.summary),
-              makeElement('ul', { style: { margin: '2px 0 0 18px', padding: 0, display: 'flex', flexDirection: 'column', gap: '4px' } },
-                item.bullets.map(b => makeElement('li', { style: { fontSize: '12px', color: 'var(--dr-text-subtle)', lineHeight: '1.45' } }, b))
-              )
-            ]));
-          });
-        }
-      };
+                makeElement('blockquote', {
+                  style: { margin: 0, padding: '10px 14px', background: 'var(--dr-surface-2)', borderRadius: '6px', fontStyle: 'italic', fontSize: '13px', color: 'var(--dr-text)', lineHeight: '1.6' }
+                }, `"${q.quote}"`)
+              ]));
+            });
+          } else {
+            const items = CadAccuDrawArchiveComponent.getTimelineItems();
+            items.forEach(item => {
+              bodyHost.appendChild(makeElement('div', {
+                style: {
+                  background: 'var(--dr-surface)', border: '1px solid var(--dr-border)',
+                  borderLeft: '4px solid var(--dr-emerald)', borderRadius: '10px',
+                  padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '8px',
+                  boxShadow: 'var(--dr-shadow-sm)'
+                }
+              }, [
+                makeElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px' } }, [
+                  makeElement('strong', { style: { fontSize: '14.5px', color: 'var(--dr-text-strong)' } }, item.name),
+                  makeElement('span', { style: { fontSize: '11px', fontFamily: 'monospace', fontWeight: '700', color: 'var(--dr-emerald)' } }, item.year)
+                ]),
+                makeElement('p', { style: { margin: 0, fontSize: '12.5px', color: 'var(--dr-text)', lineHeight: '1.55' } }, item.summary),
+                makeElement('ul', { style: { margin: '2px 0 0 18px', padding: 0, display: 'flex', flexDirection: 'column', gap: '4px' } },
+                  item.bullets.map(b => makeElement('li', { style: { fontSize: '12px', color: 'var(--dr-text-subtle)', lineHeight: '1.45' } }, b))
+                )
+              ]));
+            });
+          }
+        };
 
-      renderBody();
-      container.appendChild(wrap);
-    }
+        renderBody();
+        container.appendChild(wrap);
+      }
 }
 
 globalThis.CadAccuDrawArchiveComponent = CadAccuDrawArchiveComponent;
